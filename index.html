@@ -1,0 +1,1202 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>PopSantri - Balai Pengajian Najmushshaghir</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        :root {
+            --primary: #065f46;
+            --primary-light: #10b981;
+            --accent: #f59e0b;
+            --bg-cream: #fefce8;
+        }
+
+        * {
+            -webkit-tap-highlight-color: transparent;
+            user-select: none;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background: linear-gradient(135deg, #ecfdf5 0%, #fefce8 50%, #f0fdf4 100%);
+            min-height: 100vh;
+            overflow-x: hidden;
+            color: #1e293b;
+        }
+
+        .font-display {
+            font-family: 'Fredoka', cursive, sans-serif;
+        }
+
+        @keyframes marquee {
+            0% { transform: translateX(100%); }
+            100% { transform: translateX(-100%); }
+        }
+
+        .animate-marquee {
+            display: inline-block;
+            white-space: nowrap;
+            animation: marquee 22s linear infinite;
+        }
+
+        .animate-marquee:hover {
+            animation-play-state: paused;
+        }
+
+        @keyframes floatUp {
+            0% {
+                opacity: 1;
+                transform: translate(-50%, 0) scale(0.7) rotate(var(--rot));
+            }
+            50% {
+                opacity: 1;
+                transform: translate(-50%, -65px) scale(1.25) rotate(var(--rot));
+            }
+            100% {
+                opacity: 0;
+                transform: translate(-50%, -125px) scale(0.9) rotate(var(--rot));
+            }
+        }
+
+        .pop-particle {
+            position: fixed;
+            pointer-events: none;
+            z-index: 60;
+            animation: floatUp 0.75s cubic-bezier(0.18, 0.89, 0.32, 1.28) forwards;
+            text-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+        }
+
+        @keyframes popBounce {
+            0% { transform: scale(1); }
+            40% { transform: scale(0.94) rotate(-1.5deg); }
+            80% { transform: scale(1.03) rotate(1deg); }
+            100% { transform: scale(1) rotate(0deg); }
+        }
+
+        .pop-active {
+            animation: popBounce 0.16s ease-out;
+        }
+
+        .glass-card {
+            background: rgba(255, 255, 255, 0.92);
+            backdrop-filter: blur(12px);
+            border: 2px solid rgba(16, 185, 129, 0.18);
+            box-shadow: 0 12px 32px -8px rgba(6, 95, 70, 0.12);
+        }
+
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 6px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: #f1f5f9;
+            border-radius: 10px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: #10b981;
+            border-radius: 10px;
+        }
+
+        html::-webkit-scrollbar,
+        body::-webkit-scrollbar {
+            width: 8px;
+        }
+        html::-webkit-scrollbar-track,
+        body::-webkit-scrollbar-track {
+            background: #ecfdf5;
+        }
+        html::-webkit-scrollbar-thumb,
+        body::-webkit-scrollbar-thumb {
+            background: linear-gradient(180deg, #059669, #065f46);
+            border-radius: 9999px;
+            border: 2px solid #ecfdf5;
+        }
+        html::-webkit-scrollbar-thumb:hover,
+        body::-webkit-scrollbar-thumb:hover {
+            background: #047857;
+        }
+    </style>
+</head>
+<body class="flex flex-col justify-between min-h-screen">
+
+    <div id="loading-screen" class="fixed inset-0 z-[100] bg-gradient-to-br from-emerald-900 via-emerald-800 to-teal-900 flex flex-col items-center justify-center p-6 text-white transition-opacity duration-500">
+        <div class="w-24 h-24 rounded-3xl bg-white/10 backdrop-blur-md border border-white/20 flex items-center justify-center mb-6 shadow-2xl animate-bounce">
+            <i class="fa-solid fa-mosque text-4xl text-amber-400"></i>
+        </div>
+        <h1 class="font-display text-2xl sm:text-3xl font-bold text-center tracking-wide mb-1">Balai Pengajian</h1>
+        <h2 class="font-display text-xl sm:text-2xl font-bold text-amber-400 text-center mb-6">NAJMUSHSHAGHIR</h2>
+        
+        <div class="w-full max-w-xs bg-emerald-950/70 rounded-full h-5 p-1 border border-emerald-500/30 shadow-inner overflow-hidden mb-3">
+            <div id="loading-bar" class="h-full bg-gradient-to-r from-amber-400 via-yellow-300 to-emerald-400 rounded-full transition-all duration-150" style="width: 0%"></div>
+        </div>
+        <div class="flex items-center justify-between w-full max-w-xs text-xs font-semibold text-emerald-200">
+            <span id="loading-status">Memuat aset santri...</span>
+            <span id="loading-percent" class="text-amber-300 font-display text-base">0%</span>
+        </div>
+    </div>
+
+    <div id="toast-container" class="fixed top-4 right-4 z-[110] flex flex-col gap-2 max-w-[90vw] sm:max-w-sm pointer-events-none"></div>
+
+    <div id="login-modal" class="fixed inset-0 z-[90] bg-slate-900/75 backdrop-blur-md hidden items-center justify-center p-4">
+        <div class="bg-white rounded-3xl max-w-md w-full p-6 sm:p-8 shadow-2xl border-4 border-emerald-500/20 text-center transform transition-all">
+            <div class="w-20 h-20 mx-auto rounded-2xl bg-emerald-100 text-emerald-700 flex items-center justify-center text-3xl mb-4 shadow-inner">
+                <i class="fa-solid fa-star-and-crescent"></i>
+            </div>
+            <span class="inline-block px-3 py-1 rounded-full bg-amber-100 text-amber-800 text-xs font-bold uppercase tracking-wider mb-2">Selamat Datang Santri</span>
+            <h3 class="font-display text-2xl font-bold text-slate-800 mb-2">Balai Pengajian Najmushshaghir</h3>
+            <p class="text-sm text-slate-500 mb-6 leading-relaxed">Masuk menggunakan akun Google untuk mulai berlomba klik sambil belajar huruf Hijaiyah!</p>
+            
+            <button id="btn-google-login" class="w-full py-3.5 px-5 rounded-2xl bg-white hover:bg-slate-50 active:scale-[0.98] border-2 border-slate-200 shadow-md flex items-center justify-center gap-3 font-bold text-slate-700 transition-all cursor-pointer">
+                <svg class="w-5 h-5" viewBox="0 0 24 24">
+                    <path fill="#4285F4" d="M23.745 12.27c0-.7-.06-1.4-.19-2.07H12v4.51h6.6c-.29 1.52-1.14 2.82-2.4 3.68v3.05h3.88c2.27-2.09 3.665-5.17 3.665-9.17Z"/>
+                    <path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.88-3.05c-1.08.72-2.45 1.16-4.05 1.16-3.12 0-5.77-2.11-6.72-4.96H1.29v3.14C3.26 21.3 7.31 24 12 24Z"/>
+                    <path fill="#FBBC05" d="M5.28 14.24c-.24-.72-.38-1.49-.38-2.24s.14-1.52.38-2.24V6.62H1.29C.47 8.24 0 10.06 0 12s.47 3.76 1.29 5.38l3.99-3.14Z"/>
+                    <path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.31 0 3.26 2.7 1.29 6.62l3.99 3.14c.95-2.85 3.6-4.96 6.72-4.96Z"/>
+                </svg>
+                <span>Masuk dengan Google</span>
+            </button>
+        </div>
+    </div>
+
+    <div id="username-modal" class="fixed inset-0 z-[90] bg-slate-900/75 backdrop-blur-md hidden items-center justify-center p-4">
+        <div class="bg-white rounded-3xl max-w-md w-full p-6 sm:p-8 shadow-2xl border-4 border-amber-400/30 text-center">
+            <div class="w-16 h-16 mx-auto rounded-2xl bg-amber-100 text-amber-600 flex items-center justify-center text-2xl mb-4">
+                <i class="fa-solid fa-id-badge"></i>
+            </div>
+            <h3 class="font-display text-2xl font-bold text-slate-800 mb-1">Buat Nama Santri</h3>
+            <p class="text-sm text-slate-500 mb-5">Nama ini akan tampil di papan peringkat balai (Maksimal 12 karakter).</p>
+            
+            <form id="username-form" class="space-y-4">
+                <div class="relative">
+                    <input type="text" id="input-username" maxlength="12" required placeholder="Contoh: Ahmad_Aceh" 
+                        class="w-full px-4 py-3.5 rounded-2xl border-2 border-emerald-200 focus:border-emerald-500 focus:outline-none text-center font-bold text-lg text-slate-800 bg-emerald-50/40">
+                    <span id="char-counter" class="block text-right text-xs font-semibold text-slate-400 mt-1">0 / 12 karakter</span>
+                </div>
+                <button type="submit" class="w-full py-3.5 px-6 rounded-2xl bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-700 hover:to-teal-700 text-white font-bold shadow-lg shadow-emerald-600/30 active:scale-[0.98] transition-all cursor-pointer">
+                    Simpan & Mulai Ngaji!
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <div id="admin-marquee-modal" class="fixed inset-0 z-[95] bg-slate-900/75 backdrop-blur-sm hidden items-center justify-center p-4">
+        <div class="bg-white rounded-3xl max-w-md w-full p-6 shadow-2xl border-2 border-emerald-500">
+            <div class="flex items-center justify-between mb-4">
+                <h3 class="font-display text-xl font-bold text-emerald-900"><i class="fa-solid fa-bullhorn text-amber-500 mr-2"></i>Edit Teks Berjalan</h3>
+                <button type="button" onclick="closeModal('admin-marquee-modal')" class="w-8 h-8 rounded-full bg-slate-100 text-slate-500 hover:bg-rose-100 hover:text-rose-600 flex items-center justify-center cursor-pointer">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+            <form id="form-marquee" class="space-y-4">
+                <textarea id="input-marquee-text" rows="3" required class="w-full p-3.5 rounded-2xl border-2 border-slate-200 focus:border-emerald-500 focus:outline-none text-sm font-medium" placeholder="Tulis informasi berjalan di sini..."></textarea>
+                <div class="flex gap-2 justify-end">
+                    <button type="button" onclick="closeModal('admin-marquee-modal')" class="px-4 py-2.5 rounded-xl bg-slate-100 text-slate-600 font-semibold text-sm cursor-pointer">Batal</button>
+                    <button type="submit" class="px-5 py-2.5 rounded-xl bg-emerald-600 text-white font-bold text-sm shadow-md hover:bg-emerald-700 cursor-pointer">Perbarui Teks</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <div id="admin-announcement-modal" class="fixed inset-0 z-[95] bg-slate-900/75 backdrop-blur-sm hidden items-center justify-center p-4">
+        <div class="bg-white rounded-3xl max-w-md w-full p-6 shadow-2xl border-2 border-amber-500">
+            <div class="flex items-center justify-between mb-4">
+                <h3 class="font-display text-xl font-bold text-slate-800"><i class="fa-solid fa-scroll text-amber-500 mr-2"></i>Kirim Pengumuman</h3>
+                <button type="button" onclick="closeModal('admin-announcement-modal')" class="w-8 h-8 rounded-full bg-slate-100 text-slate-500 hover:bg-rose-100 hover:text-rose-600 flex items-center justify-center cursor-pointer">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+            <form id="form-announcement" class="space-y-4">
+                <div>
+                    <label class="block text-xs font-bold text-slate-500 uppercase mb-1">Judul Pengumuman</label>
+                    <input type="text" id="input-ann-title" required placeholder="Contoh: Jadwal Pengajian Malam Jumat" class="w-full px-3.5 py-2.5 rounded-xl border-2 border-slate-200 focus:border-amber-500 focus:outline-none text-sm font-semibold">
+                </div>
+                <div>
+                    <label class="block text-xs font-bold text-slate-500 uppercase mb-1">Isi Pengumuman</label>
+                    <textarea id="input-ann-body" rows="4" required placeholder="Tulis detail pengumuman untuk seluruh santri..." class="w-full p-3.5 rounded-xl border-2 border-slate-200 focus:border-amber-500 focus:outline-none text-sm"></textarea>
+                </div>
+                <div class="flex gap-2 justify-end">
+                    <button type="button" onclick="closeModal('admin-announcement-modal')" class="px-4 py-2.5 rounded-xl bg-slate-100 text-slate-600 font-semibold text-sm cursor-pointer">Batal</button>
+                    <button type="submit" class="px-5 py-2.5 rounded-xl bg-amber-500 text-white font-bold text-sm shadow-md hover:bg-amber-600 cursor-pointer">Terbitkan</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <div id="notification-drawer-modal" class="fixed inset-0 z-[95] bg-slate-900/75 backdrop-blur-sm hidden items-center justify-center p-4">
+        <div class="bg-white rounded-3xl max-w-md w-full p-6 shadow-2xl border-2 border-emerald-500 flex flex-col max-h-[85vh]">
+            <div class="flex items-center justify-between mb-4 pb-3 border-b border-slate-100">
+                <div class="flex items-center gap-2.5">
+                    <div class="w-9 h-9 rounded-xl bg-emerald-100 text-emerald-700 flex items-center justify-center">
+                        <i class="fa-solid fa-bell"></i>
+                    </div>
+                    <div>
+                        <h3 class="font-display text-lg font-bold text-slate-800 leading-tight">Pusat Pemberitahuan</h3>
+                        <p class="text-[11px] text-slate-500 font-medium">Pesan penting dari Pengurus Balai</p>
+                    </div>
+                </div>
+                <div class="flex items-center gap-2">
+                    <button id="btn-open-send-notif" onclick="openModal('admin-notif-modal')" class="hidden px-3 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold shadow cursor-pointer items-center gap-1.5">
+                        <i class="fa-solid fa-paper-plane"></i> <span>Kirim</span>
+                    </button>
+                    <button type="button" onclick="closeModal('notification-drawer-modal')" class="w-8 h-8 rounded-full bg-slate-100 text-slate-500 hover:bg-rose-100 hover:text-rose-600 flex items-center justify-center cursor-pointer">
+                        <i class="fa-solid fa-xmark"></i>
+                    </button>
+                </div>
+            </div>
+            <div id="notifications-list" class="space-y-3 overflow-y-auto custom-scrollbar pr-1 flex-1">
+                <div class="text-center py-8 text-slate-400 text-sm">Belum ada pemberitahuan baru.</div>
+            </div>
+        </div>
+    </div>
+
+    <div id="admin-notif-modal" class="fixed inset-0 z-[98] bg-slate-900/80 backdrop-blur-sm hidden items-center justify-center p-4">
+        <div class="bg-white rounded-3xl max-w-md w-full p-6 shadow-2xl border-2 border-emerald-500">
+            <div class="flex items-center justify-between mb-4">
+                <h3 class="font-display text-xl font-bold text-emerald-950"><i class="fa-solid fa-bell text-emerald-600 mr-2"></i>Kirim Pemberitahuan</h3>
+                <button type="button" onclick="closeModal('admin-notif-modal')" class="w-8 h-8 rounded-full bg-slate-100 text-slate-500 hover:bg-rose-100 hover:text-rose-600 flex items-center justify-center cursor-pointer">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+            <form id="form-notification" class="space-y-4">
+                <div>
+                    <label class="block text-xs font-bold text-slate-500 uppercase mb-1">Kategori Ikon</label>
+                    <select id="input-notif-icon" class="w-full px-3.5 py-2.5 rounded-xl border-2 border-slate-200 focus:border-emerald-500 focus:outline-none text-sm font-semibold bg-white">
+                        <option value="fa-bell">Umum (Lonceng)</option>
+                        <option value="fa-book-quran">Jadwal Ngaji (Al-Qur'an)</option>
+                        <option value="fa-calendar-check">Kegiatan Balai (Kalender)</option>
+                        <option value="fa-triangle-exclamation">Penting / Mendesak</option>
+                    </select>
+                </div>
+                <div>
+                    <label class="block text-xs font-bold text-slate-500 uppercase mb-1">Judul Pemberitahuan</label>
+                    <input type="text" id="input-notif-title" required placeholder="Contoh: Pengajian Malam Ini Dimulai Ba'da Maghrib" class="w-full px-3.5 py-2.5 rounded-xl border-2 border-slate-200 focus:border-emerald-500 focus:outline-none text-sm font-semibold">
+                </div>
+                <div>
+                    <label class="block text-xs font-bold text-slate-500 uppercase mb-1">Pesan Singkat</label>
+                    <textarea id="input-notif-body" rows="3" required placeholder="Tulis isi pemberitahuan untuk santri..." class="w-full p-3.5 rounded-xl border-2 border-slate-200 focus:border-emerald-500 focus:outline-none text-sm"></textarea>
+                </div>
+                <div class="flex gap-2 justify-end">
+                    <button type="button" onclick="closeModal('admin-notif-modal')" class="px-4 py-2.5 rounded-xl bg-slate-100 text-slate-600 font-semibold text-sm cursor-pointer">Batal</button>
+                    <button type="submit" class="px-5 py-2.5 rounded-xl bg-emerald-600 text-white font-bold text-sm shadow-md hover:bg-emerald-700 cursor-pointer">Kirim Sekarang</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <header class="sticky top-0 z-40 shadow-md">
+        <div class="bg-gradient-to-r from-emerald-900 via-emerald-800 to-teal-900 text-white py-2 px-3 flex items-center gap-2 border-b border-amber-400/40">
+            <span class="shrink-0 px-2.5 py-0.5 rounded-lg bg-amber-400 text-emerald-950 font-extrabold text-[11px] uppercase tracking-wider flex items-center gap-1 shadow">
+                <i class="fa-solid fa-star"></i> INFO
+            </span>
+            <div class="overflow-hidden flex-1 relative h-5 flex items-center">
+                <p id="marquee-display" class="animate-marquee text-xs sm:text-sm font-medium text-emerald-50">
+                    Assalamu'alaikum Warahmatullahi Wabarakatuh! Selamat datang di PopSantri Balai Pengajian Najmushshaghir. Ayo klik santri dan kumpulkan poin terbanyak sambil melafalkan huruf Hijaiyah!
+                </p>
+            </div>
+            <button id="btn-edit-marquee" onclick="openModal('admin-marquee-modal')" class="hidden shrink-0 px-2.5 py-1 rounded-lg bg-white/15 hover:bg-white/25 text-amber-300 text-xs font-bold transition-all cursor-pointer" title="Edit Teks Berjalan">
+                <i class="fa-solid fa-pen-to-square"></i> <span class="hidden sm:inline">Edit</span>
+            </button>
+        </div>
+
+        <nav class="bg-white/90 backdrop-blur-md px-4 py-2.5 border-b border-emerald-100 flex items-center justify-between max-w-5xl mx-auto rounded-b-2xl shadow-sm">
+            <div class="flex items-center gap-2.5">
+                <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-emerald-600 to-teal-700 text-white flex items-center justify-center shadow">
+                    <i class="fa-solid fa-mosque text-sm"></i>
+                </div>
+                <div>
+                    <h1 class="font-display font-bold text-sm sm:text-base text-emerald-950 leading-tight">Najmushshaghir</h1>
+                    <p class="text-[10px] sm:text-xs font-semibold text-emerald-600">PopSantri Arena</p>
+                </div>
+            </div>
+
+            <div class="flex items-center gap-2 sm:gap-3">
+                <button id="btn-notif-bell" class="relative w-9 h-9 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-emerald-700 flex items-center justify-center transition-colors cursor-pointer" title="Pemberitahuan">
+                    <i class="fa-solid fa-bell text-sm"></i>
+                    <span id="notif-badge" class="hidden absolute -top-1 -right-1 min-w-[18px] h-[18px] px-1 rounded-full bg-rose-600 text-white text-[10px] font-extrabold flex items-center justify-center shadow">0</span>
+                </button>
+                <button id="btn-sound-toggle" class="w-9 h-9 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-emerald-700 flex items-center justify-center transition-colors cursor-pointer" title="Suara Hijaiyah">
+                    <i id="sound-icon" class="fa-solid fa-volume-high text-sm"></i>
+                </button>
+                <button id="btn-fullscreen" class="w-9 h-9 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-emerald-700 flex items-center justify-center transition-colors cursor-pointer" title="Layar Penuh">
+                    <i class="fa-solid fa-expand text-sm"></i>
+                </button>
+                <div id="user-pill" class="hidden items-center gap-2 bg-amber-50 border border-amber-200 px-3 py-1.5 rounded-xl">
+                    <span id="admin-badge" class="hidden px-1.5 py-0.5 rounded bg-rose-600 text-white text-[9px] font-extrabold uppercase">ADMIN</span>
+                    <span id="nav-username" class="font-bold text-xs sm:text-sm text-slate-800 max-w-[90px] truncate">Santri</span>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main class="flex-1 w-full max-w-4xl mx-auto px-4 py-6 space-y-8">
+
+        <section class="glass-card rounded-3xl p-5 sm:p-8 text-center relative overflow-hidden">
+            <div class="absolute -top-12 -left-12 w-36 h-36 bg-emerald-400/10 rounded-full blur-2xl pointer-events-none"></div>
+            <div class="absolute -bottom-12 -right-12 w-36 h-36 bg-amber-400/15 rounded-full blur-2xl pointer-events-none"></div>
+
+            <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-emerald-100/80 text-emerald-800 text-xs font-bold mb-3">
+                <i class="fa-solid fa-hand-pointer text-amber-500 animate-pulse"></i>
+                <span>Ketuk / Klik Karakter Santri!</span>
+            </div>
+
+            <div class="mb-4">
+                <div id="user-score-display" class="font-display text-5xl sm:text-6xl font-extrabold text-transparent bg-clip-text bg-gradient-to-b from-emerald-700 to-emerald-950 tracking-tight transition-transform duration-75">
+                    0
+                </div>
+                <p class="text-xs font-bold uppercase tracking-widest text-slate-400 mt-1">Total Poin Klik Kamu</p>
+            </div>
+
+            <div id="pop-area" class="relative mx-auto w-64 h-80 sm:w-72 sm:h-96 rounded-3xl overflow-hidden shadow-xl border-4 border-emerald-700/20 bg-emerald-50 cursor-pointer touch-manipulation select-none group">
+                <img id="img-santri-closed" 
+                     src="https://raw.githubusercontent.com/USERNAME_GITHUB/NAMA_REPO/main/santri-diam.jpg" 
+                     onerror="this.src='https://placehold.co/400x520/065f46/ffffff?text=Santri+Diam+(Upload+GitHub)'"
+                     alt="Santri Diam" 
+                     class="w-full h-full object-cover pointer-events-none">
+
+                <img id="img-santri-open" 
+                     src="https://raw.githubusercontent.com/USERNAME_GITHUB/NAMA_REPO/main/santri-pop.jpg" 
+                     onerror="this.src='https://placehold.co/400x520/f59e0b/ffffff?text=Santri+POP!+(Upload+GitHub)'"
+                     alt="Santri Pop" 
+                     class="w-full h-full object-cover pointer-events-none hidden">
+
+                <div class="absolute bottom-3 inset-x-3 bg-black/55 backdrop-blur-sm text-white py-1.5 px-3 rounded-xl flex items-center justify-between text-xs font-bold">
+                    <span class="flex items-center gap-1.5"><i class="fa-solid fa-volume-up text-amber-400"></i> Huruf:</span>
+                    <span id="current-hijaiyah-label" class="text-amber-300 font-display text-sm">ا (Alif)</span>
+                </div>
+            </div>
+
+            <div class="mt-5 flex flex-wrap items-center justify-center gap-3 text-xs font-semibold text-slate-600">
+                <div class="px-3.5 py-2 rounded-2xl bg-white border border-slate-200/80 shadow-sm flex items-center gap-2">
+                    <i class="fa-solid fa-globe text-emerald-600"></i>
+                    <span>Total Klik Balai: <strong id="global-score-display" class="text-emerald-800 font-display text-sm">0</strong></span>
+                </div>
+                <div class="px-3.5 py-2 rounded-2xl bg-white border border-slate-200/80 shadow-sm flex items-center gap-2">
+                    <i class="fa-solid fa-trophy text-amber-500"></i>
+                    <span>Peringkat Kamu: <strong id="user-rank-display" class="text-amber-600 font-display text-sm">#-</strong></span>
+                </div>
+            </div>
+        </section>
+
+        <section class="glass-card rounded-3xl p-5 sm:p-7">
+            <div class="flex items-center justify-between mb-5">
+                <div class="flex items-center gap-3">
+                    <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-amber-400 to-orange-500 text-white flex items-center justify-center text-xl shadow-md">
+                        <i class="fa-solid fa-crown"></i>
+                    </div>
+                    <div>
+                        <h2 class="font-display text-xl sm:text-2xl font-bold text-slate-800">Papan Peringkat Santri</h2>
+                        <p class="text-xs text-slate-500 font-medium">Klasemen langsung Balai Pengajian Najmushshaghir</p>
+                    </div>
+                </div>
+                <span class="px-3 py-1 rounded-full bg-emerald-100 text-emerald-700 text-xs font-bold flex items-center gap-1.5">
+                    <span class="w-2 h-2 rounded-full bg-emerald-500 animate-ping"></span> LIVE
+                </span>
+            </div>
+
+            <div id="podium-container" class="grid grid-cols-3 gap-2 sm:gap-4 mb-5 items-end pt-4"></div>
+
+            <div id="leaderboard-list" class="space-y-2.5 max-h-80 overflow-y-auto custom-scrollbar pr-1">
+                <div class="text-center py-8 text-slate-400 text-sm">Memuat klasemen santri...</div>
+            </div>
+        </section>
+
+        <section class="glass-card rounded-3xl p-5 sm:p-7">
+            <div class="flex items-center justify-between gap-2 mb-5">
+                <div class="flex items-center gap-3">
+                    <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-emerald-600 to-teal-700 text-white flex items-center justify-center text-xl shadow-md">
+                        <i class="fa-solid fa-bullhorn"></i>
+                    </div>
+                    <div>
+                        <h2 class="font-display text-xl sm:text-2xl font-bold text-slate-800">Papan Pengumuman</h2>
+                        <p class="text-xs text-slate-500 font-medium">Informasi resmi (otomatis terhapus setiap 7 hari)</p>
+                    </div>
+                </div>
+
+                <button id="btn-add-announcement" onclick="openModal('admin-announcement-modal')" class="hidden px-4 py-2.5 rounded-2xl bg-amber-500 hover:bg-amber-600 text-white text-xs sm:text-sm font-bold shadow-md shadow-amber-500/25 active:scale-95 transition-all items-center gap-2 cursor-pointer">
+                    <i class="fa-solid fa-plus"></i> <span>Buat Info</span>
+                </button>
+            </div>
+
+            <div id="announcements-list" class="space-y-3.5 max-h-96 overflow-y-auto custom-scrollbar pr-1">
+                <div class="p-4 rounded-2xl bg-emerald-50/70 border border-emerald-200/80">
+                    <div class="flex items-center justify-between mb-1">
+                        <span class="inline-flex items-center gap-1.5 text-xs font-extrabold text-emerald-800 uppercase tracking-wider"><i class="fa-solid fa-shield-halved text-emerald-600"></i> Pengurus Balai</span>
+                        <span class="text-[11px] text-slate-400 font-medium">Hari ini</span>
+                    </div>
+                    <h4 class="font-bold text-slate-800 text-base mb-1">Selamat Datang di PopSantri Najmushshaghir!</h4>
+                    <p class="text-sm text-slate-600 leading-relaxed">Gunakan sarana ini untuk menjaga semangat kebersamaan santri. Tetap utamakan mengaji dan berakhlak mulia.</p>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="bg-emerald-950 text-emerald-100 mt-10 border-t-4 border-amber-400">
+        <div class="max-w-4xl mx-auto px-5 py-8 text-center sm:text-left flex flex-col sm:flex-row items-center justify-between gap-6">
+            <div class="space-y-2">
+                <div class="inline-flex items-center gap-2 text-amber-400 font-display font-bold text-lg">
+                    <i class="fa-solid fa-mosque"></i>
+                    <span>Balai Pengajian Najmushshaghir</span>
+                </div>
+                <p class="text-xs sm:text-sm text-emerald-200/90 flex items-center justify-center sm:justify-start gap-2">
+                    <i class="fa-solid fa-location-dot text-amber-400 shrink-0"></i>
+                    <span>Tumpok Mesjid, Kec. Paya Bakong, Kab. Aceh Utara</span>
+                </p>
+            </div>
+            <div class="text-center sm:text-right">
+                <p class="text-xs text-emerald-400 font-semibold">&copy; 2026 Balai Pengajian Najmushshaghir</p>
+                <p class="text-[11px] text-emerald-500 mt-0.5">Mendidik Generasi Qur'ani Berakhlak Mulia</p>
+            </div>
+        </div>
+    </footer>
+
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+        import { 
+            getAuth, 
+            GoogleAuthProvider, 
+            signInWithPopup, 
+            onAuthStateChanged 
+        } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+        import { 
+            getDatabase, 
+            ref, 
+            get, 
+            set, 
+            update, 
+            push, 
+            remove, 
+            onValue, 
+            increment, 
+            serverTimestamp 
+        } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-database.js";
+
+        const GITHUB_IMG_DIAM = "https://raw.githubusercontent.com/USERNAME_GITHUB/NAMA_REPO/main/santri-diam.jpg";
+        const GITHUB_IMG_POP  = "https://raw.githubusercontent.com/USERNAME_GITHUB/NAMA_REPO/main/santri-pop.jpg";
+        
+        const ADMIN_EMAILS = [
+            "balaipengajiannajmushshaghir@gmail.com",
+            "mufiz029@gmail.com"
+        ];
+
+        const firebaseConfig = {
+            apiKey: "AIzaSyA2ptQ36m71nwwqL-10CLy-q26QyVZZ0hE",
+            authDomain: "popsantri-najmushshaghir.firebaseapp.com",
+            databaseURL: "https://popsantri-najmushshaghir-default-rtdb.firebaseio.com",
+            projectId: "popsantri-najmushshaghir",
+            storageBucket: "popsantri-najmushshaghir.firebasestorage.app",
+            messagingSenderId: "397233990878",
+            appId: "1:397233990878:web:383e7c29916f4aa671664f",
+            measurementId: "G-Y5CS40PM7M"
+        };
+
+        const SEVEN_DAYS_MS = 7 * 24 * 60 * 60 * 1000;
+
+        document.getElementById('img-santri-closed').src = GITHUB_IMG_DIAM;
+        document.getElementById('img-santri-open').src = GITHUB_IMG_POP;
+
+        let loadProgress = 0;
+        const loadingBar = document.getElementById('loading-bar');
+        const loadingPercent = document.getElementById('loading-percent');
+        const loadingStatus = document.getElementById('loading-status');
+        const loadingScreen = document.getElementById('loading-screen');
+
+        const statusMessages = [
+            "Menyiapkan ruang pengajian...",
+            "Memuat karakter santri...",
+            "Menghubungkan papan peringkat...",
+            "Menyiapkan suara huruf Hijaiyah...",
+            "Selesai! Selamat datang..."
+        ];
+
+        const loadingInterval = setInterval(() => {
+            const step = Math.floor(Math.random() * 8) + 4;
+            loadProgress = Math.min(100, loadProgress + step);
+            
+            loadingBar.style.width = `${loadProgress}%`;
+            loadingPercent.textContent = `${loadProgress}%`;
+
+            const msgIndex = Math.min(statusMessages.length - 1, Math.floor((loadProgress / 100) * statusMessages.length));
+            loadingStatus.textContent = statusMessages[msgIndex];
+
+            if (loadProgress >= 100) {
+                clearInterval(loadingInterval);
+                setTimeout(() => {
+                    loadingScreen.classList.add('opacity-0', 'pointer-events-none');
+                    setTimeout(() => loadingScreen.remove(), 500);
+                    checkAuthAndPrompt();
+                }, 400);
+            }
+        }, 120);
+
+        let app, auth, db;
+        let isFirebaseReady = false;
+
+        try {
+            app = initializeApp(firebaseConfig);
+            auth = getAuth(app);
+            db = getDatabase(app);
+            isFirebaseReady = true;
+        } catch (err) {
+            console.error(err);
+        }
+
+        let currentUser = null;
+        let userProfile = null;
+        let isAdmin = false;
+        let localClicks = 0;
+        let pendingSyncClicks = 0;
+        let allUsersList = [];
+        let isSoundEnabled = true;
+        let latestNotifTimestamp = 0;
+        let lastReadNotifTimestamp = Number(sessionStorage.getItem('najm_last_read_notif') || 0);
+
+        window.showToast = function(message, type = 'success') {
+            const container = document.getElementById('toast-container');
+            const toast = document.createElement('div');
+            
+            const styles = {
+                success: 'bg-emerald-800 border-emerald-400 text-white',
+                warning: 'bg-amber-600 border-amber-300 text-white',
+                error:   'bg-rose-700 border-rose-400 text-white',
+                info:    'bg-slate-800 border-sky-400 text-white'
+            };
+
+            const icons = {
+                success: 'fa-circle-check text-emerald-300',
+                warning: 'fa-triangle-exclamation text-amber-200',
+                error:   'fa-circle-xmark text-rose-200',
+                info:    'fa-circle-info text-sky-300'
+            };
+
+            toast.className = `${styles[type] || styles.info} border-l-4 px-4 py-3 rounded-2xl shadow-xl flex items-center gap-3 text-xs sm:text-sm font-semibold transform transition-all duration-300 translate-x-full opacity-0 pointer-events-auto`;
+            toast.innerHTML = `
+                <i class="fa-solid ${icons[type] || icons.info} text-base"></i>
+                <span class="flex-1">${message}</span>
+            `;
+
+            container.appendChild(toast);
+            requestAnimationFrame(() => {
+                toast.classList.remove('translate-x-full', 'opacity-0');
+            });
+
+            setTimeout(() => {
+                toast.classList.add('translate-x-full', 'opacity-0');
+                setTimeout(() => toast.remove(), 300);
+            }, 3200);
+        };
+
+        window.openModal = function(id) {
+            const el = document.getElementById(id);
+            if (el) {
+                el.classList.remove('hidden');
+                el.classList.add('flex');
+            }
+        };
+
+        window.closeModal = function(id) {
+            const el = document.getElementById(id);
+            if (el) {
+                el.classList.add('hidden');
+                el.classList.remove('flex');
+            }
+        };
+
+        document.getElementById('btn-notif-bell').addEventListener('click', () => {
+            openModal('notification-drawer-modal');
+            if (latestNotifTimestamp > 0) {
+                lastReadNotifTimestamp = latestNotifTimestamp;
+                sessionStorage.setItem('najm_last_read_notif', String(lastReadNotifTimestamp));
+                document.getElementById('notif-badge').classList.add('hidden');
+            }
+        });
+
+        function requestAutoFullscreen() {
+            const docEl = document.documentElement;
+            if (!document.fullscreenElement && docEl.requestFullscreen) {
+                docEl.requestFullscreen().catch(() => {});
+            }
+        }
+
+        document.addEventListener('click', () => {
+            requestAutoFullscreen();
+        }, { once: true });
+
+        document.getElementById('btn-fullscreen').addEventListener('click', () => {
+            if (!document.fullscreenElement) {
+                document.documentElement.requestFullscreen().catch(() => {
+                    showToast("Perangkat tidak mendukung mode layar penuh otomatis", "info");
+                });
+            } else {
+                document.exitFullscreen().catch(() => {});
+            }
+        });
+
+        const hijaiyahList = [
+            { arab: "ا", latin: "Alif" }, { arab: "ب", latin: "Ba" }, { arab: "ت", latin: "Ta" },
+            { arab: "ث", latin: "Tsa" }, { arab: "ج", latin: "Jim" }, { arab: "ح", latin: "Ha" },
+            { arab: "خ", latin: "Kho" }, { arab: "د", latin: "Dal" }, { arab: "ذ", latin: "Dzal" },
+            { arab: "ر", latin: "Ro" }, { arab: "ز", latin: "Zay" }, { arab: "س", latin: "Sin" },
+            { arab: "ش", latin: "Syin" }, { arab: "ص", latin: "Shod" }, { arab: "ض", latin: "Dhod" },
+            { arab: "ط", latin: "Tho" }, { arab: "ظ", latin: "Zho" }, { arab: "ع", latin: "'Ain" },
+            { arab: "غ", latin: "Ghoin" }, { arab: "ف", latin: "Fa" }, { arab: "ق", latin: "Qof" },
+            { arab: "ك", latin: "Kaf" }, { arab: "ل", latin: "Lam" }, { arab: "م", latin: "Mim" },
+            { arab: "ن", latin: "Nun" }, { arab: "و", latin: "Wawu" }, { arab: "هـ", latin: "Ha" },
+            { arab: "ي", latin: "Ya" }
+        ];
+        let hijaiyahIndex = 0;
+        let audioCtx = null;
+
+        function playPopAndHijaiyah(hijaiyahObj) {
+            if (!isSoundEnabled) return;
+
+            try {
+                if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+                if (audioCtx.state === 'suspended') audioCtx.resume();
+
+                const osc = audioCtx.createOscillator();
+                const gain = audioCtx.createGain();
+                osc.type = 'sine';
+                osc.frequency.setValueAtTime(320, audioCtx.currentTime);
+                osc.frequency.exponentialRampToValueAtTime(680, audioCtx.currentTime + 0.08);
+
+                gain.gain.setValueAtTime(0.25, audioCtx.currentTime);
+                gain.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + 0.09);
+
+                osc.connect(gain);
+                gain.connect(audioCtx.destination);
+                osc.start();
+                osc.stop(audioCtx.currentTime + 0.09);
+            } catch (e) {}
+
+            if ('speechSynthesis' in window) {
+                window.speechSynthesis.cancel();
+                const utterance = new SpeechSynthesisUtterance(hijaiyahObj.latin);
+                utterance.lang = 'id-ID';
+                utterance.rate = 1.25;
+                utterance.pitch = 1.2;
+                window.speechSynthesis.speak(utterance);
+            }
+        }
+
+        document.getElementById('btn-sound-toggle').addEventListener('click', () => {
+            isSoundEnabled = !isSoundEnabled;
+            const icon = document.getElementById('sound-icon');
+            icon.className = isSoundEnabled ? 'fa-solid fa-volume-high text-sm' : 'fa-solid fa-volume-xmark text-sm text-rose-500';
+            showToast(isSoundEnabled ? "Suara Hijaiyah Aktif" : "Suara Dimatikan", "info");
+        });
+
+        function checkAuthAndPrompt() {
+            if (!isFirebaseReady) {
+                openModal('login-modal');
+                return;
+            }
+
+            onAuthStateChanged(auth, async (user) => {
+                if (user) {
+                    currentUser = user;
+                    isAdmin = ADMIN_EMAILS.includes(user.email || "");
+                    
+                    try {
+                        const userRef = ref(db, `santri_scores/${user.uid}`);
+                        const snap = await get(userRef);
+
+                        if (snap.exists() && snap.val().username) {
+                            userProfile = snap.val();
+                            localClicks = userProfile.clicks || 0;
+                            closeModal('login-modal');
+                            closeModal('username-modal');
+                            applyUserSession();
+                        } else {
+                            closeModal('login-modal');
+                            openModal('username-modal');
+                        }
+                    } catch (err) {
+                        console.error(err);
+                        closeModal('login-modal');
+                        openModal('username-modal');
+                    }
+                } else {
+                    openModal('login-modal');
+                }
+            });
+        }
+
+        document.getElementById('btn-google-login').addEventListener('click', async () => {
+            requestAutoFullscreen();
+            if (!isFirebaseReady) {
+                showToast("Konfigurasi Firebase belum terhubung", "error");
+                return;
+            }
+
+            try {
+                const provider = new GoogleAuthProvider();
+                await signInWithPopup(auth, provider);
+                showToast("Berhasil masuk dengan akun Google!", "success");
+            } catch (error) {
+                console.error(error);
+                showToast("Gagal masuk dengan Google. Pastikan domain sudah ditambahkan di Firebase Auth.", "error");
+            }
+        });
+
+        const inputUsername = document.getElementById('input-username');
+        const charCounter = document.getElementById('char-counter');
+
+        inputUsername.addEventListener('input', () => {
+            charCounter.textContent = `${inputUsername.value.length} / 12 karakter`;
+        });
+
+        document.getElementById('username-form').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const rawName = inputUsername.value.trim();
+            if (!rawName || rawName.length > 12) {
+                showToast("Username wajib diisi (maksimal 12 karakter)", "warning");
+                return;
+            }
+
+            const newProfile = {
+                uid: currentUser.uid,
+                username: rawName,
+                email: currentUser.email || "",
+                clicks: 0,
+                updatedAt: Date.now()
+            };
+
+            if (isFirebaseReady && currentUser) {
+                try {
+                    const userRef = ref(db, `santri_scores/${currentUser.uid}`);
+                    await set(userRef, newProfile);
+                } catch (err) {
+                    console.error(err);
+                    showToast("Gagal menyimpan profil ke Realtime Database", "error");
+                    return;
+                }
+            }
+
+            userProfile = newProfile;
+            localClicks = 0;
+            closeModal('username-modal');
+            applyUserSession();
+            showToast(`Ahlan wa Sahlan, ${rawName}!`, "success");
+        });
+
+        function applyUserSession() {
+            document.getElementById('user-pill').classList.remove('hidden');
+            document.getElementById('user-pill').classList.add('flex');
+            document.getElementById('nav-username').textContent = userProfile.username;
+            document.getElementById('user-score-display').textContent = localClicks.toLocaleString('id-ID');
+
+            if (isAdmin) {
+                document.getElementById('admin-badge').classList.remove('hidden');
+                document.getElementById('btn-edit-marquee').classList.remove('hidden');
+                const btnAnn = document.getElementById('btn-add-announcement');
+                btnAnn.classList.remove('hidden');
+                btnAnn.classList.add('flex');
+                const btnNotif = document.getElementById('btn-open-send-notif');
+                btnNotif.classList.remove('hidden');
+                btnNotif.classList.add('flex');
+            }
+
+            if (isFirebaseReady) {
+                listenRealtimeData();
+            }
+        }
+
+        const popArea = document.getElementById('pop-area');
+        const imgClosed = document.getElementById('img-santri-closed');
+        const imgOpen = document.getElementById('img-santri-open');
+        const scoreDisplay = document.getElementById('user-score-display');
+        const hijaiyahLabel = document.getElementById('current-hijaiyah-label');
+        let isKeyDown = false;
+
+        function handlePopDown(clientX, clientY) {
+            if (!userProfile) return;
+
+            imgClosed.classList.add('hidden');
+            imgOpen.classList.remove('hidden');
+            popArea.classList.remove('pop-active');
+            void popArea.offsetWidth;
+            popArea.classList.add('pop-active');
+
+            localClicks++;
+            pendingSyncClicks++;
+            scoreDisplay.textContent = localClicks.toLocaleString('id-ID');
+            scoreDisplay.style.transform = 'scale(1.12)';
+            setTimeout(() => scoreDisplay.style.transform = 'scale(1)', 90);
+
+            const currentH = hijaiyahList[hijaiyahIndex];
+            hijaiyahLabel.textContent = `${currentH.arab} (${currentH.latin})`;
+            playPopAndHijaiyah(currentH);
+            hijaiyahIndex = (hijaiyahIndex + 1) % hijaiyahList.length;
+
+            spawnPopParticle(clientX, clientY, currentH.arab);
+            updateLocalRankPreview();
+        }
+
+        function handlePopUp() {
+            imgOpen.classList.add('hidden');
+            imgClosed.classList.remove('hidden');
+        }
+
+        function spawnPopParticle(x, y, arabChar) {
+            const particle = document.createElement('div');
+            const randomRot = (Math.random() * 34 - 17).toFixed(1) + 'deg';
+            const colors = ['text-amber-500', 'text-emerald-600', 'text-orange-500', 'text-teal-600'];
+            const colorClass = colors[Math.floor(Math.random() * colors.length)];
+
+            particle.className = `pop-particle font-display font-extrabold text-2xl sm:text-3xl ${colorClass} flex items-center gap-1`;
+            particle.style.left = `${x}px`;
+            particle.style.top = `${y - 20}px`;
+            particle.style.setProperty('--rot', randomRot);
+            particle.innerHTML = `<span>+1</span> <span class="text-xl bg-white/90 px-2 py-0.5 rounded-full shadow">${arabChar}</span>`;
+
+            document.body.appendChild(particle);
+            setTimeout(() => particle.remove(), 750);
+        }
+
+        popArea.addEventListener('pointerdown', (e) => {
+            e.preventDefault();
+            handlePopDown(e.clientX, e.clientY);
+        });
+
+        window.addEventListener('pointerup', handlePopUp);
+        window.addEventListener('pointercancel', handlePopUp);
+
+        window.addEventListener('keydown', (e) => {
+            if (e.code === 'Space' && !isKeyDown && document.activeElement.tagName !== 'INPUT' && document.activeElement.tagName !== 'TEXTAREA' && document.activeElement.tagName !== 'SELECT') {
+                e.preventDefault();
+                isKeyDown = true;
+                const rect = popArea.getBoundingClientRect();
+                handlePopDown(rect.left + rect.width / 2, rect.top + rect.height / 2);
+            }
+        });
+
+        window.addEventListener('keyup', (e) => {
+            if (e.code === 'Space') {
+                isKeyDown = false;
+                handlePopUp();
+            }
+        });
+
+        async function flushPendingClicks() {
+            if (pendingSyncClicks > 0 && isFirebaseReady && currentUser && userProfile) {
+                const toSync = pendingSyncClicks;
+                pendingSyncClicks = 0;
+                try {
+                    const userRef = ref(db, `santri_scores/${currentUser.uid}`);
+                    await update(userRef, {
+                        clicks: increment(toSync),
+                        updatedAt: serverTimestamp()
+                    });
+                } catch (err) {
+                    pendingSyncClicks += toSync;
+                }
+            }
+        }
+
+        setInterval(flushPendingClicks, 2500);
+        document.addEventListener('visibilitychange', () => {
+            if (document.visibilityState === 'hidden') flushPendingClicks();
+        });
+
+        function listenRealtimeData() {
+            const scoresRef = ref(db, 'santri_scores');
+            onValue(scoresRef, (snapshot) => {
+                const data = snapshot.val() || {};
+                const list = Object.keys(data).map(key => ({
+                    id: key,
+                    ...data[key]
+                }));
+                allUsersList = list;
+                renderLeaderboard(list);
+            });
+
+            const marqueeRef = ref(db, 'balai_settings/marquee');
+            onValue(marqueeRef, (snapshot) => {
+                const val = snapshot.val();
+                if (val && val.text) {
+                    document.getElementById('marquee-display').textContent = val.text;
+                    document.getElementById('input-marquee-text').value = val.text;
+                }
+            });
+
+            const annRef = ref(db, 'balai_announcements');
+            onValue(annRef, (snapshot) => {
+                const data = snapshot.val() || {};
+                const now = Date.now();
+                const validAnns = [];
+
+                Object.keys(data).forEach(key => {
+                    const item = data[key];
+                    const createdMs = item.createdAtMs || 0;
+                    if (createdMs > 0 && (now - createdMs) >= SEVEN_DAYS_MS) {
+                        remove(ref(db, `balai_announcements/${key}`)).catch(() => {});
+                    } else {
+                        validAnns.push({ id: key, ...item });
+                    }
+                });
+
+                validAnns.sort((a, b) => (b.createdAtMs || 0) - (a.createdAtMs || 0));
+                renderAnnouncements(validAnns);
+            });
+
+            const notifRef = ref(db, 'balai_notifications');
+            onValue(notifRef, (snapshot) => {
+                const data = snapshot.val() || {};
+                const now = Date.now();
+                const validNotifs = [];
+
+                Object.keys(data).forEach(key => {
+                    const item = data[key];
+                    const createdMs = item.createdAtMs || 0;
+                    if (createdMs > 0 && (now - createdMs) >= SEVEN_DAYS_MS) {
+                        remove(ref(db, `balai_notifications/${key}`)).catch(() => {});
+                    } else {
+                        validNotifs.push({ id: key, ...item });
+                    }
+                });
+
+                validNotifs.sort((a, b) => (b.createdAtMs || 0) - (a.createdAtMs || 0));
+                renderNotifications(validNotifs);
+            });
+        }
+
+        function updateLocalRankPreview() {
+            const updated = allUsersList.map(u => 
+                u.id === currentUser?.uid ? { ...u, clicks: localClicks } : u
+            );
+            renderLeaderboard(updated);
+        }
+
+        function renderLeaderboard(users) {
+            const sorted = [...users].sort((a, b) => (b.clicks || 0) - (a.clicks || 0));
+            const totalGlobal = sorted.reduce((acc, item) => acc + (item.clicks || 0), 0);
+            document.getElementById('global-score-display').textContent = totalGlobal.toLocaleString('id-ID');
+
+            const myIndex = sorted.findIndex(u => u.id === currentUser?.uid);
+            document.getElementById('user-rank-display').textContent = myIndex !== -1 ? `#${myIndex + 1}` : '#-';
+
+            const podiumContainer = document.getElementById('podium-container');
+            const top3 = [sorted[1], sorted[0], sorted[2]];
+            const podiumStyles = [
+                { rank: 2, height: 'h-24', bg: 'from-slate-200 to-slate-300', badge: 'bg-slate-600', iconHtml: '<i class="fa-solid fa-medal text-slate-500 text-xl"></i>' },
+                { rank: 1, height: 'h-32', bg: 'from-amber-200 via-yellow-300 to-amber-400', badge: 'bg-amber-600', iconHtml: '<i class="fa-solid fa-crown text-amber-500 text-2xl"></i>' },
+                { rank: 3, height: 'h-20', bg: 'from-orange-200 to-amber-300', badge: 'bg-orange-700', iconHtml: '<i class="fa-solid fa-award text-orange-600 text-xl"></i>' }
+            ];
+
+            podiumContainer.innerHTML = top3.map((santri, idx) => {
+                const st = podiumStyles[idx];
+                if (!santri) return `<div class="opacity-30 text-center text-xs py-6 bg-slate-100 rounded-2xl">Kosong</div>`;
+                return `
+                    <div class="flex flex-col items-center">
+                        <span class="mb-1.5">${st.iconHtml}</span>
+                        <span class="font-bold text-xs sm:text-sm text-slate-800 truncate max-w-[95px] mb-1">${santri.username}</span>
+                        <div class="w-full ${st.height} rounded-t-2xl bg-gradient-to-b ${st.bg} flex flex-col items-center justify-center p-2 shadow-inner border-t-2 border-white">
+                            <span class="px-2 py-0.5 rounded-full ${st.badge} text-white text-[10px] font-extrabold mb-1">#${st.rank}</span>
+                            <span class="font-display font-extrabold text-xs sm:text-sm text-slate-900">${(santri.clicks || 0).toLocaleString('id-ID')}</span>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+
+            const listEl = document.getElementById('leaderboard-list');
+            listEl.innerHTML = sorted.map((santri, index) => {
+                const isMe = santri.id === currentUser?.uid;
+                return `
+                    <div class="flex items-center justify-between p-3 rounded-2xl border ${isMe ? 'bg-emerald-50 border-emerald-400 shadow-sm' : 'bg-white border-slate-100'} transition-all">
+                        <div class="flex items-center gap-3">
+                            <span class="w-7 h-7 rounded-xl ${index < 3 ? 'bg-amber-100 text-amber-800' : 'bg-slate-100 text-slate-600'} font-display font-bold text-xs flex items-center justify-center">
+                                ${index + 1}
+                            </span>
+                            <div>
+                                <p class="font-bold text-sm text-slate-800 flex items-center gap-1.5">
+                                    <span>${santri.username}</span>
+                                    ${isMe ? '<span class="text-[10px] px-1.5 py-0.5 rounded bg-emerald-600 text-white">Kamu</span>' : ''}
+                                </p>
+                            </div>
+                        </div>
+                        <span class="font-display font-bold text-sm sm:text-base text-emerald-800">
+                            ${(santri.clicks || 0).toLocaleString('id-ID')} <span class="text-[10px] font-sans text-slate-400">klik</span>
+                        </span>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function renderAnnouncements(list) {
+            const container = document.getElementById('announcements-list');
+            if (list.length === 0) {
+                container.innerHTML = `
+                    <div class="p-4 rounded-2xl bg-emerald-50/70 border border-emerald-200/80">
+                        <div class="flex items-center justify-between mb-1">
+                            <span class="inline-flex items-center gap-1.5 text-xs font-extrabold text-emerald-800 uppercase tracking-wider"><i class="fa-solid fa-shield-halved text-emerald-600"></i> Pengurus Balai</span>
+                            <span class="text-[11px] text-slate-400 font-medium">Aktif</span>
+                        </div>
+                        <h4 class="font-bold text-slate-800 text-base mb-1">Selamat Datang di PopSantri Najmushshaghir!</h4>
+                        <p class="text-sm text-slate-600 leading-relaxed">Gunakan sarana ini untuk menjaga semangat kebersamaan santri. Pengumuman terbaru dari pengurus akan tampil di sini.</p>
+                    </div>
+                `;
+                return;
+            }
+
+            container.innerHTML = list.map(item => `
+                <div class="p-4 rounded-2xl bg-gradient-to-r from-emerald-50/90 to-amber-50/60 border border-emerald-200/80 relative group">
+                    <div class="flex items-center justify-between mb-1.5">
+                        <span class="inline-flex items-center gap-1.5 text-[11px] font-extrabold text-emerald-800 bg-emerald-200/60 px-2.5 py-0.5 rounded-full">
+                            <i class="fa-solid fa-bullhorn text-amber-600"></i> ${item.author || 'Admin Balai'}
+                        </span>
+                        <div class="flex items-center gap-2">
+                            <span class="text-[11px] text-slate-400 font-medium"><i class="fa-regular fa-clock mr-1"></i>${item.dateLabel || ''}</span>
+                            ${isAdmin ? `<button onclick="deleteAnnouncement('${item.id}')" class="text-rose-400 hover:text-rose-600 text-xs p-1 cursor-pointer" title="Hapus"><i class="fa-solid fa-trash-can"></i></button>` : ''}
+                        </div>
+                    </div>
+                    <h4 class="font-bold text-slate-800 text-base mb-1">${item.title}</h4>
+                    <p class="text-sm text-slate-600 leading-relaxed whitespace-pre-line">${item.body}</p>
+                </div>
+            `).join('');
+        }
+
+        function renderNotifications(list) {
+            const container = document.getElementById('notifications-list');
+            const badge = document.getElementById('notif-badge');
+
+            if (list.length > 0) {
+                latestNotifTimestamp = list[0].createdAtMs || 0;
+                const unreadCount = list.filter(n => (n.createdAtMs || 0) > lastReadNotifTimestamp).length;
+                if (unreadCount > 0) {
+                    badge.textContent = unreadCount > 9 ? '9+' : unreadCount;
+                    badge.classList.remove('hidden');
+                } else {
+                    badge.classList.add('hidden');
+                }
+            } else {
+                badge.classList.add('hidden');
+            }
+
+            if (list.length === 0) {
+                container.innerHTML = `<div class="text-center py-8 text-slate-400 text-sm"><i class="fa-regular fa-bell-slash text-2xl mb-2 block"></i>Belum ada pemberitahuan baru.</div>`;
+                return;
+            }
+
+            container.innerHTML = list.map(item => `
+                <div class="p-3.5 rounded-2xl bg-slate-50 border border-slate-200/80 flex items-start gap-3">
+                    <div class="w-9 h-9 rounded-xl bg-emerald-100 text-emerald-700 flex items-center justify-center shrink-0 mt-0.5">
+                        <i class="fa-solid ${item.icon || 'fa-bell'}"></i>
+                    </div>
+                    <div class="flex-1 min-w-0">
+                        <div class="flex items-center justify-between gap-2 mb-0.5">
+                            <h4 class="font-bold text-sm text-slate-800 truncate">${item.title}</h4>
+                            ${isAdmin ? `<button onclick="deleteNotification('${item.id}')" class="text-rose-400 hover:text-rose-600 text-xs cursor-pointer" title="Hapus"><i class="fa-solid fa-trash-can"></i></button>` : ''}
+                        </div>
+                        <p class="text-xs text-slate-600 leading-relaxed mb-1">${item.body}</p>
+                        <span class="text-[10px] font-semibold text-slate-400">${item.author || 'Admin'} &bull; ${item.dateLabel || ''}</span>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        document.getElementById('form-marquee').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            if (!isAdmin) return;
+            const newText = document.getElementById('input-marquee-text').value.trim();
+            if (!newText) return;
+
+            try {
+                await set(ref(db, 'balai_settings/marquee'), {
+                    text: newText,
+                    updatedBy: userProfile.username,
+                    updatedAt: Date.now()
+                });
+                showToast("Teks berjalan berhasil diperbarui!", "success");
+            } catch (err) {
+                showToast("Gagal memperbarui teks berjalan", "error");
+            }
+            closeModal('admin-marquee-modal');
+        });
+
+        document.getElementById('form-announcement').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            if (!isAdmin) return;
+            const title = document.getElementById('input-ann-title').value.trim();
+            const body = document.getElementById('input-ann-body').value.trim();
+            if (!title || !body) return;
+
+            const now = new Date();
+            const dateLabel = now.toLocaleDateString('id-ID', { day: 'numeric', month: 'short', year: 'numeric' });
+            const payload = {
+                title,
+                body,
+                author: userProfile.username,
+                dateLabel,
+                createdAtMs: Date.now()
+            };
+
+            try {
+                await push(ref(db, 'balai_announcements'), payload);
+                showToast("Pengumuman berhasil diterbitkan!", "success");
+            } catch (err) {
+                showToast("Gagal mengirim pengumuman", "error");
+            }
+
+            document.getElementById('form-announcement').reset();
+            closeModal('admin-announcement-modal');
+        });
+
+        document.getElementById('form-notification').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            if (!isAdmin) return;
+            const icon = document.getElementById('input-notif-icon').value;
+            const title = document.getElementById('input-notif-title').value.trim();
+            const body = document.getElementById('input-notif-body').value.trim();
+            if (!title || !body) return;
+
+            const now = new Date();
+            const dateLabel = now.toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' }) + ' WIB';
+            const payload = {
+                icon,
+                title,
+                body,
+                author: userProfile.username,
+                dateLabel,
+                createdAtMs: Date.now()
+            };
+
+            try {
+                await push(ref(db, 'balai_notifications'), payload);
+                showToast("Pemberitahuan berhasil dikirim ke seluruh santri!", "success");
+            } catch (err) {
+                showToast("Gagal mengirim pemberitahuan", "error");
+            }
+
+            document.getElementById('form-notification').reset();
+            closeModal('admin-notif-modal');
+        });
+
+        window.deleteAnnouncement = async function(id) {
+            if (!isAdmin || !isFirebaseReady) return;
+            try {
+                await remove(ref(db, `balai_announcements/${id}`));
+                showToast("Pengumuman dihapus", "info");
+            } catch (err) {
+                showToast("Gagal menghapus pengumuman", "error");
+            }
+        };
+
+        window.deleteNotification = async function(id) {
+            if (!isAdmin || !isFirebaseReady) return;
+            try {
+                await remove(ref(db, `balai_notifications/${id}`));
+                showToast("Pemberitahuan dihapus", "info");
+            } catch (err) {
+                showToast("Gagal menghapus pemberitahuan", "error");
+            }
+        };
+    </script>
+</body>
+</html>

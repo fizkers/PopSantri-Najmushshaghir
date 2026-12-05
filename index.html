@@ -498,8 +498,10 @@
 
         const SEVEN_DAYS_MS = 7 * 24 * 60 * 60 * 1000;
 
-        document.getElementById('img-santri-closed').src = GITHUB_IMG_DIAM;
-        document.getElementById('img-santri-open').src = GITHUB_IMG_POP;
+        const imgClosedEl = document.getElementById('img-santri-closed');
+        const imgOpenEl = document.getElementById('img-santri-open');
+        if (imgClosedEl) imgClosedEl.src = GITHUB_IMG_DIAM;
+        if (imgOpenEl) imgOpenEl.src = GITHUB_IMG_POP;
 
         let loadProgress = 0;
         const loadingBar = document.getElementById('loading-bar');
@@ -515,23 +517,48 @@
             "Selesai! Selamat datang..."
         ];
 
+        const loadingStartTime = Date.now();
+        const MAX_LOADING_MS = 55000;
+
+        function finishLoadingScreen() {
+            if (isLoadingComplete) return;
+            isLoadingComplete = true;
+            loadProgress = 100;
+            if (loadingBar) loadingBar.style.width = '100%';
+            if (loadingPercent) loadingPercent.textContent = '100%';
+            if (loadingStatus) loadingStatus.textContent = statusMessages[statusMessages.length - 1];
+
+            if (loadingScreen) {
+                loadingScreen.classList.add('opacity-0', 'pointer-events-none');
+                setTimeout(() => {
+                    loadingScreen.remove();
+                    checkAuthAndPrompt();
+                }, 350);
+            } else {
+                checkAuthAndPrompt();
+            }
+        }
+
         const loadingInterval = setInterval(() => {
-            const step = Math.floor(Math.random() * 8) + 4;
+            const elapsed = Date.now() - loadingStartTime;
+            if (elapsed >= MAX_LOADING_MS) {
+                clearInterval(loadingInterval);
+                finishLoadingScreen();
+                return;
+            }
+
+            const step = Math.floor(Math.random() * 9) + 6;
             loadProgress = Math.min(100, loadProgress + step);
-            
-            loadingBar.style.width = `${loadProgress}%`;
-            loadingPercent.textContent = `${loadProgress}%`;
+
+            if (loadingBar) loadingBar.style.width = `${loadProgress}%`;
+            if (loadingPercent) loadingPercent.textContent = `${loadProgress}%`;
 
             const msgIndex = Math.min(statusMessages.length - 1, Math.floor((loadProgress / 100) * statusMessages.length));
-            loadingStatus.textContent = statusMessages[msgIndex];
+            if (loadingStatus) loadingStatus.textContent = statusMessages[msgIndex];
 
             if (loadProgress >= 100) {
                 clearInterval(loadingInterval);
-                setTimeout(() => {
-                    loadingScreen.classList.add('opacity-0', 'pointer-events-none');
-                    setTimeout(() => loadingScreen.remove(), 500);
-                    checkAuthAndPrompt();
-                }, 400);
+                setTimeout(finishLoadingScreen, 250);
             }
         }, 120);
 
@@ -556,141 +583,10 @@
         let isSoundEnabled = true;
         let latestNotifTimestamp = 0;
         let lastReadNotifTimestamp = Number(sessionStorage.getItem('najm_last_read_notif') || 0);
-
-        window.showToast = function(message, type = 'success') {
-            const container = document.getElementById('toast-container');
-            const toast = document.createElement('div');
-            
-            const styles = {
-                success: 'bg-emerald-800 border-emerald-400 text-white',
-                warning: 'bg-amber-600 border-amber-300 text-white',
-                error:   'bg-rose-700 border-rose-400 text-white',
-                info:    'bg-slate-800 border-sky-400 text-white'
-            };
-
-            const icons = {
-                success: 'fa-circle-check text-emerald-300',
-                warning: 'fa-triangle-exclamation text-amber-200',
-                error:   'fa-circle-xmark text-rose-200',
-                info:    'fa-circle-info text-sky-300'
-            };
-
-            toast.className = `${styles[type] || styles.info} border-l-4 px-4 py-3 rounded-2xl shadow-xl flex items-center gap-3 text-xs sm:text-sm font-semibold transform transition-all duration-300 translate-x-full opacity-0 pointer-events-auto`;
-            toast.innerHTML = `
-                <i class="fa-solid ${icons[type] || icons.info} text-base"></i>
-                <span class="flex-1">${message}</span>
-            `;
-
-            container.appendChild(toast);
-            requestAnimationFrame(() => {
-                toast.classList.remove('translate-x-full', 'opacity-0');
-            });
-
-            setTimeout(() => {
-                toast.classList.add('translate-x-full', 'opacity-0');
-                setTimeout(() => toast.remove(), 300);
-            }, 3200);
-        };
-
-        window.openModal = function(id) {
-            const el = document.getElementById(id);
-            if (el) {
-                el.classList.remove('hidden');
-                el.classList.add('flex');
-            }
-        };
-
-        window.closeModal = function(id) {
-            const el = document.getElementById(id);
-            if (el) {
-                el.classList.add('hidden');
-                el.classList.remove('flex');
-            }
-        };
-
-        document.getElementById('btn-notif-bell').addEventListener('click', () => {
-            openModal('notification-drawer-modal');
-            if (latestNotifTimestamp > 0) {
-                lastReadNotifTimestamp = latestNotifTimestamp;
-                sessionStorage.setItem('najm_last_read_notif', String(lastReadNotifTimestamp));
-                document.getElementById('notif-badge').classList.add('hidden');
-            }
-        });
-
-        function requestAutoFullscreen() {
-            const docEl = document.documentElement;
-            if (!document.fullscreenElement && docEl.requestFullscreen) {
-                docEl.requestFullscreen().catch(() => {});
-            }
-        }
-
-        document.addEventListener('click', () => {
-            requestAutoFullscreen();
-        }, { once: true });
-
-        document.getElementById('btn-fullscreen').addEventListener('click', () => {
-            if (!document.fullscreenElement) {
-                document.documentElement.requestFullscreen().catch(() => {
-                    showToast("Perangkat tidak mendukung mode layar penuh otomatis", "info");
-                });
-            } else {
-                document.exitFullscreen().catch(() => {});
-            }
-        });
-
-        const hijaiyahList = [
-            { arab: "ا", latin: "Alif" }, { arab: "ب", latin: "Ba" }, { arab: "ت", latin: "Ta" },
-            { arab: "ث", latin: "Tsa" }, { arab: "ج", latin: "Jim" }, { arab: "ح", latin: "Ha" },
-            { arab: "خ", latin: "Kho" }, { arab: "د", latin: "Dal" }, { arab: "ذ", latin: "Dzal" },
-            { arab: "ر", latin: "Ro" }, { arab: "ز", latin: "Zay" }, { arab: "س", latin: "Sin" },
-            { arab: "ش", latin: "Syin" }, { arab: "ص", latin: "Shod" }, { arab: "ض", latin: "Dhod" },
-            { arab: "ط", latin: "Tho" }, { arab: "ظ", latin: "Zho" }, { arab: "ع", latin: "'Ain" },
-            { arab: "غ", latin: "Ghoin" }, { arab: "ف", latin: "Fa" }, { arab: "ق", latin: "Qof" },
-            { arab: "ك", latin: "Kaf" }, { arab: "ل", latin: "Lam" }, { arab: "م", latin: "Mim" },
-            { arab: "ن", latin: "Nun" }, { arab: "و", latin: "Wawu" }, { arab: "هـ", latin: "Ha" },
-            { arab: "ي", latin: "Ya" }
-        ];
-        let hijaiyahIndex = 0;
-        let audioCtx = null;
-
-        function playPopAndHijaiyah(hijaiyahObj) {
-            if (!isSoundEnabled) return;
-
-            try {
-                if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-                if (audioCtx.state === 'suspended') audioCtx.resume();
-
-                const osc = audioCtx.createOscillator();
-                const gain = audioCtx.createGain();
-                osc.type = 'sine';
-                osc.frequency.setValueAtTime(320, audioCtx.currentTime);
-                osc.frequency.exponentialRampToValueAtTime(680, audioCtx.currentTime + 0.08);
-
-                gain.gain.setValueAtTime(0.25, audioCtx.currentTime);
-                gain.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + 0.09);
-
-                osc.connect(gain);
-                gain.connect(audioCtx.destination);
-                osc.start();
-                osc.stop(audioCtx.currentTime + 0.09);
-            } catch (e) {}
-
-            if ('speechSynthesis' in window) {
-                window.speechSynthesis.cancel();
-                const utterance = new SpeechSynthesisUtterance(hijaiyahObj.latin);
-                utterance.lang = 'id-ID';
-                utterance.rate = 1.25;
-                utterance.pitch = 1.2;
-                window.speechSynthesis.speak(utterance);
-            }
-        }
-
-        document.getElementById('btn-sound-toggle').addEventListener('click', () => {
-            isSoundEnabled = !isSoundEnabled;
-            const icon = document.getElementById('sound-icon');
-            icon.className = isSoundEnabled ? 'fa-solid fa-volume-high text-sm' : 'fa-solid fa-volume-xmark text-sm text-rose-500';
-            showToast(isSoundEnabled ? "Suara Hijaiyah Aktif" : "Suara Dimatikan", "info");
-        });
+        let isLoadingComplete = false;
+        let pendingAuthUser = null;
+        let isProcessingAuthUser = false;
+        let hasInitializedRealtime = false;
 
         function checkAuthAndPrompt() {
             if (!isFirebaseReady) {
@@ -698,32 +594,114 @@
                 return;
             }
 
-            onAuthStateChanged(auth, async (user) => {
-                if (user) {
-                    currentUser = user;
-                    isAdmin = ADMIN_EMAILS.includes(user.email || "");
-                    
-                    try {
-                        const userRef = ref(db, `santri_scores/${user.uid}`);
-                        const snap = await get(userRef);
+            const activeUser = pendingAuthUser || auth.currentUser || currentUser;
+            if (activeUser) {
+                processAuthenticatedUser(activeUser);
+                return;
+            }
 
-                        if (snap.exists() && snap.val().username) {
-                            userProfile = snap.val();
-                            localClicks = userProfile.clicks || 0;
-                            closeModal('login-modal');
-                            closeModal('username-modal');
-                            applyUserSession();
-                        } else {
-                            closeModal('login-modal');
-                            openModal('username-modal');
-                        }
-                    } catch (err) {
-                        console.error(err);
-                        closeModal('login-modal');
-                        openModal('username-modal');
+            openModal('login-modal');
+        }
+
+        async function processAuthenticatedUser(user) {
+            if (!user) return;
+            if (isProcessingAuthUser) return;
+
+            isProcessingAuthUser = true;
+            currentUser = user;
+            pendingAuthUser = user;
+            const userEmail = (user.email || "").toLowerCase();
+            isAdmin = ADMIN_EMAILS.map(e => e.toLowerCase()).includes(userEmail);
+
+            closeModal('login-modal');
+
+            let resolvedProfile = null;
+            const cachedName = localStorage.getItem(`najm_username_${user.uid}`);
+            const cachedClicks = Number(localStorage.getItem(`najm_clicks_${user.uid}`) || 0);
+
+            try {
+                const userRef = ref(db, `santri_scores/${user.uid}`);
+                const snap = await get(userRef);
+
+                if (snap.exists() && snap.val() && snap.val().username) {
+                    const remoteData = snap.val();
+                    const cleanName = String(remoteData.username).trim().slice(0, 12);
+                    const remoteClicks = Number(remoteData.clicks || 0);
+                    localClicks = Math.max(localClicks, remoteClicks, cachedClicks);
+                    resolvedProfile = {
+                        username: cleanName,
+                        email: user.email || remoteData.email || "",
+                        clicks: localClicks
+                    };
+                    localStorage.setItem(`najm_username_${user.uid}`, cleanName);
+                    localStorage.setItem(`najm_clicks_${user.uid}`, String(localClicks));
+                } else if (cachedName && cachedName.trim().length > 0) {
+                    const cleanCached = cachedName.trim().slice(0, 12);
+                    localClicks = Math.max(localClicks, cachedClicks);
+                    resolvedProfile = {
+                        username: cleanCached,
+                        email: user.email || "",
+                        clicks: localClicks
+                    };
+                    await set(userRef, {
+                        username: cleanCached,
+                        email: user.email || "",
+                        clicks: localClicks,
+                        updatedAt: serverTimestamp()
+                    }).catch(() => {});
+                }
+            } catch (err) {
+                console.error(err);
+                if (cachedName && cachedName.trim().length > 0) {
+                    const cleanCached = cachedName.trim().slice(0, 12);
+                    localClicks = Math.max(localClicks, cachedClicks);
+                    resolvedProfile = {
+                        username: cleanCached,
+                        email: user.email || "",
+                        clicks: localClicks
+                    };
+                }
+            } finally {
+                isProcessingAuthUser = false;
+            }
+
+            if (resolvedProfile && resolvedProfile.username) {
+                userProfile = resolvedProfile;
+                closeModal('login-modal');
+                closeModal('username-modal');
+                applyUserSession();
+            } else {
+                closeModal('login-modal');
+                openModal('username-modal');
+                setTimeout(() => {
+                    const unameInput = document.getElementById('input-username');
+                    if (unameInput) {
+                        unameInput.focus();
+                        charCounter.textContent = `${unameInput.value.length} / 12 karakter`;
+                    }
+                }, 120);
+            }
+        }
+
+        if (isFirebaseReady) {
+            onAuthStateChanged(auth, (user) => {
+                if (user) {
+                    pendingAuthUser = user;
+                    currentUser = user;
+                    closeModal('login-modal');
+                    if (isLoadingComplete) {
+                        processAuthenticatedUser(user);
                     }
                 } else {
-                    openModal('login-modal');
+                    pendingAuthUser = null;
+                    currentUser = null;
+                    userProfile = null;
+                    isAdmin = false;
+                    hasInitializedRealtime = false;
+                    closeModal('username-modal');
+                    if (isLoadingComplete) {
+                        openModal('login-modal');
+                    }
                 }
             });
         }
@@ -735,13 +713,34 @@
                 return;
             }
 
+            const btnLogin = document.getElementById('btn-google-login');
+            btnLogin.disabled = true;
+
             try {
                 const provider = new GoogleAuthProvider();
-                await signInWithPopup(auth, provider);
+                provider.setCustomParameters({ prompt: 'select_account' });
+                const result = await signInWithPopup(auth, provider);
+                const authedUser = result?.user || auth.currentUser;
+                closeModal('login-modal');
                 showToast("Berhasil masuk dengan akun Google!", "success");
+                if (authedUser) {
+                    pendingAuthUser = authedUser;
+                    currentUser = authedUser;
+                    isLoadingComplete = true;
+                    await processAuthenticatedUser(authedUser);
+                }
             } catch (error) {
                 console.error(error);
-                showToast("Gagal masuk dengan Google. Pastikan domain sudah ditambahkan di Firebase Auth.", "error");
+                if (auth.currentUser) {
+                    pendingAuthUser = auth.currentUser;
+                    currentUser = auth.currentUser;
+                    closeModal('login-modal');
+                    await processAuthenticatedUser(auth.currentUser);
+                } else {
+                    showToast("Gagal masuk dengan Google. Periksa domain di Firebase Authentication.", "error");
+                }
+            } finally {
+                btnLogin.disabled = false;
             }
         });
 
@@ -749,74 +748,485 @@
         const charCounter = document.getElementById('char-counter');
 
         inputUsername.addEventListener('input', () => {
-            charCounter.textContent = `${inputUsername.value.length} / 12 karakter`;
+            if (inputUsername.value.length > 12) {
+                inputUsername.value = inputUsername.value.slice(0, 12);
+            }
+            const len = inputUsername.value.length;
+            charCounter.textContent = `${len} / 12 karakter`;
         });
 
         document.getElementById('username-form').addEventListener('submit', async (e) => {
             e.preventDefault();
-            const rawName = inputUsername.value.trim();
-            if (!rawName || rawName.length > 12) {
-                showToast("Username wajib diisi (maksimal 12 karakter)", "warning");
+            const activeUser = currentUser || pendingAuthUser || auth.currentUser;
+            if (!activeUser) {
+                showToast("Sesi login belum ditemukan, silakan login Google kembali.", "warning");
+                openModal('login-modal');
                 return;
             }
 
-            const newProfile = {
-                uid: currentUser.uid,
-                username: rawName,
-                email: currentUser.email || "",
-                clicks: 0,
-                updatedAt: Date.now()
-            };
-
-            if (isFirebaseReady && currentUser) {
-                try {
-                    const userRef = ref(db, `santri_scores/${currentUser.uid}`);
-                    await set(userRef, newProfile);
-                } catch (err) {
-                    console.error(err);
-                    showToast("Gagal menyimpan profil ke Realtime Database", "error");
-                    return;
-                }
+            const cleanName = inputUsername.value.trim().slice(0, 12);
+            if (!cleanName) {
+                showToast("Nama santri tidak boleh kosong", "warning");
+                return;
             }
 
-            userProfile = newProfile;
-            localClicks = 0;
+            const submitBtn = e.target.querySelector('button[type="submit"]');
+            if (submitBtn) submitBtn.disabled = true;
+
+            localStorage.setItem(`najm_username_${activeUser.uid}`, cleanName);
+            localStorage.setItem(`najm_clicks_${activeUser.uid}`, String(localClicks));
+            userProfile = {
+                username: cleanName,
+                email: activeUser.email || "",
+                clicks: localClicks
+            };
+
+            closeModal('login-modal');
             closeModal('username-modal');
             applyUserSession();
-            showToast(`Ahlan wa Sahlan, ${rawName}!`, "success");
+            showToast(`Ahlan wa sahlan, ${cleanName}!`, "success");
+
+            if (isFirebaseReady) {
+                try {
+                    await set(ref(db, `santri_scores/${activeUser.uid}`), {
+                        username: cleanName,
+                        email: activeUser.email || "",
+                        clicks: localClicks,
+                        updatedAt: serverTimestamp()
+                    });
+                } catch (err) {
+                    console.error(err);
+                    showToast("Profil aktif secara lokal, pastikan Rules Realtime Database mengizinkan tulis.", "warning");
+                } finally {
+                    if (submitBtn) submitBtn.disabled = false;
+                }
+            } else if (submitBtn) {
+                submitBtn.disabled = false;
+            }
         });
 
         function applyUserSession() {
-            document.getElementById('user-pill').classList.remove('hidden');
-            document.getElementById('user-pill').classList.add('flex');
-            document.getElementById('nav-username').textContent = userProfile.username;
-            document.getElementById('user-score-display').textContent = localClicks.toLocaleString('id-ID');
+            if (!userProfile) return;
+            closeModal('login-modal');
+            closeModal('username-modal');
+
+            const userPill = document.getElementById('user-pill');
+            const navUsername = document.getElementById('nav-username');
+            const adminBadge = document.getElementById('admin-badge');
+
+            userPill.classList.remove('hidden');
+            userPill.classList.add('flex');
+            navUsername.textContent = userProfile.username;
 
             if (isAdmin) {
-                document.getElementById('admin-badge').classList.remove('hidden');
+                adminBadge.classList.remove('hidden');
                 document.getElementById('btn-edit-marquee').classList.remove('hidden');
-                const btnAnn = document.getElementById('btn-add-announcement');
-                btnAnn.classList.remove('hidden');
-                btnAnn.classList.add('flex');
-                const btnNotif = document.getElementById('btn-open-send-notif');
-                btnNotif.classList.remove('hidden');
-                btnNotif.classList.add('flex');
+                document.getElementById('btn-add-announcement').classList.remove('hidden');
+                document.getElementById('btn-add-announcement').classList.add('flex');
+                document.getElementById('btn-open-send-notif').classList.remove('hidden');
+                document.getElementById('btn-open-send-notif').classList.add('flex');
+            } else {
+                adminBadge.classList.add('hidden');
+                document.getElementById('btn-edit-marquee').classList.add('hidden');
+                document.getElementById('btn-add-announcement').classList.add('hidden');
+                document.getElementById('btn-open-send-notif').classList.add('hidden');
             }
 
-            if (isFirebaseReady) {
-                listenRealtimeData();
+            document.getElementById('user-score-display').textContent = localClicks.toLocaleString('id-ID');
+
+            if (isFirebaseReady && !hasInitializedRealtime) {
+                hasInitializedRealtime = true;
+                initRealtimeListeners();
+            }
+        }
+
+        function initRealtimeListeners() {
+            onValue(ref(db, 'balai_settings/marquee'), (snapshot) => {
+                const marqueeEl = document.getElementById('marquee-display');
+                const inputMarquee = document.getElementById('input-marquee-text');
+                if (snapshot.exists() && snapshot.val()) {
+                    const textVal = String(snapshot.val());
+                    marqueeEl.textContent = textVal;
+                    if (inputMarquee) inputMarquee.value = textVal;
+                }
+            }, (err) => console.error(err));
+
+            onValue(ref(db, 'santri_scores'), (snapshot) => {
+                const list = [];
+                let totalBalai = 0;
+
+                if (snapshot.exists()) {
+                    snapshot.forEach((child) => {
+                        const val = child.val() || {};
+                        const uidKey = child.key;
+                        const clicksVal = Number(val.clicks || 0);
+                        totalBalai += clicksVal;
+
+                        list.push({
+                            uid: uidKey,
+                            username: String(val.username || 'Santri').slice(0, 12),
+                            clicks: clicksVal
+                        });
+
+                        if (currentUser && uidKey === currentUser.uid) {
+                            if (pendingSyncClicks === 0) {
+                                localClicks = Math.max(localClicks, clicksVal);
+                                document.getElementById('user-score-display').textContent = localClicks.toLocaleString('id-ID');
+                                localStorage.setItem(`najm_clicks_${currentUser.uid}`, String(localClicks));
+                            }
+                        }
+                    });
+                }
+
+                list.sort((a, b) => b.clicks - a.clicks);
+                allUsersList = list;
+                renderLeaderboard(list, totalBalai);
+            }, (err) => console.error(err));
+
+            onValue(ref(db, 'balai_announcements'), (snapshot) => {
+                const now = Date.now();
+                const validAnnouncements = [];
+
+                if (snapshot.exists()) {
+                    snapshot.forEach((child) => {
+                        const key = child.key;
+                        const item = child.val() || {};
+                        const createdAt = Number(item.createdAt || 0);
+
+                        if (createdAt > 0 && (now - createdAt) >= SEVEN_DAYS_MS) {
+                            remove(ref(db, `balai_announcements/${key}`)).catch(() => {});
+                        } else {
+                            validAnnouncements.push({
+                                id: key,
+                                title: item.title || 'Pengumuman',
+                                body: item.body || '',
+                                createdAt
+                            });
+                        }
+                    });
+                }
+
+                validAnnouncements.sort((a, b) => b.createdAt - a.createdAt);
+                renderAnnouncements(validAnnouncements);
+            }, (err) => console.error(err));
+
+            onValue(ref(db, 'balai_notifications'), (snapshot) => {
+                const now = Date.now();
+                const validNotifs = [];
+                let maxTs = 0;
+
+                if (snapshot.exists()) {
+                    snapshot.forEach((child) => {
+                        const key = child.key;
+                        const item = child.val() || {};
+                        const createdAt = Number(item.createdAt || 0);
+
+                        if (createdAt > 0 && (now - createdAt) >= SEVEN_DAYS_MS) {
+                            remove(ref(db, `balai_notifications/${key}`)).catch(() => {});
+                        } else {
+                            if (createdAt > maxTs) maxTs = createdAt;
+                            validNotifs.push({
+                                id: key,
+                                icon: item.icon || 'fa-bell',
+                                title: item.title || 'Pemberitahuan',
+                                body: item.body || '',
+                                createdAt
+                            });
+                        }
+                    });
+                }
+
+                validNotifs.sort((a, b) => b.createdAt - a.createdAt);
+                latestNotifTimestamp = maxTs;
+                updateNotifBadge(validNotifs.length, maxTs);
+                renderNotifications(validNotifs);
+            }, (err) => console.error(err));
+        }
+
+        function updateNotifBadge(count, maxTs) {
+            const badge = document.getElementById('notif-badge');
+            if (!badge) return;
+            if (count > 0 && maxTs > lastReadNotifTimestamp) {
+                badge.textContent = count > 99 ? '99+' : String(count);
+                badge.classList.remove('hidden');
+            } else {
+                badge.classList.add('hidden');
+            }
+        }
+
+        function renderNotifications(items) {
+            const container = document.getElementById('notifications-list');
+            if (!container) return;
+
+            if (!items || items.length === 0) {
+                container.innerHTML = `<div class="text-center py-8 text-slate-400 text-sm">Belum ada pemberitahuan baru.</div>`;
+                return;
+            }
+
+            container.innerHTML = items.map((item) => `
+                <div class="p-3.5 rounded-2xl bg-emerald-50/70 border border-emerald-200/80 flex items-start gap-3">
+                    <div class="w-9 h-9 rounded-xl bg-emerald-600 text-white flex items-center justify-center shrink-0 mt-0.5 shadow-sm">
+                        <i class="fa-solid ${escapeHtml(item.icon)} text-sm"></i>
+                    </div>
+                    <div class="flex-1 min-w-0">
+                        <div class="flex items-center justify-between gap-2 mb-0.5">
+                            <h4 class="font-bold text-slate-800 text-sm truncate">${escapeHtml(item.title)}</h4>
+                            <span class="text-[10px] text-slate-400 font-semibold shrink-0">${formatRelativeTime(item.createdAt)}</span>
+                        </div>
+                        <p class="text-xs text-slate-600 leading-relaxed break-words">${escapeHtml(item.body)}</p>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function renderAnnouncements(items) {
+            const container = document.getElementById('announcements-list');
+            if (!container) return;
+
+            if (!items || items.length === 0) {
+                container.innerHTML = `
+                    <div class="p-4 rounded-2xl bg-emerald-50/70 border border-emerald-200/80">
+                        <div class="flex items-center justify-between mb-1">
+                            <span class="inline-flex items-center gap-1.5 text-xs font-extrabold text-emerald-800 uppercase tracking-wider"><i class="fa-solid fa-shield-halved text-emerald-600"></i> Pengurus Balai</span>
+                            <span class="text-[11px] text-slate-400 font-medium">Info Balai</span>
+                        </div>
+                        <h4 class="font-bold text-slate-800 text-base mb-1">Belum Ada Pengumuman Terbaru</h4>
+                        <p class="text-sm text-slate-600 leading-relaxed">Pengumuman resmi dari pengurus Balai Pengajian Najmushshaghir akan tampil di sini dan otomatis terhapus setelah 7 hari.</p>
+                    </div>
+                `;
+                return;
+            }
+
+            container.innerHTML = items.map((ann) => `
+                <div class="p-4 rounded-2xl bg-white border-2 border-emerald-100 shadow-sm hover:border-emerald-300 transition-colors">
+                    <div class="flex items-center justify-between gap-2 mb-1.5">
+                        <span class="inline-flex items-center gap-1.5 text-xs font-extrabold text-emerald-800 uppercase tracking-wider">
+                            <i class="fa-solid fa-mosque text-emerald-600"></i> Balai Pengajian
+                        </span>
+                        <span class="text-[11px] text-slate-400 font-semibold">${formatRelativeTime(ann.createdAt)}</span>
+                    </div>
+                    <h4 class="font-bold text-slate-800 text-base mb-1">${escapeHtml(ann.title)}</h4>
+                    <p class="text-sm text-slate-600 leading-relaxed whitespace-pre-line">${escapeHtml(ann.body)}</p>
+                </div>
+            `).join('');
+        }
+
+        function renderLeaderboard(list, totalBalai) {
+            const globalEl = document.getElementById('global-score-display');
+            const rankEl = document.getElementById('user-rank-display');
+            const podiumEl = document.getElementById('podium-container');
+            const listEl = document.getElementById('leaderboard-list');
+
+            if (globalEl) {
+                const effectiveTotal = Math.max(totalBalai, localClicks);
+                globalEl.textContent = effectiveTotal.toLocaleString('id-ID');
+            }
+
+            if (!list || list.length === 0) {
+                if (rankEl) rankEl.textContent = '#-';
+                if (podiumEl) podiumEl.innerHTML = '';
+                if (listEl) listEl.innerHTML = `<div class="text-center py-8 text-slate-400 text-sm">Belum ada skor santri tercatat. Ayo mulai klik!</div>`;
+                return;
+            }
+
+            const myIdx = currentUser ? list.findIndex((u) => u.uid === currentUser.uid) : -1;
+            if (rankEl) {
+                rankEl.textContent = myIdx >= 0 ? `#${myIdx + 1}` : '#-';
+            }
+
+            const top3 = [list[1], list[0], list[2]];
+            const podiumConfig = [
+                { rank: 2, height: 'h-24 sm:h-28', bg: 'from-slate-200 to-slate-300', border: 'border-slate-300', icon: 'fa-medal', iconColor: 'text-slate-600' },
+                { rank: 1, height: 'h-32 sm:h-36', bg: 'from-amber-300 to-amber-400', border: 'border-amber-400', icon: 'fa-crown', iconColor: 'text-amber-800' },
+                { rank: 3, height: 'h-20 sm:h-24', bg: 'from-orange-200 to-amber-300', border: 'border-orange-300', icon: 'fa-award', iconColor: 'text-orange-700' }
+            ];
+
+            if (podiumEl) {
+                podiumEl.innerHTML = top3.map((entry, idx) => {
+                    const cfg = podiumConfig[idx];
+                    if (!entry) {
+                        return `<div class="opacity-30 flex flex-col items-center"><div class="w-full ${cfg.height} rounded-t-2xl bg-slate-100 border border-dashed border-slate-300 flex items-center justify-center text-xs font-bold text-slate-400">#${cfg.rank}</div></div>`;
+                    }
+                    const isMe = currentUser && entry.uid === currentUser.uid;
+                    return `
+                        <div class="flex flex-col items-center">
+                            <div class="mb-1.5 text-center w-full px-1">
+                                <i class="fa-solid ${cfg.icon} ${cfg.iconColor} text-sm sm:text-base mb-0.5 block"></i>
+                                <div class="font-bold text-xs sm:text-sm text-slate-800 truncate ${isMe ? 'text-emerald-700 underline' : ''}">${escapeHtml(entry.username)}</div>
+                                <div class="font-display text-xs sm:text-sm font-bold text-emerald-700">${Number(entry.clicks).toLocaleString('id-ID')}</div>
+                            </div>
+                            <div class="w-full ${cfg.height} rounded-t-2xl bg-gradient-to-b ${cfg.bg} border-t-2 ${cfg.border} flex flex-col items-center justify-center shadow-sm">
+                                <span class="font-display text-lg sm:text-2xl font-extrabold text-slate-800/80">#${cfg.rank}</span>
+                            </div>
+                        </div>
+                    `;
+                }).join('');
+            }
+
+            if (listEl) {
+                listEl.innerHTML = list.map((entry, index) => {
+                    const rankNum = index + 1;
+                    const isMe = currentUser && entry.uid === currentUser.uid;
+                    return `
+                        <div class="flex items-center justify-between p-3 rounded-2xl ${isMe ? 'bg-emerald-100/80 border-2 border-emerald-400' : 'bg-white border border-slate-100'} shadow-sm">
+                            <div class="flex items-center gap-3 min-w-0">
+                                <span class="w-8 h-8 rounded-xl ${rankNum <= 3 ? 'bg-amber-100 text-amber-800' : 'bg-slate-100 text-slate-600'} font-display font-bold text-xs flex items-center justify-center shrink-0">
+                                    #${rankNum}
+                                </span>
+                                <span class="font-bold text-sm text-slate-800 truncate">${escapeHtml(entry.username)}</span>
+                                ${isMe ? '<span class="px-2 py-0.5 rounded-full bg-emerald-600 text-white text-[10px] font-bold shrink-0">Kamu</span>' : ''}
+                            </div>
+                            <span class="font-display font-bold text-sm sm:text-base text-emerald-700 shrink-0 ml-2">
+                                ${Number(entry.clicks).toLocaleString('id-ID')}
+                            </span>
+                        </div>
+                    `;
+                }).join('');
+            }
+        }
+
+        document.getElementById('form-marquee').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            if (!isAdmin || !isFirebaseReady) return;
+            const val = document.getElementById('input-marquee-text').value.trim();
+            if (!val) return;
+            try {
+                await set(ref(db, 'balai_settings/marquee'), val);
+                closeModal('admin-marquee-modal');
+                showToast("Teks berjalan berhasil diperbarui!", "success");
+            } catch (err) {
+                console.error(err);
+                showToast("Gagal memperbarui teks berjalan.", "error");
+            }
+        });
+
+        document.getElementById('form-announcement').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            if (!isAdmin || !isFirebaseReady) return;
+            const title = document.getElementById('input-ann-title').value.trim();
+            const body = document.getElementById('input-ann-body').value.trim();
+            if (!title || !body) return;
+            try {
+                await push(ref(db, 'balai_announcements'), {
+                    title,
+                    body,
+                    createdAt: Date.now()
+                });
+                document.getElementById('input-ann-title').value = '';
+                document.getElementById('input-ann-body').value = '';
+                closeModal('admin-announcement-modal');
+                showToast("Pengumuman berhasil diterbitkan!", "success");
+            } catch (err) {
+                console.error(err);
+                showToast("Gagal menerbitkan pengumuman.", "error");
+            }
+        });
+
+        document.getElementById('form-notification').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            if (!isAdmin || !isFirebaseReady) return;
+            const icon = document.getElementById('input-notif-icon').value || 'fa-bell';
+            const title = document.getElementById('input-notif-title').value.trim();
+            const body = document.getElementById('input-notif-body').value.trim();
+            if (!title || !body) return;
+            try {
+                await push(ref(db, 'balai_notifications'), {
+                    icon,
+                    title,
+                    body,
+                    createdAt: Date.now()
+                });
+                document.getElementById('input-notif-title').value = '';
+                document.getElementById('input-notif-body').value = '';
+                closeModal('admin-notif-modal');
+                showToast("Pemberitahuan berhasil dikirim!", "success");
+            } catch (err) {
+                console.error(err);
+                showToast("Gagal mengirim pemberitahuan.", "error");
+            }
+        });
+
+        document.getElementById('btn-notif-bell').addEventListener('click', () => {
+            if (latestNotifTimestamp > 0) {
+                lastReadNotifTimestamp = latestNotifTimestamp;
+                sessionStorage.setItem('najm_last_read_notif', String(lastReadNotifTimestamp));
+            }
+            const badge = document.getElementById('notif-badge');
+            if (badge) badge.classList.add('hidden');
+            openModal('notification-drawer-modal');
+        });
+
+        const HIJAIYAH_LETTERS = [
+            { symbol: 'ا', name: 'Alif', freq: 261.63 },
+            { symbol: 'ب', name: 'Ba', freq: 293.66 },
+            { symbol: 'ت', name: 'Ta', freq: 329.63 },
+            { symbol: 'ث', name: 'Tsa', freq: 349.23 },
+            { symbol: 'ج', name: 'Jim', freq: 392.00 },
+            { symbol: 'ح', name: 'Ha', freq: 440.00 },
+            { symbol: 'خ', name: 'Kha', freq: 493.88 },
+            { symbol: 'د', name: 'Dal', freq: 523.25 },
+            { symbol: 'ذ', name: 'Dzal', freq: 587.33 },
+            { symbol: 'ر', name: 'Ra', freq: 659.25 },
+            { symbol: 'ز', name: 'Zai', freq: 698.46 },
+            { symbol: 'س', name: 'Sin', freq: 783.99 },
+            { symbol: 'ش', name: 'Syin', freq: 880.00 },
+            { symbol: 'ص', name: 'Shad', freq: 987.77 }
+        ];
+
+        let audioCtx = null;
+        function playHijaiyahSound(letterObj) {
+            if (!isSoundEnabled) return;
+            try {
+                if (!audioCtx) {
+                    const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+                    audioCtx = new AudioContextClass();
+                }
+                if (audioCtx.state === 'suspended') {
+                    audioCtx.resume();
+                }
+
+                const osc = audioCtx.createOscillator();
+                const gain = audioCtx.createGain();
+                osc.type = 'sine';
+                osc.frequency.setValueAtTime(letterObj.freq, audioCtx.currentTime);
+                osc.frequency.exponentialRampToValueAtTime(letterObj.freq * 1.15, audioCtx.currentTime + 0.14);
+
+                gain.gain.setValueAtTime(0.18, audioCtx.currentTime);
+                gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.18);
+
+                osc.connect(gain);
+                gain.connect(audioCtx.destination);
+                osc.start();
+                osc.stop(audioCtx.currentTime + 0.19);
+            } catch (e) {
+                console.error(e);
             }
         }
 
         const popArea = document.getElementById('pop-area');
         const imgClosed = document.getElementById('img-santri-closed');
         const imgOpen = document.getElementById('img-santri-open');
-        const scoreDisplay = document.getElementById('user-score-display');
         const hijaiyahLabel = document.getElementById('current-hijaiyah-label');
-        let isKeyDown = false;
+        const scoreDisplay = document.getElementById('user-score-display');
+        let popTimeout = null;
 
-        function handlePopDown(clientX, clientY) {
-            if (!userProfile) return;
+        function triggerPopAction(clientX, clientY) {
+            if (!currentUser || !userProfile) {
+                if (isLoadingComplete) {
+                    openModal(!currentUser ? 'login-modal' : 'username-modal');
+                }
+                return;
+            }
+
+            localClicks += 1;
+            pendingSyncClicks += 1;
+            localStorage.setItem(`najm_clicks_${currentUser.uid}`, String(localClicks));
+
+            scoreDisplay.textContent = localClicks.toLocaleString('id-ID');
+            scoreDisplay.classList.remove('scale-110');
+            void scoreDisplay.offsetWidth;
+            scoreDisplay.classList.add('scale-110');
+            setTimeout(() => scoreDisplay.classList.remove('scale-110'), 90);
 
             imgClosed.classList.add('hidden');
             imgOpen.classList.remove('hidden');
@@ -824,379 +1234,185 @@
             void popArea.offsetWidth;
             popArea.classList.add('pop-active');
 
-            localClicks++;
-            pendingSyncClicks++;
-            scoreDisplay.textContent = localClicks.toLocaleString('id-ID');
-            scoreDisplay.style.transform = 'scale(1.12)';
-            setTimeout(() => scoreDisplay.style.transform = 'scale(1)', 90);
+            clearTimeout(popTimeout);
+            popTimeout = setTimeout(() => {
+                imgOpen.classList.add('hidden');
+                imgClosed.classList.remove('hidden');
+            }, 140);
 
-            const currentH = hijaiyahList[hijaiyahIndex];
-            hijaiyahLabel.textContent = `${currentH.arab} (${currentH.latin})`;
-            playPopAndHijaiyah(currentH);
-            hijaiyahIndex = (hijaiyahIndex + 1) % hijaiyahList.length;
+            const letter = HIJAIYAH_LETTERS[(localClicks - 1) % HIJAIYAH_LETTERS.length];
+            hijaiyahLabel.textContent = `${letter.symbol} (${letter.name})`;
+            playHijaiyahSound(letter);
 
-            spawnPopParticle(clientX, clientY, currentH.arab);
-            updateLocalRankPreview();
+            spawnPopParticle(clientX, clientY, `+1 · ${letter.symbol}`);
+            scheduleScoreSync();
         }
 
-        function handlePopUp() {
-            imgOpen.classList.add('hidden');
-            imgClosed.classList.remove('hidden');
-        }
+        function spawnPopParticle(x, y, text) {
+            const rect = popArea.getBoundingClientRect();
+            const posX = typeof x === 'number' && x > 0 ? x : rect.left + rect.width / 2;
+            const posY = typeof y === 'number' && y > 0 ? y : rect.top + rect.height / 2;
+            const rot = `${(Math.random() * 24 - 12).toFixed(1)}deg`;
 
-        function spawnPopParticle(x, y, arabChar) {
             const particle = document.createElement('div');
-            const randomRot = (Math.random() * 34 - 17).toFixed(1) + 'deg';
-            const colors = ['text-amber-500', 'text-emerald-600', 'text-orange-500', 'text-teal-600'];
-            const colorClass = colors[Math.floor(Math.random() * colors.length)];
-
-            particle.className = `pop-particle font-display font-extrabold text-2xl sm:text-3xl ${colorClass} flex items-center gap-1`;
-            particle.style.left = `${x}px`;
-            particle.style.top = `${y - 20}px`;
-            particle.style.setProperty('--rot', randomRot);
-            particle.innerHTML = `<span>+1</span> <span class="text-xl bg-white/90 px-2 py-0.5 rounded-full shadow">${arabChar}</span>`;
-
+            particle.className = 'pop-particle font-display font-extrabold text-lg sm:text-xl text-amber-400';
+            particle.style.left = `${posX}px`;
+            particle.style.top = `${posY}px`;
+            particle.style.setProperty('--rot', rot);
+            particle.textContent = text;
             document.body.appendChild(particle);
-            setTimeout(() => particle.remove(), 750);
+
+            setTimeout(() => particle.remove(), 760);
+        }
+
+        let syncTimer = null;
+        function scheduleScoreSync() {
+            if (!isFirebaseReady || !currentUser || !userProfile) return;
+            if (syncTimer) return;
+            syncTimer = setTimeout(() => {
+                syncTimer = null;
+                flushScoreSync();
+            }, 450);
+        }
+
+        async function flushScoreSync() {
+            if (!isFirebaseReady || !currentUser || !userProfile || pendingSyncClicks <= 0) return;
+            const delta = pendingSyncClicks;
+            pendingSyncClicks = 0;
+
+            try {
+                const userRef = ref(db, `santri_scores/${currentUser.uid}`);
+                await update(userRef, {
+                    username: userProfile.username,
+                    clicks: increment(delta),
+                    updatedAt: serverTimestamp()
+                });
+            } catch (err) {
+                pendingSyncClicks += delta;
+                console.error(err);
+            }
         }
 
         popArea.addEventListener('pointerdown', (e) => {
             e.preventDefault();
-            handlePopDown(e.clientX, e.clientY);
+            triggerPopAction(e.clientX, e.clientY);
         });
-
-        window.addEventListener('pointerup', handlePopUp);
-        window.addEventListener('pointercancel', handlePopUp);
 
         window.addEventListener('keydown', (e) => {
-            if (e.code === 'Space' && !isKeyDown && document.activeElement.tagName !== 'INPUT' && document.activeElement.tagName !== 'TEXTAREA' && document.activeElement.tagName !== 'SELECT') {
+            if (e.code === 'Space' && document.activeElement?.tagName !== 'INPUT' && document.activeElement?.tagName !== 'TEXTAREA') {
                 e.preventDefault();
-                isKeyDown = true;
-                const rect = popArea.getBoundingClientRect();
-                handlePopDown(rect.left + rect.width / 2, rect.top + rect.height / 2);
+                triggerPopAction();
             }
         });
 
-        window.addEventListener('keyup', (e) => {
-            if (e.code === 'Space') {
-                isKeyDown = false;
-                handlePopUp();
-            }
-        });
-
-        async function flushPendingClicks() {
-            if (pendingSyncClicks > 0 && isFirebaseReady && currentUser && userProfile) {
-                const toSync = pendingSyncClicks;
-                pendingSyncClicks = 0;
-                try {
-                    const userRef = ref(db, `santri_scores/${currentUser.uid}`);
-                    await update(userRef, {
-                        clicks: increment(toSync),
-                        updatedAt: serverTimestamp()
-                    });
-                } catch (err) {
-                    pendingSyncClicks += toSync;
-                }
-            }
-        }
-
-        setInterval(flushPendingClicks, 2500);
         document.addEventListener('visibilitychange', () => {
-            if (document.visibilityState === 'hidden') flushPendingClicks();
+            if (document.visibilityState === 'hidden') {
+                flushScoreSync();
+            }
         });
 
-        function listenRealtimeData() {
-            const scoresRef = ref(db, 'santri_scores');
-            onValue(scoresRef, (snapshot) => {
-                const data = snapshot.val() || {};
-                const list = Object.keys(data).map(key => ({
-                    id: key,
-                    ...data[key]
-                }));
-                allUsersList = list;
-                renderLeaderboard(list);
-            });
+        window.addEventListener('beforeunload', () => {
+            flushScoreSync();
+        });
 
-            const marqueeRef = ref(db, 'balai_settings/marquee');
-            onValue(marqueeRef, (snapshot) => {
-                const val = snapshot.val();
-                if (val && val.text) {
-                    document.getElementById('marquee-display').textContent = val.text;
-                    document.getElementById('input-marquee-text').value = val.text;
-                }
-            });
-
-            const annRef = ref(db, 'balai_announcements');
-            onValue(annRef, (snapshot) => {
-                const data = snapshot.val() || {};
-                const now = Date.now();
-                const validAnns = [];
-
-                Object.keys(data).forEach(key => {
-                    const item = data[key];
-                    const createdMs = item.createdAtMs || 0;
-                    if (createdMs > 0 && (now - createdMs) >= SEVEN_DAYS_MS) {
-                        remove(ref(db, `balai_announcements/${key}`)).catch(() => {});
-                    } else {
-                        validAnns.push({ id: key, ...item });
-                    }
-                });
-
-                validAnns.sort((a, b) => (b.createdAtMs || 0) - (a.createdAtMs || 0));
-                renderAnnouncements(validAnns);
-            });
-
-            const notifRef = ref(db, 'balai_notifications');
-            onValue(notifRef, (snapshot) => {
-                const data = snapshot.val() || {};
-                const now = Date.now();
-                const validNotifs = [];
-
-                Object.keys(data).forEach(key => {
-                    const item = data[key];
-                    const createdMs = item.createdAtMs || 0;
-                    if (createdMs > 0 && (now - createdMs) >= SEVEN_DAYS_MS) {
-                        remove(ref(db, `balai_notifications/${key}`)).catch(() => {});
-                    } else {
-                        validNotifs.push({ id: key, ...item });
-                    }
-                });
-
-                validNotifs.sort((a, b) => (b.createdAtMs || 0) - (a.createdAtMs || 0));
-                renderNotifications(validNotifs);
-            });
-        }
-
-        function updateLocalRankPreview() {
-            const updated = allUsersList.map(u => 
-                u.id === currentUser?.uid ? { ...u, clicks: localClicks } : u
-            );
-            renderLeaderboard(updated);
-        }
-
-        function renderLeaderboard(users) {
-            const sorted = [...users].sort((a, b) => (b.clicks || 0) - (a.clicks || 0));
-            const totalGlobal = sorted.reduce((acc, item) => acc + (item.clicks || 0), 0);
-            document.getElementById('global-score-display').textContent = totalGlobal.toLocaleString('id-ID');
-
-            const myIndex = sorted.findIndex(u => u.id === currentUser?.uid);
-            document.getElementById('user-rank-display').textContent = myIndex !== -1 ? `#${myIndex + 1}` : '#-';
-
-            const podiumContainer = document.getElementById('podium-container');
-            const top3 = [sorted[1], sorted[0], sorted[2]];
-            const podiumStyles = [
-                { rank: 2, height: 'h-24', bg: 'from-slate-200 to-slate-300', badge: 'bg-slate-600', iconHtml: '<i class="fa-solid fa-medal text-slate-500 text-xl"></i>' },
-                { rank: 1, height: 'h-32', bg: 'from-amber-200 via-yellow-300 to-amber-400', badge: 'bg-amber-600', iconHtml: '<i class="fa-solid fa-crown text-amber-500 text-2xl"></i>' },
-                { rank: 3, height: 'h-20', bg: 'from-orange-200 to-amber-300', badge: 'bg-orange-700', iconHtml: '<i class="fa-solid fa-award text-orange-600 text-xl"></i>' }
-            ];
-
-            podiumContainer.innerHTML = top3.map((santri, idx) => {
-                const st = podiumStyles[idx];
-                if (!santri) return `<div class="opacity-30 text-center text-xs py-6 bg-slate-100 rounded-2xl">Kosong</div>`;
-                return `
-                    <div class="flex flex-col items-center">
-                        <span class="mb-1.5">${st.iconHtml}</span>
-                        <span class="font-bold text-xs sm:text-sm text-slate-800 truncate max-w-[95px] mb-1">${santri.username}</span>
-                        <div class="w-full ${st.height} rounded-t-2xl bg-gradient-to-b ${st.bg} flex flex-col items-center justify-center p-2 shadow-inner border-t-2 border-white">
-                            <span class="px-2 py-0.5 rounded-full ${st.badge} text-white text-[10px] font-extrabold mb-1">#${st.rank}</span>
-                            <span class="font-display font-extrabold text-xs sm:text-sm text-slate-900">${(santri.clicks || 0).toLocaleString('id-ID')}</span>
-                        </div>
-                    </div>
-                `;
-            }).join('');
-
-            const listEl = document.getElementById('leaderboard-list');
-            listEl.innerHTML = sorted.map((santri, index) => {
-                const isMe = santri.id === currentUser?.uid;
-                return `
-                    <div class="flex items-center justify-between p-3 rounded-2xl border ${isMe ? 'bg-emerald-50 border-emerald-400 shadow-sm' : 'bg-white border-slate-100'} transition-all">
-                        <div class="flex items-center gap-3">
-                            <span class="w-7 h-7 rounded-xl ${index < 3 ? 'bg-amber-100 text-amber-800' : 'bg-slate-100 text-slate-600'} font-display font-bold text-xs flex items-center justify-center">
-                                ${index + 1}
-                            </span>
-                            <div>
-                                <p class="font-bold text-sm text-slate-800 flex items-center gap-1.5">
-                                    <span>${santri.username}</span>
-                                    ${isMe ? '<span class="text-[10px] px-1.5 py-0.5 rounded bg-emerald-600 text-white">Kamu</span>' : ''}
-                                </p>
-                            </div>
-                        </div>
-                        <span class="font-display font-bold text-sm sm:text-base text-emerald-800">
-                            ${(santri.clicks || 0).toLocaleString('id-ID')} <span class="text-[10px] font-sans text-slate-400">klik</span>
-                        </span>
-                    </div>
-                `;
-            }).join('');
-        }
-
-        function renderAnnouncements(list) {
-            const container = document.getElementById('announcements-list');
-            if (list.length === 0) {
-                container.innerHTML = `
-                    <div class="p-4 rounded-2xl bg-emerald-50/70 border border-emerald-200/80">
-                        <div class="flex items-center justify-between mb-1">
-                            <span class="inline-flex items-center gap-1.5 text-xs font-extrabold text-emerald-800 uppercase tracking-wider"><i class="fa-solid fa-shield-halved text-emerald-600"></i> Pengurus Balai</span>
-                            <span class="text-[11px] text-slate-400 font-medium">Aktif</span>
-                        </div>
-                        <h4 class="font-bold text-slate-800 text-base mb-1">Selamat Datang di PopSantri Najmushshaghir!</h4>
-                        <p class="text-sm text-slate-600 leading-relaxed">Gunakan sarana ini untuk menjaga semangat kebersamaan santri. Pengumuman terbaru dari pengurus akan tampil di sini.</p>
-                    </div>
-                `;
-                return;
-            }
-
-            container.innerHTML = list.map(item => `
-                <div class="p-4 rounded-2xl bg-gradient-to-r from-emerald-50/90 to-amber-50/60 border border-emerald-200/80 relative group">
-                    <div class="flex items-center justify-between mb-1.5">
-                        <span class="inline-flex items-center gap-1.5 text-[11px] font-extrabold text-emerald-800 bg-emerald-200/60 px-2.5 py-0.5 rounded-full">
-                            <i class="fa-solid fa-bullhorn text-amber-600"></i> ${item.author || 'Admin Balai'}
-                        </span>
-                        <div class="flex items-center gap-2">
-                            <span class="text-[11px] text-slate-400 font-medium"><i class="fa-regular fa-clock mr-1"></i>${item.dateLabel || ''}</span>
-                            ${isAdmin ? `<button onclick="deleteAnnouncement('${item.id}')" class="text-rose-400 hover:text-rose-600 text-xs p-1 cursor-pointer" title="Hapus"><i class="fa-solid fa-trash-can"></i></button>` : ''}
-                        </div>
-                    </div>
-                    <h4 class="font-bold text-slate-800 text-base mb-1">${item.title}</h4>
-                    <p class="text-sm text-slate-600 leading-relaxed whitespace-pre-line">${item.body}</p>
-                </div>
-            `).join('');
-        }
-
-        function renderNotifications(list) {
-            const container = document.getElementById('notifications-list');
-            const badge = document.getElementById('notif-badge');
-
-            if (list.length > 0) {
-                latestNotifTimestamp = list[0].createdAtMs || 0;
-                const unreadCount = list.filter(n => (n.createdAtMs || 0) > lastReadNotifTimestamp).length;
-                if (unreadCount > 0) {
-                    badge.textContent = unreadCount > 9 ? '9+' : unreadCount;
-                    badge.classList.remove('hidden');
-                } else {
-                    badge.classList.add('hidden');
-                }
+        document.getElementById('btn-sound-toggle').addEventListener('click', () => {
+            isSoundEnabled = !isSoundEnabled;
+            const icon = document.getElementById('sound-icon');
+            if (isSoundEnabled) {
+                icon.className = 'fa-solid fa-volume-high text-sm';
+                showToast("Suara huruf Hijaiyah aktif", "info");
             } else {
-                badge.classList.add('hidden');
+                icon.className = 'fa-solid fa-volume-xmark text-sm text-rose-500';
+                showToast("Suara dinonaktifkan", "info");
             }
+        });
 
-            if (list.length === 0) {
-                container.innerHTML = `<div class="text-center py-8 text-slate-400 text-sm"><i class="fa-regular fa-bell-slash text-2xl mb-2 block"></i>Belum ada pemberitahuan baru.</div>`;
-                return;
-            }
-
-            container.innerHTML = list.map(item => `
-                <div class="p-3.5 rounded-2xl bg-slate-50 border border-slate-200/80 flex items-start gap-3">
-                    <div class="w-9 h-9 rounded-xl bg-emerald-100 text-emerald-700 flex items-center justify-center shrink-0 mt-0.5">
-                        <i class="fa-solid ${item.icon || 'fa-bell'}"></i>
-                    </div>
-                    <div class="flex-1 min-w-0">
-                        <div class="flex items-center justify-between gap-2 mb-0.5">
-                            <h4 class="font-bold text-sm text-slate-800 truncate">${item.title}</h4>
-                            ${isAdmin ? `<button onclick="deleteNotification('${item.id}')" class="text-rose-400 hover:text-rose-600 text-xs cursor-pointer" title="Hapus"><i class="fa-solid fa-trash-can"></i></button>` : ''}
-                        </div>
-                        <p class="text-xs text-slate-600 leading-relaxed mb-1">${item.body}</p>
-                        <span class="text-[10px] font-semibold text-slate-400">${item.author || 'Admin'} &bull; ${item.dateLabel || ''}</span>
-                    </div>
-                </div>
-            `).join('');
+        function requestAutoFullscreen() {
+            try {
+                if (!document.fullscreenElement && document.documentElement.requestFullscreen) {
+                    document.documentElement.requestFullscreen().catch(() => {});
+                }
+            } catch (e) {}
         }
 
-        document.getElementById('form-marquee').addEventListener('submit', async (e) => {
-            e.preventDefault();
-            if (!isAdmin) return;
-            const newText = document.getElementById('input-marquee-text').value.trim();
-            if (!newText) return;
-
+        document.getElementById('btn-fullscreen').addEventListener('click', () => {
             try {
-                await set(ref(db, 'balai_settings/marquee'), {
-                    text: newText,
-                    updatedBy: userProfile.username,
-                    updatedAt: Date.now()
-                });
-                showToast("Teks berjalan berhasil diperbarui!", "success");
-            } catch (err) {
-                showToast("Gagal memperbarui teks berjalan", "error");
-            }
-            closeModal('admin-marquee-modal');
+                if (!document.fullscreenElement) {
+                    document.documentElement.requestFullscreen?.().catch(() => {});
+                } else {
+                    document.exitFullscreen?.().catch(() => {});
+                }
+            } catch (e) {}
         });
 
-        document.getElementById('form-announcement').addEventListener('submit', async (e) => {
-            e.preventDefault();
-            if (!isAdmin) return;
-            const title = document.getElementById('input-ann-title').value.trim();
-            const body = document.getElementById('input-ann-body').value.trim();
-            if (!title || !body) return;
+        document.addEventListener('click', function autoFsOnce() {
+            requestAutoFullscreen();
+            document.removeEventListener('click', autoFsOnce);
+        }, { once: true });
 
-            const now = new Date();
-            const dateLabel = now.toLocaleDateString('id-ID', { day: 'numeric', month: 'short', year: 'numeric' });
-            const payload = {
-                title,
-                body,
-                author: userProfile.username,
-                dateLabel,
-                createdAtMs: Date.now()
-            };
-
-            try {
-                await push(ref(db, 'balai_announcements'), payload);
-                showToast("Pengumuman berhasil diterbitkan!", "success");
-            } catch (err) {
-                showToast("Gagal mengirim pengumuman", "error");
-            }
-
-            document.getElementById('form-announcement').reset();
-            closeModal('admin-announcement-modal');
-        });
-
-        document.getElementById('form-notification').addEventListener('submit', async (e) => {
-            e.preventDefault();
-            if (!isAdmin) return;
-            const icon = document.getElementById('input-notif-icon').value;
-            const title = document.getElementById('input-notif-title').value.trim();
-            const body = document.getElementById('input-notif-body').value.trim();
-            if (!title || !body) return;
-
-            const now = new Date();
-            const dateLabel = now.toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' }) + ' WIB';
-            const payload = {
-                icon,
-                title,
-                body,
-                author: userProfile.username,
-                dateLabel,
-                createdAtMs: Date.now()
-            };
-
-            try {
-                await push(ref(db, 'balai_notifications'), payload);
-                showToast("Pemberitahuan berhasil dikirim ke seluruh santri!", "success");
-            } catch (err) {
-                showToast("Gagal mengirim pemberitahuan", "error");
-            }
-
-            document.getElementById('form-notification').reset();
-            closeModal('admin-notif-modal');
-        });
-
-        window.deleteAnnouncement = async function(id) {
-            if (!isAdmin || !isFirebaseReady) return;
-            try {
-                await remove(ref(db, `balai_announcements/${id}`));
-                showToast("Pengumuman dihapus", "info");
-            } catch (err) {
-                showToast("Gagal menghapus pengumuman", "error");
-            }
+        window.openModal = function(id) {
+            const el = document.getElementById(id);
+            if (!el) return;
+            el.classList.remove('hidden');
+            el.classList.add('flex');
         };
 
-        window.deleteNotification = async function(id) {
-            if (!isAdmin || !isFirebaseReady) return;
-            try {
-                await remove(ref(db, `balai_notifications/${id}`));
-                showToast("Pemberitahuan dihapus", "info");
-            } catch (err) {
-                showToast("Gagal menghapus pemberitahuan", "error");
-            }
+        window.closeModal = function(id) {
+            const el = document.getElementById(id);
+            if (!el) return;
+            el.classList.add('hidden');
+            el.classList.remove('flex');
         };
+
+        function showToast(message, type = 'info') {
+            const container = document.getElementById('toast-container');
+            if (!container) return;
+
+            const styles = {
+                success: 'bg-emerald-800 border-emerald-400 text-white',
+                error: 'bg-rose-700 border-rose-300 text-white',
+                warning: 'bg-amber-600 border-amber-200 text-white',
+                info: 'bg-slate-800 border-slate-500 text-white'
+            };
+
+            const icons = {
+                success: 'fa-circle-check',
+                error: 'fa-circle-xmark',
+                warning: 'fa-triangle-exclamation',
+                info: 'fa-circle-info'
+            };
+
+            const toast = document.createElement('div');
+            toast.className = `px-4 py-3 rounded-2xl border-l-4 shadow-xl text-xs sm:text-sm font-bold flex items-center gap-2.5 transition-all duration-300 ${styles[type] || styles.info}`;
+            toast.innerHTML = `<i class="fa-solid ${icons[type] || icons.info} shrink-0"></i><span>${escapeHtml(message)}</span>`;
+            container.appendChild(toast);
+
+            setTimeout(() => {
+                toast.classList.add('opacity-0', 'translate-x-4');
+                setTimeout(() => toast.remove(), 300);
+            }, 3200);
+        }
+
+        function escapeHtml(str) {
+            return String(str || '')
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;')
+                .replace(/'/g, '&#039;');
+        }
+
+        function formatRelativeTime(timestamp) {
+            if (!timestamp) return 'Baru saja';
+            const diffSec = Math.max(1, Math.floor((Date.now() - Number(timestamp)) / 1000));
+            if (diffSec < 60) return `${diffSec} dtk lalu`;
+            const diffMin = Math.floor(diffSec / 60);
+            if (diffMin < 60) return `${diffMin} mnt lalu`;
+            const diffHour = Math.floor(diffMin / 60);
+            if (diffHour < 24) return `${diffHour} jam lalu`;
+            const diffDay = Math.floor(diffHour / 24);
+            return `${diffDay} hari lalu`;
+        }
     </script>
 </body>
 </html>

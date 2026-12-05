@@ -556,11 +556,11 @@
                     <i class="fa-solid fa-expand text-sm"></i>
                 </button>
                 <button type="button" id="user-pill" onclick="openAccountMenu()" class="hidden items-center gap-2 bg-amber-50 hover:bg-amber-100 border border-amber-200 px-3 py-1.5 rounded-xl transition-colors cursor-pointer" title="Buka Menu Akun">
+                <button type="button" id="user-pill" onclick="openAccountMenu()" class="hidden items-center gap-2 bg-amber-50 hover:bg-amber-100 border border-amber-200 px-3 py-1.5 rounded-xl transition-colors cursor-pointer" title="Info Akun Santri">
                     <span id="admin-badge" class="hidden px-1.5 py-0.5 rounded bg-rose-600 text-white text-[9px] font-extrabold uppercase">ADMIN</span>
                     <span id="nav-username" class="font-bold text-xs sm:text-sm text-slate-800 max-w-[90px] truncate">Santri</span>
-                    <i class="fa-solid fa-bars text-xs text-emerald-700"></i>
                 </button>
-                <button type="button" id="btn-nav-menu" onclick="openAccountMenu()" class="w-9 h-9 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white flex items-center justify-center shadow transition-colors cursor-pointer" title="Menu Navigasi & Akun">
+                <button type="button" id="btn-nav-menu" onclick="openAccountMenu()" class="w-9 h-9 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white flex items-center justify-center shadow transition-colors cursor-pointer shrink-0" title="Menu Navigasi & Akun">
                     <i class="fa-solid fa-bars text-sm"></i>
                 </button>
             </div>
@@ -881,6 +881,7 @@
         let userStickers = 0;
         let pendingSyncClicks = 0;
         let allUsersList = [];
+        let remoteClicksByUid = {};
         let isSoundEnabled = true;
         let latestNotifTimestamp = 0;
         let lastReadNotifTimestamp = Number(sessionStorage.getItem('najm_last_read_notif') || 0);
@@ -1162,10 +1163,16 @@
             const navUsername = document.getElementById('nav-username');
             const adminBadge = document.getElementById('admin-badge');
             const btnStarWallet = document.getElementById('btn-star-wallet');
+            const btnNavMenu = document.getElementById('btn-nav-menu');
 
             userPill.classList.remove('hidden');
             userPill.classList.add('flex');
             navUsername.textContent = userProfile.username;
+
+            if (btnNavMenu) {
+                btnNavMenu.classList.remove('hidden');
+                btnNavMenu.classList.add('flex');
+            }
 
             if (btnStarWallet) {
                 btnStarWallet.classList.remove('hidden');
@@ -1455,24 +1462,28 @@
 
             onValue(ref(db, 'santri_scores'), (snapshot) => {
                 const list = [];
-                let totalBalai = 0;
+                const nextRemoteMap = {};
 
                 if (snapshot.exists()) {
                     snapshot.forEach((child) => {
                         const val = child.val() || {};
                         const uidKey = child.key;
-                        const clicksVal = Number(val.clicks || 0);
-                        totalBalai += clicksVal;
+                        const remoteClicksVal = Number(val.clicks || 0);
+                        nextRemoteMap[uidKey] = remoteClicksVal;
+
+                        const effectiveClicks = (currentUser && uidKey === currentUser.uid)
+                            ? Math.max(localClicks, remoteClicksVal)
+                            : remoteClicksVal;
 
                         list.push({
                             uid: uidKey,
                             username: String(val.username || 'Santri').slice(0, 12),
-                            clicks: clicksVal
+                            clicks: effectiveClicks
                         });
 
                         if (currentUser && uidKey === currentUser.uid) {
-                            if (pendingSyncClicks === 0) {
-                                localClicks = Math.max(localClicks, clicksVal);
+                            if (pendingSyncClicks === 0 && remoteClicksVal >= localClicks) {
+                                localClicks = remoteClicksVal;
                                 document.getElementById('user-score-display').textContent = localClicks.toLocaleString('id-ID');
                                 localStorage.setItem(`najm_clicks_${currentUser.uid}`, String(localClicks));
                             }
@@ -1493,8 +1504,10 @@
                     });
                 }
 
+                remoteClicksByUid = nextRemoteMap;
                 list.sort((a, b) => b.clicks - a.clicks);
                 allUsersList = list;
+                const totalBalai = list.reduce((sum, item) => sum + Number(item.clicks || 0), 0);
                 renderLeaderboard(list, totalBalai);
                 checkTwoDayChampionSurprise(list);
             }, (err) => console.error(err));
@@ -2265,7 +2278,31 @@
             playHijaiyahSound(letter);
 
             spawnPopParticle(clientX, clientY, `+1 · ${letter.symbol}`);
+            updateLiveLeaderboardFast();
             scheduleScoreSync();
+        }
+
+        let liveLeaderboardRaf = null;
+        function updateLiveLeaderboardFast() {
+            if (!currentUser || liveLeaderboardRaf) return;
+            liveLeaderboardRaf = requestAnimationFrame(() => {
+                liveLeaderboardRaf = null;
+                if (!allUsersList || allUsersList.length === 0) return;
+                const updatedList = allUsersList.map((entry) => {
+                    if (entry.uid === currentUser.uid) {
+                        return {
+                            ...entry,
+                            username: userProfile?.username || entry.username,
+                            clicks: Math.max(Number(entry.clicks || 0), localClicks)
+                        };
+                    }
+                    return entry;
+                });
+                updatedList.sort((a, b) => b.clicks - a.clicks);
+                allUsersList = updatedList;
+                const totalBalai = updatedList.reduce((sum, item) => sum + Number(item.clicks || 0), 0);
+                renderLeaderboard(updatedList, totalBalai);
+            });
         }
 
         function spawnPopParticle(x, y, text) {
@@ -2291,7 +2328,7 @@
             clearTimeout(syncTimer);
             syncTimer = setTimeout(() => {
                 flushScoreSync();
-            }, 600);
+            }, 180);
         }
 
         async function flushScoreSync() {

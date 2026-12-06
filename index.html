@@ -2,14 +2,15 @@
 <html lang="id">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0, user-scalable=no, viewport-fit=cover">
     <meta name="theme-color" content="#065f46">
     <meta name="mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
     <meta name="apple-mobile-web-app-title" content="PopSantri">
-    <link rel="icon" type="image/png" href="https://raw.githubusercontent.com/fizkers/PopSantri-Najmushshaghir/main/assets/favicon.png">
-    <link rel="apple-touch-icon" href="https://raw.githubusercontent.com/fizkers/PopSantri-Najmushshaghir/main/assets/favicon.png">
+    <link rel="icon" type="image/png" sizes="192x192" href="https://raw.githubusercontent.com/fizkers/PopSantri-Najmushshaghir/main/assets/favicon.png">
+    <link rel="icon" type="image/png" sizes="512x512" href="https://raw.githubusercontent.com/fizkers/PopSantri-Najmushshaghir/main/assets/favicon.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="https://raw.githubusercontent.com/fizkers/PopSantri-Najmushshaghir/main/assets/favicon.png">
     <link id="dynamic-manifest" rel="manifest">
     <title>PopSantri - Balai Pengajian Najmushshaghir</title>
     <script src="https://cdn.tailwindcss.com"></script>
@@ -31,6 +32,7 @@
             -webkit-user-select: none;
             -webkit-touch-callout: none;
             touch-action: manipulation;
+            -ms-touch-action: manipulation;
             box-sizing: border-box;
         }
 
@@ -40,8 +42,11 @@
         }
 
         html, body {
-            touch-action: pan-x pan-y;
+            touch-action: manipulation;
+            -ms-touch-action: manipulation;
             overscroll-behavior-y: contain;
+            max-width: 100vw;
+            overflow-x: hidden;
         }
 
         body {
@@ -483,7 +488,18 @@
                     <span id="menu-account-username" class="font-display text-xl font-extrabold text-emerald-950 truncate">Santri</span>
                     <span id="menu-account-role" class="px-2.5 py-0.5 rounded-full bg-emerald-600 text-white text-[10px] font-extrabold uppercase">Santri Aktif</span>
                 </div>
-                <p id="menu-account-email" class="text-xs text-slate-500 truncate mb-3">santri@gmail.com</p>
+                <p id="menu-account-email" class="text-xs text-slate-500 truncate mb-2.5">santri@gmail.com</p>
+
+                <div class="flex items-center justify-between gap-2 px-3 py-2 rounded-xl bg-white/90 border border-emerald-200/80 mb-3">
+                    <div class="min-w-0">
+                        <span class="block text-[10px] font-bold text-slate-400 uppercase">ID Unik Santri</span>
+                        <span id="menu-account-uid" class="font-mono text-xs font-extrabold text-emerald-800 truncate block">-</span>
+                    </div>
+                    <button type="button" id="btn-copy-user-id" class="px-2.5 py-1.5 rounded-lg bg-emerald-100 hover:bg-emerald-200 text-emerald-800 text-[11px] font-bold shrink-0 cursor-pointer flex items-center gap-1" title="Salin ID Santri">
+                        <i class="fa-regular fa-copy"></i> <span>Salin</span>
+                    </button>
+                </div>
+
                 <div class="grid grid-cols-3 gap-2 text-center">
                     <div class="p-2.5 rounded-xl bg-white border border-emerald-100 shadow-sm">
                         <div class="text-[10px] font-bold text-slate-400 uppercase">Total Klik</div>
@@ -505,6 +521,24 @@
                     <span class="flex items-center gap-2.5"><i class="fa-solid fa-star text-amber-500 text-base"></i> Tukar Poin Bintang & Stiker</span>
                     <i class="fa-solid fa-chevron-right text-xs text-amber-600"></i>
                 </button>
+            </div>
+
+            <div class="p-4 rounded-2xl bg-emerald-50/70 border border-emerald-200 mb-5">
+                <div class="flex items-center justify-between mb-2">
+                    <span class="text-xs font-extrabold uppercase tracking-wider text-emerald-900 flex items-center gap-1.5">
+                        <i class="fa-solid fa-paper-plane text-emerald-600"></i> Transfer Poin Klik Sesama Santri
+                    </span>
+                    <span class="text-[10px] font-bold text-emerald-700 bg-emerald-100 px-2 py-0.5 rounded-full">Via ID User</span>
+                </div>
+                <form id="transfer-points-form" class="space-y-2.5">
+                    <input type="text" id="input-target-uid" required placeholder="Tempel ID Unik Santri tujuan..." class="w-full px-3.5 py-2.5 rounded-xl border-2 border-emerald-200 focus:border-emerald-500 focus:outline-none text-xs font-mono bg-white text-slate-800">
+                    <div class="flex gap-2">
+                        <input type="number" id="input-transfer-amount" min="1" required placeholder="Jumlah poin" class="flex-1 px-3.5 py-2.5 rounded-xl border-2 border-emerald-200 focus:border-emerald-500 focus:outline-none text-xs font-bold bg-white text-slate-800">
+                        <button type="submit" id="btn-submit-transfer" class="px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs shadow cursor-pointer shrink-0 flex items-center gap-1.5">
+                            <i class="fa-solid fa-right-left"></i> <span>Kirim</span>
+                        </button>
+                    </div>
+                </form>
             </div>
 
             <div class="p-4 rounded-2xl bg-gradient-to-b from-emerald-50 to-amber-50/60 border-2 border-emerald-200 mb-5 text-center">
@@ -864,11 +898,17 @@
 
         (function initWebAppManifest() {
             try {
+                const basePath = window.location.pathname.endsWith('/')
+                    ? window.location.pathname
+                    : window.location.pathname.replace(/[^/]*$/, '');
+                const startUrl = `${window.location.origin}${basePath}`;
                 const manifestData = {
                     name: "PopSantri - Balai Pengajian Najmushshaghir",
                     short_name: "PopSantri",
                     description: "Arena PopSantri & Belajar Huruf Hijaiyah Balai Pengajian Najmushshaghir",
-                    start_url: window.location.href,
+                    id: startUrl,
+                    start_url: startUrl,
+                    scope: startUrl,
                     display: "standalone",
                     background_color: "#065f46",
                     theme_color: "#065f46",
@@ -877,12 +917,14 @@
                         {
                             src: GITHUB_FAVICON,
                             sizes: "192x192",
-                            type: "image/png"
+                            type: "image/png",
+                            purpose: "any"
                         },
                         {
                             src: GITHUB_FAVICON,
                             sizes: "512x512",
-                            type: "image/png"
+                            type: "image/png",
+                            purpose: "any"
                         }
                     ]
                 };
@@ -890,6 +932,31 @@
                 const manifestUrl = URL.createObjectURL(blob);
                 const manifestLink = document.getElementById('dynamic-manifest');
                 if (manifestLink) manifestLink.setAttribute('href', manifestUrl);
+
+                if ('serviceWorker' in navigator && (window.location.protocol === 'https:' || window.location.hostname === 'localhost')) {
+                    const swCode = `
+                        const CACHE_NAME = 'popsantri-cache-v1';
+                        self.addEventListener('install', (event) => {
+                            self.skipWaiting();
+                        });
+                        self.addEventListener('activate', (event) => {
+                            event.waitUntil(
+                                caches.keys().then((keys) => Promise.all(
+                                    keys.filter((k) => k !== CACHE_NAME).map((k) => caches.delete(k))
+                                )).then(() => self.clients.claim())
+                            );
+                        });
+                        self.addEventListener('fetch', (event) => {
+                            if (event.request.method !== 'GET') return;
+                            event.respondWith(
+                                fetch(event.request).catch(() => caches.match(event.request))
+                            );
+                        });
+                    `;
+                    const swBlob = new Blob([swCode], { type: 'application/javascript' });
+                    const swUrl = URL.createObjectURL(swBlob);
+                    navigator.serviceWorker.register(swUrl, { scope: basePath || '/' }).catch(() => {});
+                }
             } catch (e) {}
         })();
 
@@ -898,10 +965,20 @@
             document.addEventListener('gesturechange', (e) => e.preventDefault(), { passive: false });
             document.addEventListener('gestureend', (e) => e.preventDefault(), { passive: false });
 
+            document.addEventListener('wheel', (e) => {
+                if (e.ctrlKey) {
+                    e.preventDefault();
+                }
+            }, { passive: false });
+
             let lastTouchEnd = 0;
             document.addEventListener('touchend', (e) => {
+                const targetTag = e.target && e.target.tagName ? e.target.tagName.toUpperCase() : '';
+                if (targetTag === 'INPUT' || targetTag === 'TEXTAREA' || targetTag === 'SELECT') {
+                    return;
+                }
                 const now = Date.now();
-                if (now - lastTouchEnd <= 300) {
+                if (now - lastTouchEnd <= 350) {
                     e.preventDefault();
                 }
                 lastTouchEnd = now;
@@ -1436,6 +1513,7 @@
             }
             const nameEl = document.getElementById('menu-account-username');
             const emailEl = document.getElementById('menu-account-email');
+            const uidEl = document.getElementById('menu-account-uid');
             const roleEl = document.getElementById('menu-account-role');
             const clicksEl = document.getElementById('menu-stat-clicks');
             const starsEl = document.getElementById('menu-stat-stars');
@@ -1443,6 +1521,7 @@
 
             if (nameEl) nameEl.textContent = userProfile.username;
             if (emailEl) emailEl.textContent = currentUser.email || 'Akun Santri Terdaftar';
+            if (uidEl) uidEl.textContent = currentUser.uid;
             if (roleEl) {
                 roleEl.textContent = isAdmin ? 'Admin Balai' : 'Santri Aktif';
                 roleEl.className = isAdmin
@@ -1457,6 +1536,111 @@
             drawProfileShareCard();
             openModal('account-menu-modal');
         };
+
+        document.getElementById('btn-copy-user-id').addEventListener('click', () => {
+            if (!currentUser || !currentUser.uid) return;
+            const uidText = currentUser.uid;
+            let copied = false;
+            try {
+                const tempInput = document.createElement('input');
+                tempInput.value = uidText;
+                document.body.appendChild(tempInput);
+                tempInput.select();
+                tempInput.setSelectionRange(0, uidText.length);
+                copied = document.execCommand('copy');
+                document.body.removeChild(tempInput);
+            } catch (e) {}
+
+            if (!copied && navigator.clipboard && navigator.clipboard.writeText) {
+                navigator.clipboard.writeText(uidText).catch(() => {});
+            }
+            showToast("ID Unik Santri berhasil disalin!", "success");
+        });
+
+        document.getElementById('transfer-points-form').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            if (!currentUser || !userProfile) {
+                openModal(!currentUser ? 'login-modal' : 'username-modal');
+                return;
+            }
+            if (!isFirebaseReady) {
+                showToast("Koneksi database belum siap.", "error");
+                return;
+            }
+
+            const targetUidInput = document.getElementById('input-target-uid');
+            const amountInput = document.getElementById('input-transfer-amount');
+            const submitBtn = document.getElementById('btn-submit-transfer');
+
+            const targetUid = (targetUidInput?.value || '').trim();
+            const amount = Math.floor(Number(amountInput?.value || 0));
+
+            if (!targetUid) {
+                showToast("Masukkan ID Unik Santri tujuan.", "warning");
+                return;
+            }
+            if (targetUid === currentUser.uid) {
+                showToast("Tidak bisa mentransfer poin ke ID sendiri.", "warning");
+                return;
+            }
+            if (!Number.isFinite(amount) || amount <= 0) {
+                showToast("Jumlah poin transfer minimal 1.", "warning");
+                return;
+            }
+
+            await flushScoreSync();
+
+            if (localClicks < amount) {
+                showToast(`Poin kamu (${localClicks.toLocaleString('id-ID')}) tidak cukup untuk transfer ${amount.toLocaleString('id-ID')} poin.`, "warning");
+                return;
+            }
+
+            if (submitBtn) submitBtn.disabled = true;
+
+            try {
+                const targetSnap = await get(ref(db, `santri_scores/${targetUid}`));
+                if (!targetSnap.exists() || !targetSnap.val()) {
+                    showToast("ID Unik Santri tujuan tidak ditemukan di database.", "error");
+                    return;
+                }
+
+                const targetData = targetSnap.val();
+                const targetName = String(targetData.username || 'Santri').slice(0, 12);
+                const nextSenderClicks = Math.max(0, localClicks - amount);
+
+                await update(ref(db, `santri_scores/${targetUid}`), {
+                    clicks: increment(amount),
+                    updatedAt: serverTimestamp()
+                });
+
+                await update(ref(db, `santri_scores/${currentUser.uid}`), {
+                    username: userProfile.username,
+                    email: currentUser.email || "",
+                    clicks: nextSenderClicks,
+                    stars: userStars,
+                    winCount: userWinCount,
+                    stickers: userStickers,
+                    updatedAt: serverTimestamp()
+                });
+
+                localClicks = nextSenderClicks;
+                localStorage.setItem(`najm_clicks_${currentUser.uid}`, String(localClicks));
+                scoreDisplay.textContent = localClicks.toLocaleString('id-ID');
+                const menuClicksEl = document.getElementById('menu-stat-clicks');
+                if (menuClicksEl) menuClicksEl.textContent = localClicks.toLocaleString('id-ID');
+
+                if (targetUidInput) targetUidInput.value = '';
+                if (amountInput) amountInput.value = '';
+
+                updateLiveLeaderboardFast();
+                showToast(`Berhasil mengirim ${amount.toLocaleString('id-ID')} poin ke ${targetName}!`, "success");
+            } catch (err) {
+                console.error(err);
+                showToast("Transfer gagal. Pastikan Rules Realtime Database mengizinkan update poin santri.", "error");
+            } finally {
+                if (submitBtn) submitBtn.disabled = false;
+            }
+        });
 
         document.getElementById('btn-confirm-logout').addEventListener('click', async () => {
             closeModal('logout-confirm-modal');
@@ -2241,16 +2425,21 @@
 
             ctx.fillStyle = '#fde68a';
             ctx.font = '700 18px "Plus Jakarta Sans", sans-serif';
-            ctx.fillText('NAMA SANTRI TERDAFTAR', w / 2, 336);
+            ctx.fillText('NAMA SANTRI TERDAFTAR', w / 2, 332);
 
             const uname = userProfile ? userProfile.username : 'Santri';
             ctx.fillStyle = '#ffffff';
-            ctx.font = '700 56px "Fredoka", cursive, sans-serif';
-            ctx.fillText(uname, w / 2, 405);
+            ctx.font = '700 54px "Fredoka", cursive, sans-serif';
+            ctx.fillText(uname, w / 2, 395);
+
+            const uidLabel = currentUser && currentUser.uid ? `ID: ${currentUser.uid}` : 'ID: -';
+            ctx.fillStyle = '#fde68a';
+            ctx.font = '600 18px monospace';
+            ctx.fillText(uidLabel, w / 2, 438);
 
             ctx.fillStyle = isAdmin ? '#fda4af' : '#6ee7b7';
-            ctx.font = '700 21px "Plus Jakarta Sans", sans-serif';
-            ctx.fillText(isAdmin ? '★ PENGURUS / ADMIN BALAI ★' : '★ SANTRI AKTIF BALAI PENGAJIAN ★', w / 2, 455);
+            ctx.font = '700 20px "Plus Jakarta Sans", sans-serif';
+            ctx.fillText(isAdmin ? '★ PENGURUS / ADMIN BALAI ★' : '★ SANTRI AKTIF BALAI PENGAJIAN ★', w / 2, 476);
 
             const boxY = 538;
             const boxH = 165;
@@ -2472,50 +2661,11 @@
         const scoreDisplay = document.getElementById('user-score-display');
         let popTimeout = null;
 
-        const clickBurstWindow = [];
-        let clickBlockUntil = 0;
-        let lastBlockToastAt = 0;
-
-        function canAcceptTripleClick(eventObj) {
-            if (eventObj && eventObj.isTrusted === false) {
-                return false;
-            }
-            const now = performance.now();
-            if (now < clickBlockUntil) {
-                if (now - lastBlockToastAt > 1200) {
-                    lastBlockToastAt = now;
-                    showToast("Maksimal 3 klik (triple klik) per jeda singkat! Tunggu sebentar.", "warning");
-                }
-                return false;
-            }
-
-            while (clickBurstWindow.length > 0 && now - clickBurstWindow[0] > 350) {
-                clickBurstWindow.shift();
-            }
-
-            if (clickBurstWindow.length >= 3) {
-                clickBlockUntil = now + 900;
-                clickBurstWindow.length = 0;
-                if (now - lastBlockToastAt > 1200) {
-                    lastBlockToastAt = now;
-                    showToast("Melebihi batas 3 klik! Diblokir sementara 0,9 detik.", "warning");
-                }
-                return false;
-            }
-
-            clickBurstWindow.push(now);
-            return true;
-        }
-
-        function triggerPopAction(clientX, clientY, eventObj = null) {
+        function triggerPopAction(clientX, clientY) {
             if (!currentUser || !userProfile) {
                 if (isLoadingComplete) {
                     openModal(!currentUser ? 'login-modal' : 'username-modal');
                 }
-                return;
-            }
-
-            if (!canAcceptTripleClick(eventObj)) {
                 return;
             }
 
@@ -2622,16 +2772,14 @@
 
         popArea.addEventListener('pointerdown', (e) => {
             e.preventDefault();
-            triggerPopAction(e.clientX, e.clientY, e);
+            triggerPopAction(e.clientX, e.clientY);
         });
 
         document.addEventListener('keydown', (e) => {
             if (e.code === 'Space' && document.activeElement?.tagName !== 'INPUT' && document.activeElement?.tagName !== 'TEXTAREA') {
                 e.preventDefault();
-                if (!e.repeat) {
-                    const rect = popArea.getBoundingClientRect();
-                    triggerPopAction(rect.left + rect.width / 2, rect.top + rect.height / 2, e);
-                }
+                const rect = popArea.getBoundingClientRect();
+                triggerPopAction(rect.left + rect.width / 2, rect.top + rect.height / 2);
             }
         });
 

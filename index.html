@@ -4,6 +4,13 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
     <meta name="theme-color" content="#065f46">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="PopSantri">
+    <link rel="icon" type="image/png" href="https://raw.githubusercontent.com/fizkers/PopSantri-Najmushshaghir/main/assets/favicon.png">
+    <link rel="apple-touch-icon" href="https://raw.githubusercontent.com/fizkers/PopSantri-Najmushshaghir/main/assets/favicon.png">
+    <link id="dynamic-manifest" rel="manifest">
     <title>PopSantri - Balai Pengajian Najmushshaghir</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -376,8 +383,8 @@
                     <div id="modal-win-count" class="font-display text-2xl font-extrabold text-emerald-700 mt-0.5">0x</div>
                 </div>
                 <div class="p-3 rounded-2xl bg-purple-50 border border-purple-200">
-                    <div class="text-[11px] font-bold text-purple-700 uppercase">Stiker Balai</div>
-                    <div id="modal-sticker-count" class="font-display text-2xl font-extrabold text-purple-700 mt-0.5">0</div>
+                    <div class="text-[11px] font-bold text-purple-700 uppercase">Kelas Stiker</div>
+                    <div id="modal-sticker-count" class="font-display text-lg sm:text-xl font-extrabold text-purple-700 mt-1">Pemula</div>
                 </div>
             </div>
 
@@ -396,38 +403,59 @@
             <div class="p-4 rounded-2xl bg-gradient-to-br from-emerald-900 to-teal-900 text-white border border-emerald-600">
                 <div class="flex items-center justify-between mb-1.5">
                     <span class="font-display font-bold text-sm text-amber-300 flex items-center gap-1.5">
-                        <i class="fa-solid fa-award"></i> Stiker Eksklusif Najmushshaghir
+                        <i class="fa-solid fa-award"></i> Koleksi Stiker Eksklusif
                     </span>
-                    <span id="modal-sticker-progress" class="text-[11px] font-bold text-emerald-200">0/5 Juara</span>
+                    <span id="modal-sticker-progress" class="text-[11px] font-bold text-emerald-200">0/5 Bintang</span>
                 </div>
-                <p class="text-xs text-emerald-100/90 mb-3">Kumpulkan 5x kemenangan Juara 1 untuk membuka 1 Stiker Spesial yang bisa dibagikan ke Story WA, IG & media sosial!</p>
+                <p class="text-xs text-emerald-100/90 mb-3">Kumpulkan Bintang untuk membuka kelas stiker: Bronze (5★), Silver (10★), Gold (15★), Diamond (20★), dan Champion (30★)!</p>
+                <div id="sticker-tier-grid" class="grid grid-cols-5 gap-1.5 mb-3"></div>
                 <button type="button" id="btn-open-sticker-share" class="w-full py-2.5 px-4 rounded-xl bg-amber-400 hover:bg-amber-300 text-emerald-950 font-extrabold text-xs sm:text-sm shadow transition-all cursor-pointer flex items-center justify-center gap-2">
                     <i class="fa-solid fa-share-nodes"></i>
-                    <span>Lihat & Bagikan Kartu Stiker</span>
+                    <span>Lihat & Unduh Kartu Stiker</span>
                 </button>
             </div>
         </div>
     </div>
 
+    <div id="sticker-unlock-surprise-modal" class="fixed inset-0 z-[99] bg-slate-900/85 backdrop-blur-md hidden items-center justify-center p-4">
+        <div id="sticker-surprise-card" class="relative overflow-hidden bg-gradient-to-b from-amber-50 via-white to-emerald-50 rounded-3xl max-w-sm w-full p-6 shadow-2xl border-4 border-amber-400 text-center">
+            <span class="inline-block px-3.5 py-1 rounded-full bg-amber-100 text-amber-800 text-xs font-extrabold uppercase tracking-wider mb-2">Kejutan Stiker Baru Terbuka!</span>
+            <h3 id="surprise-sticker-title" class="font-display text-2xl sm:text-3xl font-extrabold text-emerald-950 mb-1">Kelas Bronze!</h3>
+            <p class="text-xs sm:text-sm text-slate-600 mb-4">MasyaAllah! Pencapaian bintangmu membuka stiker eksklusif Balai Pengajian Najmushshaghir:</p>
+            <div class="w-48 h-48 mx-auto rounded-3xl bg-white p-2.5 border-2 border-amber-300 shadow-xl mb-4 flex items-center justify-center animate-bounce">
+                <img id="surprise-sticker-img" src="" alt="Stiker Eksklusif" class="w-full h-full object-contain">
+            </div>
+            <div class="grid grid-cols-2 gap-2">
+                <button type="button" onclick="closeModal('sticker-unlock-surprise-modal')" class="py-3 px-4 rounded-2xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-xs sm:text-sm cursor-pointer">Tutup</button>
+                <button type="button" id="btn-surprise-to-share" class="py-3 px-4 rounded-2xl bg-gradient-to-r from-emerald-600 to-teal-600 text-white font-bold text-xs sm:text-sm shadow-lg cursor-pointer">Unduh Stiker</button>
+            </div>
+        </div>
+    </div>
+
     <div id="sticker-share-modal" class="fixed inset-0 z-[99] bg-slate-900/85 backdrop-blur-md hidden items-center justify-center p-4">
-        <div class="bg-white rounded-3xl max-w-sm w-full p-5 shadow-2xl border-2 border-amber-400 text-center">
+        <div class="bg-white rounded-3xl max-w-sm w-full p-5 shadow-2xl border-2 border-amber-400 text-center max-h-[92vh] overflow-y-auto custom-scrollbar">
             <div class="flex items-center justify-between mb-3">
-                <span class="text-xs font-extrabold uppercase tracking-wider text-emerald-700">Kartu Stiker Juara</span>
+                <span id="sticker-modal-tier-badge" class="text-xs font-extrabold uppercase tracking-wider text-emerald-700">Kartu Pemenang Stiker</span>
                 <button type="button" onclick="closeModal('sticker-share-modal')" class="w-8 h-8 rounded-full bg-slate-100 text-slate-500 hover:bg-rose-100 hover:text-rose-600 flex items-center justify-center cursor-pointer">
                     <i class="fa-solid fa-xmark"></i>
                 </button>
             </div>
 
-            <div class="rounded-2xl overflow-hidden shadow-lg border-2 border-amber-300 mb-4 bg-emerald-950">
+            <div id="sticker-selector-pills" class="flex flex-wrap justify-center gap-1.5 mb-3"></div>
+
+            <div class="rounded-2xl overflow-hidden shadow-lg border-2 border-amber-300 mb-3 bg-emerald-950">
                 <canvas id="sticker-share-canvas" width="720" height="960" class="w-full h-auto block"></canvas>
             </div>
 
-            <div class="grid grid-cols-2 gap-2.5">
-                <button type="button" id="btn-download-sticker" class="py-3 px-4 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold text-xs sm:text-sm flex items-center justify-center gap-2 cursor-pointer">
-                    <i class="fa-solid fa-download"></i> <span>Simpan Gambar</span>
+            <div class="grid grid-cols-3 gap-2">
+                <button type="button" id="btn-download-sticker" class="py-2.5 px-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold text-[11px] sm:text-xs flex flex-col items-center justify-center gap-1 cursor-pointer">
+                    <i class="fa-solid fa-id-card text-sm text-emerald-700"></i> <span>Kartu Juara</span>
                 </button>
-                <button type="button" id="btn-share-sticker-social" class="py-3 px-4 rounded-xl bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-700 hover:to-teal-700 text-white font-bold text-xs sm:text-sm shadow-md flex items-center justify-center gap-2 cursor-pointer">
-                    <i class="fa-solid fa-share-from-square"></i> <span>Bagikan Story</span>
+                <button type="button" id="btn-download-raw-sticker" class="py-2.5 px-2 rounded-xl bg-amber-100 hover:bg-amber-200 text-amber-900 font-bold text-[11px] sm:text-xs flex flex-col items-center justify-center gap-1 cursor-pointer">
+                    <i class="fa-solid fa-image text-sm text-amber-600"></i> <span>Stiker Asli</span>
+                </button>
+                <button type="button" id="btn-share-sticker-social" class="py-2.5 px-2 rounded-xl bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-700 hover:to-teal-700 text-white font-bold text-[11px] sm:text-xs shadow-md flex flex-col items-center justify-center gap-1 cursor-pointer">
+                    <i class="fa-solid fa-share-from-square text-sm"></i> <span>Bagikan</span>
                 </button>
             </div>
         </div>
@@ -467,7 +495,7 @@
                     </div>
                     <div class="p-2.5 rounded-xl bg-white border border-purple-100 shadow-sm">
                         <div class="text-[10px] font-bold text-slate-400 uppercase">Stiker</div>
-                        <div id="menu-stat-stickers" class="font-display text-base font-extrabold text-purple-600 mt-0.5">0</div>
+                        <div id="menu-stat-stickers" class="font-display text-xs sm:text-sm font-extrabold text-purple-600 mt-1 truncate">Pemula</div>
                     </div>
                 </div>
             </div>
@@ -555,7 +583,6 @@
                 <button id="btn-fullscreen" class="w-9 h-9 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-emerald-700 flex items-center justify-center transition-colors cursor-pointer" title="Layar Penuh">
                     <i class="fa-solid fa-expand text-sm"></i>
                 </button>
-                <button type="button" id="user-pill" onclick="openAccountMenu()" class="hidden items-center gap-2 bg-amber-50 hover:bg-amber-100 border border-amber-200 px-3 py-1.5 rounded-xl transition-colors cursor-pointer" title="Buka Menu Akun">
                 <button type="button" id="user-pill" onclick="openAccountMenu()" class="hidden items-center gap-2 bg-amber-50 hover:bg-amber-100 border border-amber-200 px-3 py-1.5 rounded-xl transition-colors cursor-pointer" title="Info Akun Santri">
                     <span id="admin-badge" class="hidden px-1.5 py-0.5 rounded bg-rose-600 text-white text-[9px] font-extrabold uppercase">ADMIN</span>
                     <span id="nav-username" class="font-bold text-xs sm:text-sm text-slate-800 max-w-[90px] truncate">Santri</span>
@@ -760,6 +787,60 @@
 
         const GITHUB_IMG_DIAM = "https://raw.githubusercontent.com/fizkers/PopSantri-Najmushshaghir/main/assets/Popsanti%20Diam.jfif";
         const GITHUB_IMG_POP  = "https://raw.githubusercontent.com/fizkers/PopSantri-Najmushshaghir/main/assets/PopSantri%20Pop.jfif";
+        const GITHUB_FAVICON  = "https://raw.githubusercontent.com/fizkers/PopSantri-Najmushshaghir/main/assets/favicon.png";
+
+        const STICKER_TIERS = [
+            {
+                id: 'bronze',
+                name: 'Bronze',
+                minStars: 5,
+                img: 'https://raw.githubusercontent.com/fizkers/PopSantri-Najmushshaghir/main/assets/Stiker%20Bronze.png',
+                primary: '#b45309',
+                secondary: '#f59e0b',
+                bgTop: '#451a03',
+                bgBottom: '#78350f'
+            },
+            {
+                id: 'silver',
+                name: 'Silver',
+                minStars: 10,
+                img: 'https://raw.githubusercontent.com/fizkers/PopSantri-Najmushshaghir/main/assets/Stiker%20Silver.png',
+                primary: '#475569',
+                secondary: '#cbd5e1',
+                bgTop: '#1e293b',
+                bgBottom: '#334155'
+            },
+            {
+                id: 'gold',
+                name: 'Gold',
+                minStars: 15,
+                img: 'https://raw.githubusercontent.com/fizkers/PopSantri-Najmushshaghir/main/assets/Stiker%20Gold.png',
+                primary: '#ca8a04',
+                secondary: '#fde047',
+                bgTop: '#422006',
+                bgBottom: '#854d0e'
+            },
+            {
+                id: 'diamond',
+                name: 'Diamond',
+                minStars: 20,
+                img: 'https://raw.githubusercontent.com/fizkers/PopSantri-Najmushshaghir/main/assets/Stiker%20Diamond.png',
+                primary: '#0284c7',
+                secondary: '#7dd3fc',
+                bgTop: '#082f49',
+                bgBottom: '#0369a1'
+            },
+            {
+                id: 'champion',
+                name: 'Champion',
+                minStars: 30,
+                img: 'https://raw.githubusercontent.com/fizkers/PopSantri-Najmushshaghir/main/assets/Stiker%20Champion.png',
+                primary: '#be123c',
+                secondary: '#fda4af',
+                bgTop: '#4c0519',
+                bgBottom: '#9f1239'
+            }
+        ];
         
         const ADMIN_EMAILS = [
             "balaipengajiannajmushshaghir@gmail.com",
@@ -780,6 +861,37 @@
         const SEVEN_DAYS_MS = 7 * 24 * 60 * 60 * 1000;
         const TWO_DAYS_MS = 2 * 24 * 60 * 60 * 1000;
         const THREE_HOURS_MS = 3 * 60 * 60 * 1000;
+
+        (function initWebAppManifest() {
+            try {
+                const manifestData = {
+                    name: "PopSantri - Balai Pengajian Najmushshaghir",
+                    short_name: "PopSantri",
+                    description: "Arena PopSantri & Belajar Huruf Hijaiyah Balai Pengajian Najmushshaghir",
+                    start_url: window.location.href,
+                    display: "standalone",
+                    background_color: "#065f46",
+                    theme_color: "#065f46",
+                    orientation: "portrait",
+                    icons: [
+                        {
+                            src: GITHUB_FAVICON,
+                            sizes: "192x192",
+                            type: "image/png"
+                        },
+                        {
+                            src: GITHUB_FAVICON,
+                            sizes: "512x512",
+                            type: "image/png"
+                        }
+                    ]
+                };
+                const blob = new Blob([JSON.stringify(manifestData)], { type: 'application/manifest+json' });
+                const manifestUrl = URL.createObjectURL(blob);
+                const manifestLink = document.getElementById('dynamic-manifest');
+                if (manifestLink) manifestLink.setAttribute('href', manifestUrl);
+            } catch (e) {}
+        })();
 
         (function initZoomLock() {
             document.addEventListener('gesturestart', (e) => e.preventDefault(), { passive: false });
@@ -879,6 +991,7 @@
         let userStars = 0;
         let userWinCount = 0;
         let userStickers = 0;
+        let selectedStickerTier = STICKER_TIERS[0];
         let pendingSyncClicks = 0;
         let allUsersList = [];
         let remoteClicksByUid = {};
@@ -935,7 +1048,7 @@
                     localClicks = Math.max(localClicks, remoteClicks, cachedClicks);
                     userStars = Math.max(Number(remoteData.stars || 0), cachedStars);
                     userWinCount = Math.max(Number(remoteData.winCount || 0), cachedWins);
-                    userStickers = Math.max(Number(remoteData.stickers || 0), cachedStickers, Math.floor(userWinCount / 5));
+                    userStickers = Math.max(Number(remoteData.stickers || 0), cachedStickers, getUnlockedStickerTiers().length);
                     resolvedProfile = {
                         username: cleanName,
                         email: user.email || remoteData.email || "",
@@ -1128,6 +1241,58 @@
             }
         });
 
+        function getUnlockedStickerTiers() {
+            return STICKER_TIERS.filter(t => userStars >= t.minStars);
+        }
+
+        function getHighestUnlockedTier() {
+            const unlocked = getUnlockedStickerTiers();
+            return unlocked.length > 0 ? unlocked[unlocked.length - 1] : null;
+        }
+
+        function getNextStickerTier() {
+            return STICKER_TIERS.find(t => userStars < t.minStars) || null;
+        }
+
+        function launchElementConfetti(targetEl) {
+            if (!targetEl) return;
+            const colors = ['#f59e0b', '#10b981', '#ef4444', '#3b82f6', '#eab308', '#ec4899'];
+            for (let i = 0; i < 34; i++) {
+                const piece = document.createElement('span');
+                piece.className = 'confetti-piece';
+                piece.style.left = `${Math.random() * 100}%`;
+                piece.style.top = `${Math.random() * 18}px`;
+                piece.style.backgroundColor = colors[i % colors.length];
+                piece.style.animationDelay = `${Math.random() * 0.65}s`;
+                targetEl.appendChild(piece);
+                setTimeout(() => piece.remove(), 2700);
+            }
+        }
+
+        function checkNewStickerUnlockSurprise() {
+            if (!currentUser) return;
+            const unlocked = getUnlockedStickerTiers();
+            if (unlocked.length === 0) return;
+
+            userStickers = Math.max(userStickers, unlocked.length);
+            localStorage.setItem(`najm_stickers_${currentUser.uid}`, String(userStickers));
+
+            for (const tier of unlocked) {
+                const seenUnlockKey = `najm_sticker_unlocked_${currentUser.uid}_${tier.id}`;
+                if (localStorage.getItem(seenUnlockKey) !== '1') {
+                    localStorage.setItem(seenUnlockKey, '1');
+                    selectedStickerTier = tier;
+                    const titleEl = document.getElementById('surprise-sticker-title');
+                    const imgEl = document.getElementById('surprise-sticker-img');
+                    if (titleEl) titleEl.textContent = `Kelas ${tier.name}!`;
+                    if (imgEl) imgEl.src = tier.img;
+                    openModal('sticker-unlock-surprise-modal');
+                    launchElementConfetti(document.getElementById('sticker-surprise-card'));
+                    break;
+                }
+            }
+        }
+
         function updateStarAndStickerUI() {
             const navStarCount = document.getElementById('nav-star-count');
             const modalStarBalance = document.getElementById('modal-star-balance');
@@ -1135,19 +1300,81 @@
             const modalStickerCount = document.getElementById('modal-sticker-count');
             const modalStickerProgress = document.getElementById('modal-sticker-progress');
             const btnExchange = document.getElementById('btn-exchange-star');
+            const tierGrid = document.getElementById('sticker-tier-grid');
+
+            const unlocked = getUnlockedStickerTiers();
+            const highest = getHighestUnlockedTier();
+            const nextTier = getNextStickerTier();
+            userStickers = Math.max(userStickers, unlocked.length);
 
             if (navStarCount) navStarCount.textContent = String(userStars);
             if (modalStarBalance) modalStarBalance.textContent = String(userStars);
             if (modalWinCount) modalWinCount.textContent = `${userWinCount}x`;
-            if (modalStickerCount) modalStickerCount.textContent = String(userStickers);
+            if (modalStickerCount) modalStickerCount.textContent = highest ? highest.name : 'Pemula';
             if (modalStickerProgress) {
-                const modWins = userWinCount % 5;
-                modalStickerProgress.textContent = userStickers > 0 && modWins === 0 ? `5/5 Terbuka` : `${modWins}/5 Juara`;
+                modalStickerProgress.textContent = nextTier
+                    ? `${userStars}/${nextTier.minStars}★ (${nextTier.name})`
+                    : `${userStars}★ (Semua Terbuka)`;
             }
             if (btnExchange) {
                 btnExchange.disabled = userStars < 1;
             }
+            if (tierGrid) {
+                tierGrid.innerHTML = STICKER_TIERS.map((tier) => {
+                    const isUnlocked = userStars >= tier.minStars;
+                    return `
+                        <button type="button" onclick="selectAndPreviewSticker('${tier.id}')" class="p-1.5 rounded-xl border text-center transition-all cursor-pointer ${
+                            isUnlocked
+                                ? 'bg-white/15 border-amber-300 shadow-sm hover:scale-105'
+                                : 'bg-black/25 border-white/10 opacity-50'
+                        }" title="${tier.name} (${tier.minStars} Bintang)">
+                            <img src="${tier.img}" alt="${tier.name}" class="w-8 h-8 mx-auto object-contain mb-0.5 ${isUnlocked ? '' : 'grayscale'}">
+                            <div class="text-[9px] font-extrabold text-amber-200 leading-tight truncate">${tier.name}</div>
+                            <div class="text-[8px] font-bold text-emerald-200">${tier.minStars}★</div>
+                        </button>
+                    `;
+                }).join('');
+            }
         }
+
+        document.getElementById('btn-exchange-star').addEventListener('click', async () => {
+            if (!currentUser || !userProfile) return;
+            if (userStars < 1) {
+                showToast("Saldo bintang belum mencukupi (minimal 1 Bintang).", "warning");
+                return;
+            }
+
+            const btnExchange = document.getElementById('btn-exchange-star');
+            if (btnExchange) btnExchange.disabled = true;
+
+            userStars -= 1;
+            localClicks += 10000;
+            localStorage.setItem(`najm_stars_${currentUser.uid}`, String(userStars));
+            localStorage.setItem(`najm_clicks_${currentUser.uid}`, String(localClicks));
+
+            scoreDisplay.textContent = localClicks.toLocaleString('id-ID');
+            updateStarAndStickerUI();
+            updateLiveLeaderboardFast();
+            showToast("Berhasil menukar 1 Bintang menjadi +10.000 Klik!", "success");
+
+            if (isFirebaseReady) {
+                try {
+                    await update(ref(db, `santri_scores/${currentUser.uid}`), {
+                        username: userProfile.username,
+                        email: currentUser.email || "",
+                        clicks: localClicks,
+                        stars: userStars,
+                        winCount: userWinCount,
+                        stickers: userStickers,
+                        updatedAt: serverTimestamp()
+                    });
+                } catch (err) {
+                    console.error(err);
+                }
+            }
+
+            if (btnExchange) btnExchange.disabled = userStars < 1;
+        });
 
         window.openStarModal = function() {
             updateStarAndStickerUI();
@@ -1224,7 +1451,8 @@
             }
             if (clicksEl) clicksEl.textContent = localClicks.toLocaleString('id-ID');
             if (starsEl) starsEl.textContent = String(userStars);
-            if (stickersEl) stickersEl.textContent = String(userStickers);
+            const highestTier = getHighestUnlockedTier();
+            if (stickersEl) stickersEl.textContent = highestTier ? highestTier.name : 'Pemula';
 
             drawProfileShareCard();
             openModal('account-menu-modal');
@@ -1496,10 +1724,11 @@
                                 localStorage.setItem(`najm_wins_${currentUser.uid}`, String(userWinCount));
                             }
                             if (typeof val.stickers === 'number') {
-                                userStickers = Math.max(userStickers, val.stickers, Math.floor(userWinCount / 5));
+                                userStickers = Math.max(userStickers, val.stickers, getUnlockedStickerTiers().length);
                                 localStorage.setItem(`najm_stickers_${currentUser.uid}`, String(userStickers));
                             }
                             updateStarAndStickerUI();
+                            checkNewStickerUnlockSurprise();
                         }
                     });
                 }
@@ -1686,146 +1915,187 @@
                     localStorage.setItem(rewardKey, '1');
                     userStars += 1;
                     userWinCount += 1;
-                    const earnedStickers = Math.floor(userWinCount / 5);
-                    const gotNewSticker = earnedStickers > userStickers;
-                    userStickers = Math.max(userStickers, earnedStickers);
+                    const unlockedAfterWin = getUnlockedStickerTiers();
+                    userStickers = Math.max(userStickers, unlockedAfterWin.length);
 
                     localStorage.setItem(`najm_stars_${currentUser.uid}`, String(userStars));
                     localStorage.setItem(`najm_wins_${currentUser.uid}`, String(userWinCount));
                     localStorage.setItem(`najm_stickers_${currentUser.uid}`, String(userStickers));
                     updateStarAndStickerUI();
+                    checkNewStickerUnlockSurprise();
 
-                    if (gotNewSticker) {
-                        showToast("Selamat! 5x Juara 1: Kamu dapat 1 Stiker Najmushshaghir!", "success");
-                    } else {
-                        showToast("Selamat Juara 1! Saldo bertambah +1 Poin Bintang!", "success");
-                    }
+                    showToast("Selamat Juara 1! Saldo bertambah +1 Poin Bintang!", "success");
 
                     if (isFirebaseReady) {
                         try {
                             await update(ref(db, `santri_scores/${currentUser.uid}`), {
+                                username: userProfile.username,
+                                email: currentUser.email || "",
+                                clicks: localClicks,
                                 stars: userStars,
                                 winCount: userWinCount,
                                 stickers: userStickers,
                                 updatedAt: serverTimestamp()
                             });
-                        } catch (e) {
-                            console.error(e);
+                        } catch (err) {
+                            console.error(err);
                         }
                     }
                 }
             }
         }
 
-        document.getElementById('btn-exchange-star').addEventListener('click', async () => {
-            if (!currentUser || !userProfile) return;
-            if (userStars < 1) {
-                showToast("Saldo Poin Bintang belum mencukupi (Minimal 1 Bintang).", "warning");
+        function loadExternalImage(url) {
+            return new Promise((resolve) => {
+                const img = new Image();
+                img.crossOrigin = 'anonymous';
+                img.onload = () => resolve(img);
+                img.onerror = () => resolve(null);
+                img.src = url;
+            });
+        }
+
+        function renderStickerSelectorPills() {
+            const pillsBox = document.getElementById('sticker-selector-pills');
+            if (!pillsBox) return;
+            pillsBox.innerHTML = STICKER_TIERS.map((tier) => {
+                const isUnlocked = userStars >= tier.minStars;
+                const isSelected = selectedStickerTier && selectedStickerTier.id === tier.id;
+                return `
+                    <button type="button" onclick="selectAndPreviewSticker('${tier.id}')" class="px-2.5 py-1 rounded-full text-[11px] font-extrabold transition-all cursor-pointer ${
+                        isSelected
+                            ? 'bg-emerald-700 text-white shadow'
+                            : isUnlocked
+                                ? 'bg-amber-100 text-amber-900 hover:bg-amber-200'
+                                : 'bg-slate-100 text-slate-400'
+                    }">
+                        ${tier.name} (${tier.minStars}★)
+                    </button>
+                `;
+            }).join('');
+        }
+
+        window.selectAndPreviewSticker = async function(tierId) {
+            const found = STICKER_TIERS.find(t => t.id === tierId);
+            if (!found) return;
+            if (userStars < found.minStars) {
+                showToast(`Stiker ${found.name} membutuhkan ${found.minStars} Bintang (Saldo kamu: ${userStars}★).`, "warning");
                 return;
             }
+            selectedStickerTier = found;
+            closeModal('star-exchange-modal');
+            closeModal('sticker-unlock-surprise-modal');
+            renderStickerSelectorPills();
+            await drawNajmushshaghirStickerCard(found);
+            openModal('sticker-share-modal');
+        };
 
-            userStars -= 1;
-            localClicks += 10000;
-            localStorage.setItem(`najm_stars_${currentUser.uid}`, String(userStars));
-            localStorage.setItem(`najm_clicks_${currentUser.uid}`, String(localClicks));
-            document.getElementById('user-score-display').textContent = localClicks.toLocaleString('id-ID');
-            updateStarAndStickerUI();
-            showToast("Berhasil menukar 1 Bintang menjadi +10.000 Klik!", "success");
-
-            if (isFirebaseReady) {
-                try {
-                    await update(ref(db, `santri_scores/${currentUser.uid}`), {
-                        username: userProfile.username,
-                        stars: userStars,
-                        clicks: increment(10000),
-                        updatedAt: serverTimestamp()
-                    });
-                } catch (e) {
-                    console.error(e);
-                }
-            }
-        });
-
-        function drawNajmushshaghirStickerCard() {
+        async function drawNajmushshaghirStickerCard(tier = null) {
             const canvas = document.getElementById('sticker-share-canvas');
             if (!canvas) return;
+            const activeTier = tier || selectedStickerTier || getHighestUnlockedTier() || STICKER_TIERS[0];
+            selectedStickerTier = activeTier;
+
+            const badgeEl = document.getElementById('sticker-modal-tier-badge');
+            if (badgeEl) badgeEl.textContent = `Kartu Pemenang • Kelas ${activeTier.name}`;
+
             const ctx = canvas.getContext('2d');
             const w = canvas.width;
             const h = canvas.height;
 
             const grad = ctx.createLinearGradient(0, 0, w, h);
-            grad.addColorStop(0, '#064e3b');
+            grad.addColorStop(0, activeTier.bgTop);
             grad.addColorStop(0.5, '#065f46');
-            grad.addColorStop(1, '#0f766e');
+            grad.addColorStop(1, activeTier.bgBottom);
             ctx.fillStyle = grad;
             ctx.fillRect(0, 0, w, h);
 
-            ctx.strokeStyle = '#fbbf24';
+            ctx.fillStyle = 'rgba(255, 255, 255, 0.06)';
+            ctx.beginPath();
+            ctx.arc(100, 120, 180, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.beginPath();
+            ctx.arc(w - 90, h - 130, 210, 0, Math.PI * 2);
+            ctx.fill();
+
+            ctx.strokeStyle = activeTier.secondary;
             ctx.lineWidth = 14;
-            ctx.strokeRect(28, 28, w - 56, h - 56);
+            ctx.strokeRect(26, 26, w - 52, h - 52);
 
-            ctx.strokeStyle = 'rgba(251, 191, 36, 0.35)';
+            ctx.strokeStyle = 'rgba(255, 255, 255, 0.35)';
             ctx.lineWidth = 3;
-            ctx.strokeRect(48, 48, w - 96, h - 96);
+            ctx.strokeRect(46, 46, w - 92, h - 92);
 
-            ctx.fillStyle = '#fbbf24';
-            ctx.font = 'bold 26px sans-serif';
+            ctx.fillStyle = activeTier.secondary;
+            ctx.font = '700 24px "Plus Jakarta Sans", sans-serif';
             ctx.textAlign = 'center';
-            ctx.fillText('STIKER KEHORMATAN SANTRI', w / 2, 115);
+            ctx.fillText(`★ SERTIFIKAT STIKER KELAS ${activeTier.name.toUpperCase()} ★`, w / 2, 106);
 
             ctx.fillStyle = '#ffffff';
-            ctx.font = 'bold 42px sans-serif';
-            ctx.fillText('BALAI PENGAJIAN', w / 2, 175);
+            ctx.font = '700 40px "Fredoka", cursive, sans-serif';
+            ctx.fillText('BALAI PENGAJIAN', w / 2, 164);
             ctx.fillStyle = '#fde68a';
-            ctx.fillText('NAJMUSHSHAGHIR', w / 2, 228);
+            ctx.font = '700 44px "Fredoka", cursive, sans-serif';
+            ctx.fillText('NAJMUSHSHAGHIR', w / 2, 216);
 
             ctx.beginPath();
-            ctx.arc(w / 2, 430, 145, 0, Math.PI * 2);
-            ctx.fillStyle = 'rgba(255, 255, 255, 0.12)';
+            ctx.arc(w / 2, 415, 172, 0, Math.PI * 2);
+            ctx.fillStyle = 'rgba(255, 255, 255, 0.14)';
             ctx.fill();
             ctx.lineWidth = 8;
-            ctx.strokeStyle = '#fbbf24';
+            ctx.strokeStyle = activeTier.secondary;
             ctx.stroke();
 
-            const sourceImg = document.getElementById('img-santri-closed');
-            if (sourceImg && sourceImg.complete && sourceImg.naturalWidth > 0) {
-                ctx.save();
-                ctx.beginPath();
-                ctx.arc(w / 2, 430, 134, 0, Math.PI * 2);
-                ctx.clip();
-                ctx.drawImage(sourceImg, w / 2 - 134, 430 - 134, 268, 268);
-                ctx.restore();
+            const stickerImg = await loadExternalImage(activeTier.img);
+            if (stickerImg) {
+                ctx.drawImage(stickerImg, w / 2 - 165, 415 - 165, 330, 330);
             } else {
-                ctx.fillStyle = '#fbbf24';
-                ctx.font = 'bold 88px sans-serif';
-                ctx.fillText('★', w / 2, 460);
+                ctx.fillStyle = activeTier.secondary;
+                ctx.font = '700 72px "Fredoka", cursive, sans-serif';
+                ctx.fillText(activeTier.name.toUpperCase(), w / 2, 435);
             }
 
+            ctx.fillStyle = 'rgba(255, 255, 255, 0.1)';
+            ctx.fillRect(68, 610, w - 136, 195);
+            ctx.strokeStyle = activeTier.secondary;
+            ctx.lineWidth = 3;
+            ctx.strokeRect(68, 610, w - 136, 195);
+
             ctx.fillStyle = '#fef3c7';
-            ctx.font = 'bold 24px sans-serif';
-            ctx.fillText('DIANUGERAHKAN KEPADA:', w / 2, 635);
+            ctx.font = '700 20px "Plus Jakarta Sans", sans-serif';
+            ctx.fillText('DIANUGERAHKAN KEPADA SANTRI:', w / 2, 652);
 
             ctx.fillStyle = '#ffffff';
-            ctx.font = 'bold 52px sans-serif';
+            ctx.font = '700 52px "Fredoka", cursive, sans-serif';
             const displayName = userProfile ? userProfile.username : 'Santri Teladan';
-            ctx.fillText(displayName, w / 2, 700);
+            ctx.fillText(displayName, w / 2, 714);
 
-            ctx.fillStyle = '#34d399';
-            ctx.font = 'bold 28px sans-serif';
-            ctx.fillText(`Juara 1 Sebanyak ${Math.max(5, userWinCount)} Kali • ${localClicks.toLocaleString('id-ID')} Poin`, w / 2, 760);
+            ctx.fillStyle = activeTier.secondary;
+            ctx.font = '700 25px "Plus Jakarta Sans", sans-serif';
+            ctx.fillText(`Kelas ${activeTier.name} (${activeTier.minStars}★) • ${userWinCount}x Juara 1 • ${localClicks.toLocaleString('id-ID')} Poin`, w / 2, 768);
 
-            ctx.fillStyle = 'rgba(255,255,255,0.75)';
-            ctx.font = '20px sans-serif';
+            ctx.fillStyle = 'rgba(255,255,255,0.82)';
+            ctx.font = '600 19px "Plus Jakarta Sans", sans-serif';
             ctx.fillText('Tumpok Mesjid, Kec. Paya Bakong, Kab. Aceh Utara', w / 2, 875);
         }
 
-        document.getElementById('btn-open-sticker-share').addEventListener('click', () => {
-            if (userStickers < 1 && userWinCount < 5) {
-                showToast(`Kumpulkan ${5 - (userWinCount % 5)}x Juara 1 lagi untuk membuka Stiker!`, "warning");
+        document.getElementById('btn-surprise-to-share').addEventListener('click', async () => {
+            closeModal('sticker-unlock-surprise-modal');
+            renderStickerSelectorPills();
+            await drawNajmushshaghirStickerCard(selectedStickerTier);
+            openModal('sticker-share-modal');
+        });
+
+        document.getElementById('btn-open-sticker-share').addEventListener('click', async () => {
+            const highest = getHighestUnlockedTier();
+            if (!highest) {
+                showToast(`Kumpulkan ${5 - userStars} Bintang lagi untuk membuka Stiker Bronze!`, "warning");
                 return;
             }
+            selectedStickerTier = highest;
             closeModal('star-exchange-modal');
-            drawNajmushshaghirStickerCard();
+            renderStickerSelectorPills();
+            await drawNajmushshaghirStickerCard(highest);
             openModal('sticker-share-modal');
         });
 
@@ -1833,28 +2103,50 @@
             const canvas = document.getElementById('sticker-share-canvas');
             if (!canvas) return;
             try {
+                const tierLabel = selectedStickerTier ? selectedStickerTier.name : 'Santri';
                 const link = document.createElement('a');
-                link.download = `Stiker-Najmushshaghir-${userProfile?.username || 'Santri'}.png`;
+                link.download = `Kartu-Stiker-${tierLabel}-${userProfile?.username || 'Santri'}.png`;
                 link.href = canvas.toDataURL('image/png');
                 link.click();
-                showToast("Gambar stiker berhasil disimpan!", "success");
+                showToast("Kartu pemenang stiker berhasil disimpan!", "success");
             } catch (e) {
-                showToast("Gagal mengunduh gambar stiker.", "error");
+                showToast("Gagal mengunduh kartu stiker.", "error");
+            }
+        });
+
+        document.getElementById('btn-download-raw-sticker').addEventListener('click', async () => {
+            const activeTier = selectedStickerTier || getHighestUnlockedTier() || STICKER_TIERS[0];
+            try {
+                const response = await fetch(activeTier.img, { mode: 'cors' });
+                const blob = await response.blob();
+                const blobUrl = URL.createObjectURL(blob);
+                const link = document.createElement('a');
+                link.download = `Stiker-Asli-${activeTier.name}-Najmushshaghir.png`;
+                link.href = blobUrl;
+                document.body.appendChild(link);
+                link.click();
+                document.body.removeChild(link);
+                URL.revokeObjectURL(blobUrl);
+                showToast(`Stiker asli ${activeTier.name} berhasil diunduh!`, "success");
+            } catch (e) {
+                window.open(activeTier.img, '_blank', 'noopener,noreferrer');
+                showToast("Membuka gambar stiker asli untuk disimpan.", "info");
             }
         });
 
         document.getElementById('btn-share-sticker-social').addEventListener('click', async () => {
             const canvas = document.getElementById('sticker-share-canvas');
             if (!canvas) return;
-            const shareText = `Alhamdulillah! Saya meraih Stiker Kehormatan Balai Pengajian Najmushshaghir (${userProfile?.username || 'Santri'})! Ayo ikut mengaji dan kumpulkan poin di PopSantri!`;
+            const tierLabel = selectedStickerTier ? selectedStickerTier.name : 'Bronze';
+            const shareText = `Alhamdulillah! Saya (${userProfile?.username || 'Santri'}) berhasil membuka Stiker Kelas ${tierLabel} di Balai Pengajian Najmushshaghir! Ayo ikut mengaji dan kumpulkan poin di PopSantri!`;
 
             try {
                 canvas.toBlob(async (blob) => {
                     if (blob && navigator.canShare) {
-                        const file = new File([blob], 'stiker-najmushshaghir.png', { type: 'image/png' });
+                        const file = new File([blob], `stiker-${tierLabel.toLowerCase()}-najmushshaghir.png`, { type: 'image/png' });
                         if (navigator.canShare({ files: [file] })) {
                             await navigator.share({
-                                title: 'Stiker Balai Pengajian Najmushshaghir',
+                                title: `Stiker ${tierLabel} Balai Pengajian Najmushshaghir`,
                                 text: shareText,
                                 files: [file]
                             });
@@ -1863,7 +2155,7 @@
                     }
                     if (navigator.share) {
                         await navigator.share({
-                            title: 'Stiker Balai Pengajian Najmushshaghir',
+                            title: `Stiker ${tierLabel} Balai Pengajian Najmushshaghir`,
                             text: shareText,
                             url: location.href
                         });
@@ -1965,11 +2257,11 @@
             const boxW = 192;
             const gap = 22;
             const startX = (w - (boxW * 3 + gap * 2)) / 2;
-
+            const highestTier = getHighestUnlockedTier();
             const stats = [
                 { label: 'TOTAL POIN', val: localClicks.toLocaleString('id-ID'), color: '#34d399', accent: 'rgba(52, 211, 153, 0.14)' },
                 { label: 'POIN BINTANG', val: `${userStars} ★`, color: '#fbbf24', accent: 'rgba(251, 191, 36, 0.14)' },
-                { label: 'STIKER BALAI', val: `${userStickers}x`, color: '#f472b6', accent: 'rgba(244, 114, 182, 0.14)' }
+                { label: 'KELAS STIKER', val: highestTier ? highestTier.name : 'Pemula', color: '#f472b6', accent: 'rgba(244, 114, 182, 0.14)' }
             ];
 
             stats.forEach((st, i) => {
@@ -2180,63 +2472,39 @@
         const scoreDisplay = document.getElementById('user-score-display');
         let popTimeout = null;
 
-        const clickTimestamps = [];
-        const clickIntervals = [];
-        let botBlockUntil = 0;
-        let lastBotWarnTime = 0;
+        const clickBurstWindow = [];
+        let clickBlockUntil = 0;
+        let lastBlockToastAt = 0;
 
-        function isBotOrAutoClicker(eventObj) {
-            const now = performance.now();
-            if (Date.now() < botBlockUntil) {
-                return true;
-            }
-
+        function canAcceptTripleClick(eventObj) {
             if (eventObj && eventObj.isTrusted === false) {
-                botBlockUntil = Date.now() + 8000;
-                showToast("Klik otomatis terdeteksi! Mohon klik manual.", "error");
-                return true;
+                return false;
             }
-
-            if (clickTimestamps.length > 0) {
-                const delta = now - clickTimestamps[clickTimestamps.length - 1];
-                if (delta < 35) {
-                    botBlockUntil = Date.now() + 5000;
-                    if (Date.now() - lastBotWarnTime > 3000) {
-                        lastBotWarnTime = Date.now();
-                        showToast("Terlalu cepat! Auto-clicker diblokir sementara.", "warning");
-                    }
-                    return true;
+            const now = performance.now();
+            if (now < clickBlockUntil) {
+                if (now - lastBlockToastAt > 1200) {
+                    lastBlockToastAt = now;
+                    showToast("Maksimal 3 klik (triple klik) per jeda singkat! Tunggu sebentar.", "warning");
                 }
-                clickIntervals.push(delta);
-                if (clickIntervals.length > 10) clickIntervals.shift();
+                return false;
+            }
 
-                if (clickIntervals.length === 10) {
-                    const avg = clickIntervals.reduce((a, b) => a + b, 0) / 10;
-                    const variance = clickIntervals.reduce((acc, v) => acc + Math.pow(v - avg, 2), 0) / 10;
-                    if (avg < 120 && variance < 4.5) {
-                        clickIntervals.length = 0;
-                        botBlockUntil = Date.now() + 6000;
-                        showToast("Pola klik mesin/bot terdeteksi! Istirahat 6 detik.", "error");
-                        return true;
-                    }
+            while (clickBurstWindow.length > 0 && now - clickBurstWindow[0] > 350) {
+                clickBurstWindow.shift();
+            }
+
+            if (clickBurstWindow.length >= 3) {
+                clickBlockUntil = now + 900;
+                clickBurstWindow.length = 0;
+                if (now - lastBlockToastAt > 1200) {
+                    lastBlockToastAt = now;
+                    showToast("Melebihi batas 3 klik! Diblokir sementara 0,9 detik.", "warning");
                 }
+                return false;
             }
 
-            clickTimestamps.push(now);
-            while (clickTimestamps.length > 0 && now - clickTimestamps[0] > 1000) {
-                clickTimestamps.shift();
-            }
-
-            if (clickTimestamps.length > 20) {
-                botBlockUntil = Date.now() + 5000;
-                if (Date.now() - lastBotWarnTime > 3000) {
-                    lastBotWarnTime = Date.now();
-                    showToast("Batas kecepatan klik tercapai (Anti-Bot aktif).", "warning");
-                }
-                return true;
-            }
-
-            return false;
+            clickBurstWindow.push(now);
+            return true;
         }
 
         function triggerPopAction(clientX, clientY, eventObj = null) {
@@ -2247,7 +2515,7 @@
                 return;
             }
 
-            if (isBotOrAutoClicker(eventObj)) {
+            if (!canAcceptTripleClick(eventObj)) {
                 return;
             }
 

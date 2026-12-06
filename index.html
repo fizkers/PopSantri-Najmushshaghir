@@ -2,7 +2,7 @@
 <html lang="id">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <meta name="theme-color" content="#065f46">
     <meta name="mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-capable" content="yes">
@@ -28,10 +28,13 @@
 
         * {
             -webkit-tap-highlight-color: transparent;
-            user-select: none;
-            -webkit-user-select: none;
             -webkit-touch-callout: none;
             box-sizing: border-box;
+        }
+
+        body {
+            user-select: none;
+            -webkit-user-select: none;
         }
 
         input, textarea {
@@ -40,20 +43,22 @@
         }
 
         html, body {
-            touch-action: pan-y pinch-zoom;
-            -ms-touch-action: pan-y pinch-zoom;
+            touch-action: manipulation;
+            -ms-touch-action: manipulation;
             overscroll-behavior-y: auto;
+            width: 100%;
             max-width: 100vw;
-            overflow-x: hidden;
+            min-height: 100%;
+            height: auto;
+            overflow-x: clip;
             overflow-y: auto;
             -webkit-overflow-scrolling: touch;
+            position: relative;
         }
 
         body {
             font-family: 'Plus Jakarta Sans', sans-serif;
             background: linear-gradient(135deg, #ecfdf5 0%, #fefce8 50%, #f0fdf4 100%);
-            min-height: 100vh;
-            overflow-x: hidden;
             color: #1e293b;
         }
 
@@ -1221,7 +1226,6 @@
         }
 
         document.getElementById('btn-google-login').addEventListener('click', async () => {
-            requestAutoFullscreen();
             if (!isFirebaseReady) {
                 showToast("Konfigurasi Firebase belum terhubung", "error");
                 return;
@@ -2893,11 +2897,6 @@
                 }
             } catch (e) {}
         });
-
-        document.addEventListener('click', function autoFsOnce() {
-            requestAutoFullscreen();
-            document.removeEventListener('click', autoFsOnce);
-        }, { once: true });
 
         window.openModal = function(id) {
             const el = document.getElementById(id);

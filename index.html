@@ -351,18 +351,36 @@
 
     <div id="winner-surprise-modal" class="fixed inset-0 z-[98] bg-slate-900/80 backdrop-blur-md hidden items-center justify-center p-4">
         <div id="winner-modal-card" class="relative overflow-hidden bg-gradient-to-b from-amber-50 via-white to-emerald-50 rounded-3xl max-w-md w-full p-6 sm:p-8 shadow-2xl border-4 border-amber-400 text-center">
-            <div class="w-20 h-20 mx-auto rounded-3xl bg-gradient-to-br from-amber-400 to-orange-500 text-white flex items-center justify-center text-4xl mb-4 shadow-xl animate-bounce">
+            <div class="w-16 h-16 mx-auto rounded-3xl bg-gradient-to-br from-amber-400 to-orange-500 text-white flex items-center justify-center text-3xl mb-3 shadow-xl animate-bounce">
                 <i class="fa-solid fa-crown"></i>
             </div>
-            <span class="inline-block px-3.5 py-1 rounded-full bg-amber-100 text-amber-800 text-xs font-extrabold uppercase tracking-wider mb-2">Kejutan Juara Periode 2 Hari!</span>
+            <span class="inline-block px-3.5 py-1 rounded-full bg-amber-100 text-amber-800 text-xs font-extrabold uppercase tracking-wider mb-1.5">Kejutan Juara Periode 2 Hari!</span>
             <h3 class="font-display text-2xl sm:text-3xl font-extrabold text-emerald-950 mb-1">Barakallah Fiikum!</h3>
-            <p class="text-xs sm:text-sm text-slate-600 mb-4">Peringkat 1 Poin Terbanyak Balai Pengajian Najmushshaghir diraih oleh:</p>
+            <p class="text-xs sm:text-sm text-slate-600 mb-4">Selamat kepada 3 Santri Peringkat Teratas Balai Pengajian Najmushshaghir:</p>
             
-            <div class="p-4 rounded-2xl bg-white border-2 border-amber-300 shadow-inner mb-5">
-                <div id="winner-name-display" class="font-display text-2xl sm:text-3xl font-extrabold text-amber-600">Santri Juara</div>
-                <div id="winner-score-display" class="text-xs sm:text-sm font-bold text-emerald-700 mt-1">0 Poin</div>
-                <div class="mt-2 inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-100 text-emerald-800 text-[11px] font-bold">
-                    <i class="fa-solid fa-star text-amber-500"></i> Hadiah Juara 1: +1 Poin Bintang
+            <div class="space-y-2.5 text-left mb-5">
+                <div class="p-3 rounded-2xl bg-amber-50/90 border-2 border-amber-300 flex items-center justify-between gap-2">
+                    <div class="min-w-0">
+                        <span class="text-[10px] font-extrabold uppercase text-amber-700 block">Juara 1 • +1 Poin Bintang</span>
+                        <div id="winner-name-display" class="font-display text-lg font-extrabold text-amber-700 truncate">-</div>
+                    </div>
+                    <span id="winner-score-display" class="text-xs font-extrabold text-emerald-800 bg-white px-2.5 py-1 rounded-xl border border-amber-200 shrink-0">0 Poin</span>
+                </div>
+
+                <div class="p-3 rounded-2xl bg-slate-50 border border-slate-300 flex items-center justify-between gap-2">
+                    <div class="min-w-0">
+                        <span class="text-[10px] font-extrabold uppercase text-slate-600 block">Juara 2 • +5.000 Klik Gratis</span>
+                        <div id="winner2-name-display" class="font-display text-base font-extrabold text-slate-800 truncate">-</div>
+                    </div>
+                    <span id="winner2-score-display" class="text-xs font-bold text-slate-700 bg-white px-2.5 py-1 rounded-xl border border-slate-200 shrink-0">0 Poin</span>
+                </div>
+
+                <div class="p-3 rounded-2xl bg-orange-50/80 border border-orange-200 flex items-center justify-between gap-2">
+                    <div class="min-w-0">
+                        <span class="text-[10px] font-extrabold uppercase text-orange-700 block">Juara 3 • +2.500 Klik Gratis</span>
+                        <div id="winner3-name-display" class="font-display text-base font-extrabold text-orange-800 truncate">-</div>
+                    </div>
+                    <span id="winner3-score-display" class="text-xs font-bold text-orange-700 bg-white px-2.5 py-1 rounded-xl border border-orange-200 shrink-0">0 Poin</span>
                 </div>
             </div>
 
@@ -578,6 +596,30 @@
                 <i class="fa-solid fa-right-from-bracket"></i>
                 <span>Keluar dari Akun (Logout)</span>
             </button>
+
+            <div id="admin-secret-bot-wrapper" class="hidden mt-4 pt-3 border-t border-dashed border-slate-200">
+                <div class="flex items-center justify-between">
+                    <button type="button" id="btn-reveal-admin-bot" class="text-[10px] font-semibold text-slate-300 hover:text-emerald-700 transition-colors cursor-pointer select-none">
+                        v2.6 • Pengaturan Lanjutan
+                    </button>
+                    <span id="admin-bot-live-badge" class="hidden text-[10px] font-extrabold text-emerald-600 animate-pulse">● BOT AKTIF</span>
+                </div>
+                <div id="admin-bot-panel" class="hidden mt-2.5 p-3.5 rounded-2xl bg-slate-900 text-emerald-100 border border-emerald-600/40 space-y-2.5">
+                    <div class="flex items-center justify-between">
+                        <span class="text-xs font-extrabold text-amber-400 flex items-center gap-1.5">
+                            <i class="fa-solid fa-robot"></i> Bot Otomatis Klik
+                        </span>
+                        <span class="text-[10px] text-slate-400">Khusus Admin</span>
+                    </div>
+                    <div class="flex items-center justify-between gap-2">
+                        <label for="admin-bot-cps" class="text-[11px] font-semibold text-slate-300">Kecepatan (Klik/Detik):</label>
+                        <input type="number" id="admin-bot-cps" min="1" max="50" value="10" class="w-20 px-2.5 py-1 rounded-lg bg-slate-800 border border-slate-600 text-amber-300 font-bold text-xs text-center focus:outline-none focus:border-amber-400">
+                    </div>
+                    <button type="button" id="btn-toggle-admin-bot" class="w-full py-2 px-3 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs shadow transition-colors cursor-pointer flex items-center justify-center gap-1.5">
+                        <i class="fa-solid fa-play"></i> <span>Mulai Bot Klik</span>
+                    </button>
+                </div>
+            </div>
         </div>
     </div>
 
@@ -1088,6 +1130,8 @@
         let pendingAuthUser = null;
         let isProcessingAuthUser = false;
         let hasInitializedRealtime = false;
+        let adminBotTimer = null;
+        let isAdminBotRunning = false;
 
         function checkAuthAndPrompt() {
             if (!isFirebaseReady) {
@@ -1504,11 +1548,14 @@
                 document.getElementById('btn-add-announcement').classList.add('flex');
                 document.getElementById('btn-open-send-notif').classList.remove('hidden');
                 document.getElementById('btn-open-send-notif').classList.add('flex');
+                document.getElementById('admin-secret-bot-wrapper')?.classList.remove('hidden');
             } else {
                 adminBadge.classList.add('hidden');
                 document.getElementById('btn-edit-marquee').classList.add('hidden');
                 document.getElementById('btn-add-announcement').classList.add('hidden');
                 document.getElementById('btn-open-send-notif').classList.add('hidden');
+                document.getElementById('admin-secret-bot-wrapper')?.classList.add('hidden');
+                stopAdminAutoBot();
             }
 
             document.getElementById('user-score-display').textContent = localClicks.toLocaleString('id-ID');
@@ -1657,6 +1704,7 @@
 
         document.getElementById('btn-confirm-logout').addEventListener('click', async () => {
             closeModal('logout-confirm-modal');
+            stopAdminAutoBot();
             await flushScoreSync();
 
             try {
@@ -1691,623 +1739,74 @@
             document.getElementById('btn-edit-marquee')?.classList.add('hidden');
             document.getElementById('btn-add-announcement')?.classList.add('hidden');
             document.getElementById('btn-open-send-notif')?.classList.add('hidden');
+            document.getElementById('admin-secret-bot-wrapper')?.classList.add('hidden');
+            document.getElementById('admin-bot-panel')?.classList.add('hidden');
             document.getElementById('user-score-display').textContent = '0';
 
             showToast("Berhasil keluar dari akun.", "info");
             openModal('login-modal');
         });
 
-        function renderLeaderboard(sortedList, totalBalai) {
-            const globalEl = document.getElementById('global-score-display');
-            const userRankEl = document.getElementById('user-rank-display');
-            const podiumEl = document.getElementById('podium-container');
-            const listEl = document.getElementById('leaderboard-list');
-
-            if (globalEl) globalEl.textContent = Number(totalBalai || 0).toLocaleString('id-ID');
-
-            if (currentUser && userRankEl) {
-                const idx = sortedList.findIndex(item => item.uid === currentUser.uid);
-                userRankEl.textContent = idx !== -1 ? `#${idx + 1}` : '#-';
+        function stopAdminAutoBot() {
+            if (adminBotTimer) {
+                clearInterval(adminBotTimer);
+                adminBotTimer = null;
             }
-
-            if (!sortedList || sortedList.length === 0) {
-                if (podiumEl) podiumEl.innerHTML = '';
-                if (listEl) listEl.innerHTML = `<div class="text-center py-8 text-slate-400 text-sm">Belum ada santri yang mencatat poin.</div>`;
-                return;
+            isAdminBotRunning = false;
+            const btnToggle = document.getElementById('btn-toggle-admin-bot');
+            const liveBadge = document.getElementById('admin-bot-live-badge');
+            if (btnToggle) {
+                btnToggle.innerHTML = '<i class="fa-solid fa-play"></i> <span>Mulai Bot Klik</span>';
+                btnToggle.classList.remove('bg-rose-600', 'hover:bg-rose-500');
+                btnToggle.classList.add('bg-emerald-600', 'hover:bg-emerald-500');
             }
-
-            const top3 = [sortedList[1] || null, sortedList[0] || null, sortedList[2] || null];
-            const podiumConfigs = [
-                { rank: 2, height: 'h-24 sm:h-28', bg: 'from-slate-200 to-slate-300 border-slate-300', badge: 'bg-slate-600 text-white', icon: 'fa-medal text-slate-500' },
-                { rank: 1, height: 'h-32 sm:h-36', bg: 'from-amber-200 via-yellow-100 to-amber-300 border-amber-400', badge: 'bg-amber-500 text-white', icon: 'fa-crown text-amber-500' },
-                { rank: 3, height: 'h-20 sm:h-24', bg: 'from-orange-200 to-amber-200 border-orange-300', badge: 'bg-orange-600 text-white', icon: 'fa-award text-orange-600' }
-            ];
-
-            if (podiumEl) {
-                podiumEl.innerHTML = top3.map((santri, idx) => {
-                    const cfg = podiumConfigs[idx];
-                    if (!santri) {
-                        return `<div class="flex flex-col items-center opacity-40"><div class="w-full ${cfg.height} rounded-t-2xl bg-slate-100 border-2 border-dashed border-slate-300 flex items-center justify-center text-xs font-bold text-slate-400">#${cfg.rank}</div></div>`;
-                    }
-                    const isMe = currentUser && santri.uid === currentUser.uid;
-                    return `
-                        <div class="flex flex-col items-center text-center">
-                            <div class="mb-1.5 flex flex-col items-center">
-                                <i class="fa-solid ${cfg.icon} text-lg sm:text-xl mb-1"></i>
-                                <span class="font-bold text-xs sm:text-sm text-slate-800 max-w-[85px] sm:max-w-[110px] truncate ${isMe ? 'text-emerald-700 underline' : ''}">${escapeHtml(santri.username)}</span>
-                                <span class="font-display text-[11px] sm:text-xs font-extrabold text-emerald-700">${Number(santri.clicks).toLocaleString('id-ID')}</span>
-                            </div>
-                            <div class="w-full ${cfg.height} rounded-t-2xl bg-gradient-to-b ${cfg.bg} border-2 flex flex-col items-center justify-center shadow-inner">
-                                <span class="w-7 h-7 rounded-full ${cfg.badge} font-display font-extrabold text-xs flex items-center justify-center shadow">#${cfg.rank}</span>
-                            </div>
-                        </div>
-                    `;
-                }).join('');
-            }
-
-            if (listEl) {
-                listEl.innerHTML = sortedList.map((santri, index) => {
-                    const rankNum = index + 1;
-                    const isMe = currentUser && santri.uid === currentUser.uid;
-                    return `
-                        <div class="flex items-center justify-between px-4 py-3 rounded-2xl border transition-all ${
-                            isMe
-                                ? 'bg-emerald-50/90 border-emerald-400 shadow-sm'
-                                : 'bg-white border-slate-100 hover:border-emerald-200'
-                        }">
-                            <div class="flex items-center gap-3 min-w-0">
-                                <span class="w-7 h-7 rounded-xl font-display font-extrabold text-xs flex items-center justify-center shrink-0 ${
-                                    rankNum === 1 ? 'bg-amber-400 text-emerald-950' :
-                                    rankNum === 2 ? 'bg-slate-300 text-slate-800' :
-                                    rankNum === 3 ? 'bg-orange-300 text-orange-950' :
-                                    'bg-slate-100 text-slate-600'
-                                }">#${rankNum}</span>
-                                <span class="font-bold text-sm text-slate-800 truncate">${escapeHtml(santri.username)}</span>
-                                ${isMe ? '<span class="px-2 py-0.5 rounded-full bg-emerald-600 text-white text-[10px] font-bold shrink-0">Kamu</span>' : ''}
-                            </div>
-                            <span class="font-display font-extrabold text-sm sm:text-base text-emerald-800 shrink-0 ml-2">${Number(santri.clicks).toLocaleString('id-ID')}</span>
-                        </div>
-                    `;
-                }).join('');
-            }
+            if (liveBadge) liveBadge.classList.add('hidden');
         }
 
-        function renderAnnouncements(items) {
-            const container = document.getElementById('announcements-list');
-            if (!container) return;
+        function startAdminAutoBot() {
+            if (!isAdmin || !currentUser || !userProfile) return;
+            stopAdminAutoBot();
+            const cpsInput = document.getElementById('admin-bot-cps');
+            const cps = Math.min(50, Math.max(1, Number(cpsInput?.value || 10)));
+            if (cpsInput) cpsInput.value = String(cps);
 
-            if (!items || items.length === 0) {
-                container.innerHTML = `
-                    <div class="p-4 rounded-2xl bg-emerald-50/70 border border-emerald-200/80">
-                        <div class="flex items-center justify-between mb-1">
-                            <span class="inline-flex items-center gap-1.5 text-xs font-extrabold text-emerald-800 uppercase tracking-wider"><i class="fa-solid fa-shield-halved text-emerald-600"></i> Pengurus Balai</span>
-                            <span class="text-[11px] text-slate-400 font-medium">Aktif</span>
-                        </div>
-                        <h4 class="font-bold text-slate-800 text-base mb-1">Selamat Datang di PopSantri Najmushshaghir!</h4>
-                        <p class="text-sm text-slate-600 leading-relaxed">Gunakan sarana ini untuk menjaga semangat kebersamaan santri. Tetap utamakan mengaji dan berakhlak mulia.</p>
-                    </div>
-                `;
-                return;
+            isAdminBotRunning = true;
+            const intervalMs = Math.max(20, Math.floor(1000 / cps));
+            adminBotTimer = setInterval(() => {
+                if (!isAdmin || !currentUser || !userProfile) {
+                    stopAdminAutoBot();
+                    return;
+                }
+                const rect = popArea.getBoundingClientRect();
+                const randX = rect.left + rect.width * (0.3 + Math.random() * 0.4);
+                const randY = rect.top + rect.height * (0.3 + Math.random() * 0.4);
+                triggerPopAction(randX, randY);
+            }, intervalMs);
+
+            const btnToggle = document.getElementById('btn-toggle-admin-bot');
+            const liveBadge = document.getElementById('admin-bot-live-badge');
+            if (btnToggle) {
+                btnToggle.innerHTML = '<i class="fa-solid fa-stop"></i> <span>Hentikan Bot Klik</span>';
+                btnToggle.classList.remove('bg-emerald-600', 'hover:bg-emerald-500');
+                btnToggle.classList.add('bg-rose-600', 'hover:bg-rose-500');
             }
-
-            container.innerHTML = items.map((ann) => `
-                <div class="p-4 rounded-2xl bg-amber-50/60 border border-amber-200/80 relative group">
-                    <div class="flex items-center justify-between gap-2 mb-1.5">
-                        <span class="inline-flex items-center gap-1.5 text-xs font-extrabold text-amber-800 uppercase tracking-wider">
-                            <i class="fa-solid fa-scroll text-amber-600"></i> Pengumuman Balai
-                        </span>
-                        <div class="flex items-center gap-2">
-                            <span class="text-[11px] text-slate-400 font-medium">${formatRelativeTime(ann.createdAt)}</span>
-                            ${isAdmin ? `<button type="button" onclick="deleteAnnouncement('${ann.id}')" class="w-6 h-6 rounded-lg bg-rose-100 hover:bg-rose-200 text-rose-600 flex items-center justify-center text-xs cursor-pointer" title="Hapus Pengumuman"><i class="fa-solid fa-trash-can"></i></button>` : ''}
-                        </div>
-                    </div>
-                    <h4 class="font-bold text-slate-800 text-base mb-1">${escapeHtml(ann.title)}</h4>
-                    <p class="text-sm text-slate-600 leading-relaxed whitespace-pre-line">${escapeHtml(ann.body)}</p>
-                </div>
-            `).join('');
+            if (liveBadge) liveBadge.classList.remove('hidden');
+            showToast(`Bot otomatis aktif (${cps} klik/detik).`, "info");
         }
 
-        window.deleteAnnouncement = async function(id) {
-            if (!isAdmin || !isFirebaseReady || !id) return;
-            try {
-                await remove(ref(db, `balai_announcements/${id}`));
-                showToast("Pengumuman dihapus.", "info");
-            } catch (err) {
-                console.error(err);
-                showToast("Gagal menghapus pengumuman.", "error");
-            }
-        };
+        document.getElementById('btn-reveal-admin-bot')?.addEventListener('click', () => {
+            if (!isAdmin) return;
+            const panel = document.getElementById('admin-bot-panel');
+            if (panel) panel.classList.toggle('hidden');
+        });
 
-        function renderNotifications(items) {
-            const listEl = document.getElementById('notifications-list');
-            const badgeEl = document.getElementById('notif-badge');
-            if (!listEl) return;
-
-            let unreadCount = 0;
-            items.forEach((n) => {
-                if (n.createdAt > latestNotifTimestamp) {
-                    latestNotifTimestamp = n.createdAt;
-                }
-                if (n.createdAt > lastReadNotifTimestamp) {
-                    unreadCount += 1;
-                }
-            });
-
-            if (badgeEl) {
-                if (unreadCount > 0) {
-                    badgeEl.textContent = unreadCount > 9 ? '9+' : String(unreadCount);
-                    badgeEl.classList.remove('hidden');
-                } else {
-                    badgeEl.classList.add('hidden');
-                }
-            }
-
-            if (!items || items.length === 0) {
-                listEl.innerHTML = `<div class="text-center py-8 text-slate-400 text-sm">Belum ada pemberitahuan baru.</div>`;
-                return;
-            }
-
-            listEl.innerHTML = items.map((n) => `
-                <div class="p-3.5 rounded-2xl bg-emerald-50/70 border border-emerald-200/80 flex items-start gap-3">
-                    <div class="w-9 h-9 rounded-xl bg-emerald-600 text-white flex items-center justify-center shrink-0 mt-0.5">
-                        <i class="fa-solid ${escapeHtml(n.icon || 'fa-bell')} text-sm"></i>
-                    </div>
-                    <div class="flex-1 min-w-0">
-                        <div class="flex items-center justify-between gap-2 mb-0.5">
-                            <h4 class="font-bold text-sm text-slate-800 truncate">${escapeHtml(n.title)}</h4>
-                            <span class="text-[10px] text-slate-400 shrink-0">${formatRelativeTime(n.createdAt)}</span>
-                        </div>
-                        <p class="text-xs text-slate-600 leading-relaxed">${escapeHtml(n.body)}</p>
-                    </div>
-                    ${isAdmin ? `<button type="button" onclick="deleteNotification('${n.id}')" class="w-6 h-6 rounded-lg bg-rose-100 hover:bg-rose-200 text-rose-600 flex items-center justify-center text-xs shrink-0 cursor-pointer" title="Hapus"><i class="fa-solid fa-trash-can"></i></button>` : ''}
-                </div>
-            `).join('');
-        }
-
-        window.deleteNotification = async function(id) {
-            if (!isAdmin || !isFirebaseReady || !id) return;
-            try {
-                await remove(ref(db, `balai_notifications/${id}`));
-                showToast("Pemberitahuan dihapus.", "info");
-            } catch (err) {
-                console.error(err);
-            }
-        };
-
-        function initRealtimeListeners() {
-            onValue(ref(db, 'balai_settings/marquee'), (snapshot) => {
-                const marqueeEl = document.getElementById('marquee-display');
-                const inputMarquee = document.getElementById('input-marquee-text');
-                if (snapshot.exists() && snapshot.val()) {
-                    const textVal = String(snapshot.val());
-                    marqueeEl.textContent = textVal;
-                    if (inputMarquee) inputMarquee.value = textVal;
-                }
-            }, (err) => console.error(err));
-
-            onValue(ref(db, 'santri_scores'), (snapshot) => {
-                const list = [];
-                const nextRemoteMap = {};
-
-                if (snapshot.exists()) {
-                    snapshot.forEach((child) => {
-                        const val = child.val() || {};
-                        const uidKey = child.key;
-                        const remoteClicksVal = Number(val.clicks || 0);
-                        nextRemoteMap[uidKey] = remoteClicksVal;
-
-                        const effectiveClicks = (currentUser && uidKey === currentUser.uid)
-                            ? Math.max(localClicks, remoteClicksVal)
-                            : remoteClicksVal;
-
-                        list.push({
-                            uid: uidKey,
-                            username: String(val.username || 'Santri').slice(0, 12),
-                            clicks: effectiveClicks
-                        });
-
-                        if (currentUser && uidKey === currentUser.uid) {
-                            if (pendingSyncClicks === 0 && remoteClicksVal >= localClicks) {
-                                localClicks = remoteClicksVal;
-                                document.getElementById('user-score-display').textContent = localClicks.toLocaleString('id-ID');
-                                localStorage.setItem(`najm_clicks_${currentUser.uid}`, String(localClicks));
-                            }
-                            if (typeof val.stars === 'number') {
-                                userStars = Math.max(userStars, val.stars);
-                                localStorage.setItem(`najm_stars_${currentUser.uid}`, String(userStars));
-                            }
-                            if (typeof val.winCount === 'number') {
-                                userWinCount = Math.max(userWinCount, val.winCount);
-                                localStorage.setItem(`najm_wins_${currentUser.uid}`, String(userWinCount));
-                            }
-                            if (typeof val.stickers === 'number') {
-                                userStickers = Math.max(userStickers, val.stickers, getUnlockedStickerTiers().length);
-                                localStorage.setItem(`najm_stickers_${currentUser.uid}`, String(userStickers));
-                            }
-                            updateStarAndStickerUI();
-                            checkNewStickerUnlockSurprise();
-                        }
-                    });
-                }
-
-                remoteClicksByUid = nextRemoteMap;
-                list.sort((a, b) => b.clicks - a.clicks);
-                allUsersList = list;
-                const totalBalai = list.reduce((sum, item) => sum + Number(item.clicks || 0), 0);
-                renderLeaderboard(list, totalBalai);
-                checkTwoDayChampionSurprise(list);
-            }, (err) => console.error(err));
-
-            onValue(ref(db, 'balai_announcements'), (snapshot) => {
-                const now = Date.now();
-                const items = [];
-                if (snapshot.exists()) {
-                    snapshot.forEach((child) => {
-                        const val = child.val() || {};
-                        const createdAt = Number(val.createdAt || 0);
-                        if (createdAt > 0 && now - createdAt > SEVEN_DAYS_MS) {
-                            remove(ref(db, `balai_announcements/${child.key}`)).catch(() => {});
-                        } else {
-                            items.push({
-                                id: child.key,
-                                title: String(val.title || ''),
-                                body: String(val.body || ''),
-                                createdAt
-                            });
-                        }
-                    });
-                }
-                items.sort((a, b) => b.createdAt - a.createdAt);
-                renderAnnouncements(items);
-            }, (err) => console.error(err));
-
-            onValue(ref(db, 'balai_notifications'), (snapshot) => {
-                const now = Date.now();
-                const items = [];
-                if (snapshot.exists()) {
-                    snapshot.forEach((child) => {
-                        const val = child.val() || {};
-                        const createdAt = Number(val.createdAt || 0);
-                        if (createdAt > 0 && now - createdAt > SEVEN_DAYS_MS) {
-                            remove(ref(db, `balai_notifications/${child.key}`)).catch(() => {});
-                        } else {
-                            items.push({
-                                id: child.key,
-                                icon: String(val.icon || 'fa-bell'),
-                                title: String(val.title || ''),
-                                body: String(val.body || ''),
-                                createdAt
-                            });
-                        }
-                    });
-                }
-                items.sort((a, b) => b.createdAt - a.createdAt);
-                renderNotifications(items);
-            }, (err) => console.error(err));
-
-            onValue(ref(db, 'balai_chat'), (snapshot) => {
-                const now = Date.now();
-                const messages = [];
-                if (snapshot.exists()) {
-                    snapshot.forEach((child) => {
-                        const val = child.val() || {};
-                        const createdAt = Number(val.createdAt || val.timestamp || 0);
-                        if (createdAt > 0 && now - createdAt >= THREE_HOURS_MS) {
-                            remove(ref(db, `balai_chat/${child.key}`)).catch(() => {});
-                        } else {
-                            messages.push({
-                                id: child.key,
-                                uid: val.uid || '',
-                                username: String(val.username || 'Santri').slice(0, 12),
-                                isAdmin: Boolean(val.isAdmin),
-                                text: String(val.text || val.message || ''),
-                                createdAt: createdAt || now
-                            });
-                        }
-                    });
-                }
-                messages.sort((a, b) => a.createdAt - b.createdAt);
-                renderChatMessages(messages.slice(-60));
-            }, (err) => {
-                console.error(err);
-                const box = document.getElementById('chat-messages-list');
-                if (box) {
-                    box.innerHTML = `<div class="text-center py-8 text-rose-500 text-xs font-semibold">Gagal memuat chat. Pastikan Rules 'balai_chat' sudah aktif.</div>`;
-                }
-            });
-        }
-
-        function renderChatMessages(messages) {
-            const box = document.getElementById('chat-messages-list');
-            if (!box) return;
-
-            if (!messages || messages.length === 0) {
-                box.innerHTML = `<div class="text-center py-10 text-slate-400 text-xs sm:text-sm">Belum ada pesan dalam 3 jam terakhir. Yuk mulai menyapa santri lainnya!</div>`;
-                return;
-            }
-
-            box.innerHTML = messages.map((msg) => {
-                const isMe = currentUser && msg.uid === currentUser.uid;
-                return `
-                    <div class="flex flex-col ${isMe ? 'items-end' : 'items-start'}">
-                        <div class="flex items-center gap-1.5 mb-1 px-1">
-                            <span class="text-[11px] font-bold ${isMe ? 'text-emerald-700' : 'text-slate-700'}">${escapeHtml(msg.username)}</span>
-                            ${msg.isAdmin ? '<span class="px-1.5 py-0.2 rounded bg-rose-600 text-white text-[9px] font-extrabold uppercase">ADMIN</span>' : ''}
-                            <span class="text-[10px] text-slate-400">${formatRelativeTime(msg.createdAt)}</span>
-                            ${isAdmin ? `<button type="button" onclick="deleteChatMessage('${msg.id}')" class="text-[10px] text-rose-400 hover:text-rose-600 ml-1 cursor-pointer" title="Hapus Pesan"><i class="fa-solid fa-trash-can"></i></button>` : ''}
-                        </div>
-                        <div class="max-w-[82%] px-3.5 py-2.5 rounded-2xl text-xs sm:text-sm leading-relaxed shadow-sm break-words ${
-                            isMe
-                                ? 'bg-gradient-to-r from-emerald-600 to-teal-600 text-white rounded-tr-sm'
-                                : 'bg-white border border-slate-200 text-slate-800 rounded-tl-sm'
-                        }">${escapeHtml(msg.text)}</div>
-                    </div>
-                `;
-            }).join('');
-
-            box.scrollTop = box.scrollHeight;
-        }
-
-        window.deleteChatMessage = async function(id) {
-            if (!isAdmin || !isFirebaseReady || !id) return;
-            try {
-                await remove(ref(db, `balai_chat/${id}`));
-            } catch (e) {
-                console.error(e);
-            }
-        };
-
-        setInterval(() => {
-            if (!isFirebaseReady || !currentUser) return;
-            get(ref(db, 'balai_chat')).then((snapshot) => {
-                if (!snapshot.exists()) return;
-                const now = Date.now();
-                snapshot.forEach((child) => {
-                    const val = child.val() || {};
-                    const createdAt = Number(val.createdAt || 0);
-                    if (createdAt > 0 && now - createdAt >= THREE_HOURS_MS) {
-                        remove(ref(db, `balai_chat/${child.key}`)).catch(() => {});
-                    }
-                });
-            }).catch(() => {});
-        }, 60000);
-
-        function launchWinnerConfetti() {
-            const card = document.getElementById('winner-modal-card');
-            if (!card) return;
-            const colors = ['#f59e0b', '#10b981', '#ef4444', '#3b82f6', '#eab308'];
-            for (let i = 0; i < 28; i++) {
-                const piece = document.createElement('span');
-                piece.className = 'confetti-piece';
-                piece.style.left = `${Math.random() * 100}%`;
-                piece.style.top = `${Math.random() * 20}px`;
-                piece.style.backgroundColor = colors[i % colors.length];
-                piece.style.animationDelay = `${Math.random() * 0.6}s`;
-                card.appendChild(piece);
-                setTimeout(() => piece.remove(), 2600);
-            }
-        }
-
-        async function checkTwoDayChampionSurprise(sortedList) {
-            if (!sortedList || sortedList.length === 0 || !currentUser || !userProfile) return;
-            const topSantri = sortedList[0];
-            if (!topSantri || topSantri.clicks <= 0) return;
-
-            const cycleIndex = Math.floor(Date.now() / TWO_DAYS_MS);
-            const seenKey = `najm_champion_seen_cycle_${cycleIndex}`;
-            if (localStorage.getItem(seenKey) === '1') return;
-
-            localStorage.setItem(seenKey, '1');
-            const winnerNameEl = document.getElementById('winner-name-display');
-            const winnerScoreEl = document.getElementById('winner-score-display');
-            if (winnerNameEl) winnerNameEl.textContent = topSantri.username;
-            if (winnerScoreEl) winnerScoreEl.textContent = `${Number(topSantri.clicks).toLocaleString('id-ID')} Poin`;
-
-            openModal('winner-surprise-modal');
-            launchWinnerConfetti();
-
-            if (topSantri.uid === currentUser.uid) {
-                const rewardKey = `najm_champion_rewarded_${currentUser.uid}_cycle_${cycleIndex}`;
-                if (localStorage.getItem(rewardKey) !== '1') {
-                    localStorage.setItem(rewardKey, '1');
-                    userStars += 1;
-                    userWinCount += 1;
-                    const unlockedAfterWin = getUnlockedStickerTiers();
-                    userStickers = Math.max(userStickers, unlockedAfterWin.length);
-
-                    localStorage.setItem(`najm_stars_${currentUser.uid}`, String(userStars));
-                    localStorage.setItem(`najm_wins_${currentUser.uid}`, String(userWinCount));
-                    localStorage.setItem(`najm_stickers_${currentUser.uid}`, String(userStickers));
-                    updateStarAndStickerUI();
-                    checkNewStickerUnlockSurprise();
-
-                    showToast("Selamat Juara 1! Saldo bertambah +1 Poin Bintang!", "success");
-
-                    if (isFirebaseReady) {
-                        try {
-                            await update(ref(db, `santri_scores/${currentUser.uid}`), {
-                                username: userProfile.username,
-                                email: currentUser.email || "",
-                                clicks: localClicks,
-                                stars: userStars,
-                                winCount: userWinCount,
-                                stickers: userStickers,
-                                updatedAt: serverTimestamp()
-                            });
-                        } catch (err) {
-                            console.error(err);
-                        }
-                    }
-                }
-            }
-        }
-
-        function loadExternalImage(url) {
-            return new Promise((resolve) => {
-                const img = new Image();
-                img.crossOrigin = 'anonymous';
-                img.onload = () => resolve(img);
-                img.onerror = () => resolve(null);
-                img.src = url;
-            });
-        }
-
-        function renderStickerSelectorPills() {
-            const pillsBox = document.getElementById('sticker-selector-pills');
-            if (!pillsBox) return;
-            pillsBox.innerHTML = STICKER_TIERS.map((tier) => {
-                const isUnlocked = userStars >= tier.minStars;
-                const isSelected = selectedStickerTier && selectedStickerTier.id === tier.id;
-                return `
-                    <button type="button" onclick="selectAndPreviewSticker('${tier.id}')" class="px-2.5 py-1 rounded-full text-[11px] font-extrabold transition-all cursor-pointer ${
-                        isSelected
-                            ? 'bg-emerald-700 text-white shadow'
-                            : isUnlocked
-                                ? 'bg-amber-100 text-amber-900 hover:bg-amber-200'
-                                : 'bg-slate-100 text-slate-400'
-                    }">
-                        ${tier.name} (${tier.minStars}★)
-                    </button>
-                `;
-            }).join('');
-        }
-
-        window.selectAndPreviewSticker = async function(tierId) {
-            const found = STICKER_TIERS.find(t => t.id === tierId);
-            if (!found) return;
-            if (userStars < found.minStars) {
-                showToast(`Stiker ${found.name} membutuhkan ${found.minStars} Bintang (Saldo kamu: ${userStars}★).`, "warning");
-                return;
-            }
-            selectedStickerTier = found;
-            closeModal('star-exchange-modal');
-            closeModal('sticker-unlock-surprise-modal');
-            renderStickerSelectorPills();
-            await drawNajmushshaghirStickerCard(found);
-            openModal('sticker-share-modal');
-        };
-
-        async function drawNajmushshaghirStickerCard(tier = null) {
-            const canvas = document.getElementById('sticker-share-canvas');
-            if (!canvas) return;
-            const activeTier = tier || selectedStickerTier || getHighestUnlockedTier() || STICKER_TIERS[0];
-            selectedStickerTier = activeTier;
-
-            const badgeEl = document.getElementById('sticker-modal-tier-badge');
-            if (badgeEl) badgeEl.textContent = `Kartu Pemenang • Kelas ${activeTier.name}`;
-
-            const ctx = canvas.getContext('2d');
-            const w = canvas.width;
-            const h = canvas.height;
-
-            const grad = ctx.createLinearGradient(0, 0, w, h);
-            grad.addColorStop(0, activeTier.bgTop);
-            grad.addColorStop(0.5, '#065f46');
-            grad.addColorStop(1, activeTier.bgBottom);
-            ctx.fillStyle = grad;
-            ctx.fillRect(0, 0, w, h);
-
-            ctx.fillStyle = 'rgba(255, 255, 255, 0.06)';
-            ctx.beginPath();
-            ctx.arc(100, 120, 180, 0, Math.PI * 2);
-            ctx.fill();
-            ctx.beginPath();
-            ctx.arc(w - 90, h - 130, 210, 0, Math.PI * 2);
-            ctx.fill();
-
-            ctx.strokeStyle = activeTier.secondary;
-            ctx.lineWidth = 14;
-            ctx.strokeRect(26, 26, w - 52, h - 52);
-
-            ctx.strokeStyle = 'rgba(255, 255, 255, 0.35)';
-            ctx.lineWidth = 3;
-            ctx.strokeRect(46, 46, w - 92, h - 92);
-
-            ctx.fillStyle = activeTier.secondary;
-            ctx.font = '700 24px "Plus Jakarta Sans", sans-serif';
-            ctx.textAlign = 'center';
-            ctx.fillText(`★ SERTIFIKAT STIKER KELAS ${activeTier.name.toUpperCase()} ★`, w / 2, 106);
-
-            ctx.fillStyle = '#ffffff';
-            ctx.font = '700 40px "Fredoka", cursive, sans-serif';
-            ctx.fillText('BALAI PENGAJIAN', w / 2, 164);
-            ctx.fillStyle = '#fde68a';
-            ctx.font = '700 44px "Fredoka", cursive, sans-serif';
-            ctx.fillText('NAJMUSHSHAGHIR', w / 2, 216);
-
-            ctx.beginPath();
-            ctx.arc(w / 2, 415, 172, 0, Math.PI * 2);
-            ctx.fillStyle = 'rgba(255, 255, 255, 0.14)';
-            ctx.fill();
-            ctx.lineWidth = 8;
-            ctx.strokeStyle = activeTier.secondary;
-            ctx.stroke();
-
-            const stickerImg = await loadExternalImage(activeTier.img);
-            if (stickerImg) {
-                ctx.drawImage(stickerImg, w / 2 - 165, 415 - 165, 330, 330);
+        document.getElementById('btn-toggle-admin-bot')?.addEventListener('click', () => {
+            if (!isAdmin) return;
+            if (isAdminBotRunning) {
+                stopAdminAutoBot();
+                showToast("Bot otomatis dihentikan.", "info");
             } else {
-                ctx.fillStyle = activeTier.secondary;
-                ctx.font = '700 72px "Fredoka", cursive, sans-serif';
-                ctx.fillText(activeTier.name.toUpperCase(), w / 2, 435);
-            }
-
-            ctx.fillStyle = 'rgba(255, 255, 255, 0.1)';
-            ctx.fillRect(68, 610, w - 136, 195);
-            ctx.strokeStyle = activeTier.secondary;
-            ctx.lineWidth = 3;
-            ctx.strokeRect(68, 610, w - 136, 195);
-
-            ctx.fillStyle = '#fef3c7';
-            ctx.font = '700 20px "Plus Jakarta Sans", sans-serif';
-            ctx.fillText('DIANUGERAHKAN KEPADA SANTRI:', w / 2, 652);
-
-            ctx.fillStyle = '#ffffff';
-            ctx.font = '700 52px "Fredoka", cursive, sans-serif';
-            const displayName = userProfile ? userProfile.username : 'Santri Teladan';
-            ctx.fillText(displayName, w / 2, 714);
-
-            ctx.fillStyle = activeTier.secondary;
-            ctx.font = '700 25px "Plus Jakarta Sans", sans-serif';
-            ctx.fillText(`Kelas ${activeTier.name} (${activeTier.minStars}★) • ${userWinCount}x Juara 1 • ${localClicks.toLocaleString('id-ID')} Poin`, w / 2, 768);
-
-            ctx.fillStyle = 'rgba(255,255,255,0.82)';
-            ctx.font = '600 19px "Plus Jakarta Sans", sans-serif';
-            ctx.fillText('Tumpok Mesjid, Kec. Paya Bakong, Kab. Aceh Utara', w / 2, 875);
-        }
-
-        document.getElementById('btn-surprise-to-share').addEventListener('click', async () => {
-            closeModal('sticker-unlock-surprise-modal');
-            renderStickerSelectorPills();
-            await drawNajmushshaghirStickerCard(selectedStickerTier);
-            openModal('sticker-share-modal');
-        });
-
-        document.getElementById('btn-open-sticker-share').addEventListener('click', async () => {
-            const highest = getHighestUnlockedTier();
-            if (!highest) {
-                showToast(`Kumpulkan ${5 - userStars} Bintang lagi untuk membuka Stiker Bronze!`, "warning");
-                return;
-            }
-            selectedStickerTier = highest;
-            closeModal('star-exchange-modal');
-            renderStickerSelectorPills();
-            await drawNajmushshaghirStickerCard(highest);
-            openModal('sticker-share-modal');
-        });
-
-        document.getElementById('btn-download-sticker').addEventListener('click', () => {
-            const canvas = document.getElementById('sticker-share-canvas');
-            if (!canvas) return;
-            try {
-                const tierLabel = selectedStickerTier ? selectedStickerTier.name : 'Santri';
-                const link = document.createElement('a');
-                link.download = `Kartu-Stiker-${tierLabel}-${userProfile?.username || 'Santri'}.png`;
-                link.href = canvas.toDataURL('image/png');
-                link.click();
-                showToast("Kartu pemenang stiker berhasil disimpan!", "success");
-            } catch (e) {
-                showToast("Gagal mengunduh kartu stiker.", "error");
+                startAdminAutoBot();
             }
         });
 
@@ -2463,91 +1962,644 @@
             const stats = [
                 { label: 'TOTAL POIN', val: localClicks.toLocaleString('id-ID'), color: '#34d399', accent: 'rgba(52, 211, 153, 0.14)' },
                 { label: 'POIN BINTANG', val: `${userStars} ★`, color: '#fbbf24', accent: 'rgba(251, 191, 36, 0.14)' },
-                { label: 'KELAS STIKER', val: highestTier ? highestTier.name : 'Pemula', color: '#f472b6', accent: 'rgba(244, 114, 182, 0.14)' }
+                { label: 'STIKER', val: highestTier ? highestTier.name.toUpperCase() : 'PEMULA', color: '#c084fc', accent: 'rgba(192, 132, 252, 0.14)' }
             ];
 
-            stats.forEach((st, i) => {
-                const bx = startX + i * (boxW + gap);
-                ctx.fillStyle = st.accent;
+            stats.forEach((item, idx) => {
+                const bx = startX + idx * (boxW + gap);
+                ctx.fillStyle = item.accent;
                 ctx.fillRect(bx, boxY, boxW, boxH);
-                ctx.strokeStyle = 'rgba(251, 191, 36, 0.45)';
+                ctx.strokeStyle = item.color;
                 ctx.lineWidth = 2.5;
                 ctx.strokeRect(bx, boxY, boxW, boxH);
 
                 ctx.fillStyle = '#e2e8f0';
-                ctx.font = '700 17px "Plus Jakarta Sans", sans-serif';
-                ctx.fillText(st.label, bx + boxW / 2, boxY + 48);
+                ctx.font = '700 15px "Plus Jakarta Sans", sans-serif';
+                ctx.textAlign = 'center';
+                ctx.fillText(item.label, bx + boxW / 2, boxY + 46);
 
-                ctx.fillStyle = st.color;
-                ctx.font = '700 34px "Fredoka", cursive, sans-serif';
-                ctx.fillText(st.val, bx + boxW / 2, boxY + 114);
+                ctx.fillStyle = item.color;
+                ctx.font = '700 28px "Fredoka", cursive, sans-serif';
+                ctx.fillText(item.val, bx + boxW / 2, boxY + 108);
             });
 
-            ctx.fillStyle = 'rgba(255, 255, 255, 0.07)';
-            ctx.fillRect(72, 735, w - 144, 72);
-            ctx.fillStyle = '#fef3c7';
-            ctx.font = '700 22px "Plus Jakarta Sans", sans-serif';
-            ctx.fillText('Terus semangat mengaji, beradab & meriahkan balai!', w / 2, 779);
+            ctx.fillStyle = 'rgba(255, 255, 255, 0.08)';
+            ctx.fillRect(72, 742, w - 144, 132);
+            ctx.strokeStyle = 'rgba(251, 191, 36, 0.45)';
+            ctx.lineWidth = 2;
+            ctx.strokeRect(72, 742, w - 144, 132);
 
-            ctx.fillStyle = 'rgba(255, 255, 255, 0.78)';
-            ctx.font = '600 19px "Plus Jakarta Sans", sans-serif';
-            ctx.fillText('Tumpok Mesjid, Kec. Paya Bakong, Kab. Aceh Utara', w / 2, 868);
+            ctx.fillStyle = '#fde68a';
+            ctx.font = '700 20px "Fredoka", cursive, sans-serif';
+            ctx.fillText('“Mendidik Generasi Qur’ani Berakhlak Mulia”', w / 2, 792);
+
+            ctx.fillStyle = '#a7f3d0';
+            ctx.font = '600 16px "Plus Jakarta Sans", sans-serif';
+            ctx.fillText('Tumpok Mesjid, Kec. Paya Bakong, Kab. Aceh Utara', w / 2, 832);
         }
 
-        function triggerPngDownload(canvas, fileName) {
-            const dataUrl = canvas.toDataURL('image/png');
-            const link = document.createElement('a');
-            link.download = fileName;
-            link.href = dataUrl;
-            document.body.appendChild(link);
-            link.click();
-            document.body.removeChild(link);
+        function shareProfileCanvasWithFallback(platform) {
+            const canvas = document.getElementById('profile-share-canvas');
+            if (!canvas) return;
+            drawProfileShareCard();
+
+            const uname = userProfile ? userProfile.username : 'Santri';
+            const shareText = `Assalamu'alaikum! Ini Kartu Identitas Santri saya (${uname}) di PopSantri Balai Pengajian Najmushshaghir! Total Poin: ${localClicks.toLocaleString('id-ID')} | Bintang: ${userStars}★. Ayo ikut mengaji & bermain!`;
+
+            canvas.toBlob(async (blob) => {
+                if (blob && navigator.canShare) {
+                    const file = new File([blob], `kartu-santri-${uname.toLowerCase()}.png`, { type: 'image/png' });
+                    if (navigator.canShare({ files: [file] })) {
+                        try {
+                            await navigator.share({
+                                title: `Kartu Santri ${uname} - Najmushshaghir`,
+                                text: shareText,
+                                files: [file]
+                            });
+                            return;
+                        } catch (err) {
+                            if (err && err.name === 'AbortError') return;
+                        }
+                    }
+                }
+
+                try {
+                    const dataUrl = canvas.toDataURL('image/png');
+                    const link = document.createElement('a');
+                    link.download = `Kartu-Santri-${uname}-Najmushshaghir.png`;
+                    link.href = dataUrl;
+                    document.body.appendChild(link);
+                    link.click();
+                    document.body.removeChild(link);
+                } catch (e) {}
+
+                if (platform === 'wa') {
+                    const waUrl = `https://wa.me/?text=${encodeURIComponent(shareText + ' ' + location.href)}`;
+                    window.open(waUrl, '_blank', 'noopener,noreferrer');
+                } else {
+                    showToast("Kartu PNG tersimpan! Silakan unggah langsung ke Story Instagram kamu.", "success");
+                }
+            }, 'image/png');
         }
 
         document.getElementById('btn-download-profile-png').addEventListener('click', () => {
-            drawProfileShareCard();
             const canvas = document.getElementById('profile-share-canvas');
             if (!canvas) return;
+            drawProfileShareCard();
+            const uname = userProfile ? userProfile.username : 'Santri';
+            const link = document.createElement('a');
+            link.download = `Kartu-Santri-${uname}-Najmushshaghir.png`;
+            link.href = canvas.toDataURL('image/png');
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+            showToast("Kartu profil PNG berhasil diunduh!", "success");
+        });
+
+        function renderStickerSelectorPills() {
+            const container = document.getElementById('sticker-selector-pills');
+            if (!container) return;
+            container.innerHTML = STICKER_TIERS.map((tier) => {
+                const isUnlocked = userStars >= tier.minStars;
+                const isSelected = selectedStickerTier && selectedStickerTier.id === tier.id;
+                return `
+                    <button type="button" onclick="selectAndPreviewSticker('${tier.id}')" class="px-2.5 py-1 rounded-full text-[11px] font-extrabold transition-all cursor-pointer border ${
+                        isSelected
+                            ? 'bg-emerald-700 text-white border-emerald-700 shadow'
+                            : isUnlocked
+                                ? 'bg-amber-50 text-amber-800 border-amber-300 hover:bg-amber-100'
+                                : 'bg-slate-100 text-slate-400 border-slate-200'
+                    }">
+                        ${tier.name} ${isUnlocked ? '✓' : `${tier.minStars}★`}
+                    </button>
+                `;
+            }).join('');
+        }
+
+        function drawStickerWinnerCard(tier) {
+            const canvas = document.getElementById('sticker-share-canvas');
+            if (!canvas) return;
+            const activeTier = tier || selectedStickerTier || getHighestUnlockedTier() || STICKER_TIERS[0];
+            const ctx = canvas.getContext('2d');
+            const w = canvas.width;
+            const h = canvas.height;
+            const isUnlocked = userStars >= activeTier.minStars;
+
+            const badgeEl = document.getElementById('sticker-modal-tier-badge');
+            if (badgeEl) {
+                badgeEl.textContent = isUnlocked
+                    ? `Stiker Kelas ${activeTier.name} (Terbuka)`
+                    : `Pratinjau Kelas ${activeTier.name} (${activeTier.minStars}★)`;
+            }
+
+            const renderFrame = (stickerImgObj) => {
+                const bgGrad = ctx.createLinearGradient(0, 0, w, h);
+                bgGrad.addColorStop(0, activeTier.bgTop);
+                bgGrad.addColorStop(0.5, '#064e3b');
+                bgGrad.addColorStop(1, activeTier.bgBottom);
+                ctx.fillStyle = bgGrad;
+                ctx.fillRect(0, 0, w, h);
+
+                ctx.strokeStyle = activeTier.secondary;
+                ctx.lineWidth = 12;
+                ctx.strokeRect(24, 24, w - 48, h - 48);
+
+                ctx.fillStyle = '#fde68a';
+                ctx.font = '700 22px "Plus Jakarta Sans", sans-serif';
+                ctx.textAlign = 'center';
+                ctx.fillText('BALAI PENGAJIAN NAJMUSHSHAGHIR', w / 2, 82);
+
+                ctx.fillStyle = '#ffffff';
+                ctx.font = '700 42px "Fredoka", cursive, sans-serif';
+                ctx.fillText(`KELAS ${activeTier.name.toUpperCase()}`, w / 2, 138);
+
+                ctx.fillStyle = 'rgba(255, 255, 255, 0.94)';
+                ctx.beginPath();
+                ctx.arc(w / 2, 370, 195, 0, Math.PI * 2);
+                ctx.fill();
+                ctx.strokeStyle = activeTier.secondary;
+                ctx.lineWidth = 8;
+                ctx.stroke();
+
+                if (stickerImgObj) {
+                    ctx.save();
+                    if (!isUnlocked) ctx.filter = 'grayscale(100%) opacity(60%)';
+                    ctx.drawImage(stickerImgObj, w / 2 - 165, 205, 330, 330);
+                    ctx.restore();
+                }
+
+                const uname = userProfile ? userProfile.username : 'Santri';
+                ctx.fillStyle = 'rgba(0, 0, 0, 0.35)';
+                ctx.fillRect(68, 600, w - 136, 220);
+                ctx.strokeStyle = activeTier.secondary;
+                ctx.lineWidth = 3;
+                ctx.strokeRect(68, 600, w - 136, 220);
+
+                ctx.fillStyle = '#fde68a';
+                ctx.font = '700 18px "Plus Jakarta Sans", sans-serif';
+                ctx.fillText('PEMILIK STIKER EKSKLUSIF', w / 2, 642);
+
+                ctx.fillStyle = '#ffffff';
+                ctx.font = '700 48px "Fredoka", cursive, sans-serif';
+                ctx.fillText(uname, w / 2, 702);
+
+                ctx.fillStyle = '#a7f3d0';
+                ctx.font = '700 22px "Plus Jakarta Sans", sans-serif';
+                ctx.fillText(`Saldo Bintang: ${userStars} ★  •  Juara 1: ${userWinCount}x`, w / 2, 752);
+
+                ctx.fillStyle = isUnlocked ? '#6ee7b7' : '#fca5a5';
+                ctx.font = '700 18px "Plus Jakarta Sans", sans-serif';
+                ctx.fillText(
+                    isUnlocked ? '✓ TERVERIFIKASI RESMI BALAI PENGAJIAN' : `BUTUH ${activeTier.minStars} BINTANG UNTUK MEMBUKA`,
+                    w / 2,
+                    792
+                );
+
+                ctx.fillStyle = '#e2e8f0';
+                ctx.font = '600 17px "Plus Jakarta Sans", sans-serif';
+                ctx.fillText('Tumpok Mesjid, Kec. Paya Bakong, Kab. Aceh Utara', w / 2, 888);
+            };
+
+            renderFrame(null);
+            const img = new Image();
+            img.crossOrigin = 'anonymous';
+            img.onload = () => renderFrame(img);
+            img.src = activeTier.img;
+        }
+
+        window.selectAndPreviewSticker = function(tierId) {
+            const found = STICKER_TIERS.find(t => t.id === tierId) || STICKER_TIERS[0];
+            selectedStickerTier = found;
+            renderStickerSelectorPills();
+            drawStickerWinnerCard(found);
+            openModal('sticker-share-modal');
+        };
+
+        document.getElementById('btn-open-sticker-share')?.addEventListener('click', () => {
+            selectedStickerTier = getHighestUnlockedTier() || STICKER_TIERS[0];
+            closeModal('star-exchange-modal');
+            renderStickerSelectorPills();
+            drawStickerWinnerCard(selectedStickerTier);
+            openModal('sticker-share-modal');
+        });
+
+        document.getElementById('btn-surprise-to-share')?.addEventListener('click', () => {
+            closeModal('sticker-unlock-surprise-modal');
+            renderStickerSelectorPills();
+            drawStickerWinnerCard(selectedStickerTier);
+            openModal('sticker-share-modal');
+        });
+
+        document.getElementById('btn-download-sticker')?.addEventListener('click', () => {
+            const canvas = document.getElementById('sticker-share-canvas');
+            if (!canvas) return;
+            const tierLabel = selectedStickerTier ? selectedStickerTier.name : 'Bronze';
+            const uname = userProfile ? userProfile.username : 'Santri';
             try {
-                triggerPngDownload(canvas, `Kartu-Santri-${userProfile?.username || 'Santri'}.png`);
-                showToast("Kartu profil PNG berhasil diunduh!", "success");
+                const link = document.createElement('a');
+                link.download = `Kartu-Juara-${tierLabel}-${uname}-Najmushshaghir.png`;
+                link.href = canvas.toDataURL('image/png');
+                document.body.appendChild(link);
+                link.click();
+                document.body.removeChild(link);
+                showToast(`Kartu Juara ${tierLabel} berhasil diunduh!`, "success");
             } catch (e) {
-                showToast("Gagal mengunduh gambar PNG.", "error");
+                showToast("Gagal mengunduh kartu juara.", "error");
             }
         });
 
-        async function shareProfileCanvasWithFallback(targetPlatform) {
-            drawProfileShareCard();
-            const canvas = document.getElementById('profile-share-canvas');
-            if (!canvas) return;
-            const uname = userProfile?.username || 'Santri';
-            const shareText = `Assalamu'alaikum! Saya ${uname}, Santri PopSantri Balai Pengajian Najmushshaghir! Total Poin: ${localClicks.toLocaleString('id-ID')} | Bintang: ${userStars} | Stiker: ${userStickers}.`;
+        function launchWinnerConfetti() {
+            launchElementConfetti(document.getElementById('winner-modal-card'));
+        }
 
-            try {
-                const blob = await new Promise((resolve) => canvas.toBlob(resolve, 'image/png'));
-                if (blob && typeof File !== 'undefined' && navigator.canShare) {
-                    const file = new File([blob], `Kartu-Santri-${uname}.png`, { type: 'image/png' });
-                    if (navigator.canShare({ files: [file] })) {
-                        await navigator.share({
-                            title: 'Kartu Santri PopSantri Najmushshaghir',
-                            text: shareText,
-                            files: [file]
-                        });
-                        return;
-                    }
-                }
-            } catch (e) {
-                if (e && e.name === 'AbortError') return;
+        function renderLeaderboard(sortedList, totalBalai) {
+            const globalScoreEl = document.getElementById('global-score-display');
+            const userRankEl = document.getElementById('user-rank-display');
+            const podiumEl = document.getElementById('podium-container');
+            const listEl = document.getElementById('leaderboard-list');
+
+            if (globalScoreEl) globalScoreEl.textContent = Number(totalBalai || 0).toLocaleString('id-ID');
+
+            if (currentUser && userRankEl) {
+                const myIdx = sortedList.findIndex(u => u.uid === currentUser.uid);
+                userRankEl.textContent = myIdx >= 0 ? `#${myIdx + 1}` : '#-';
             }
 
-            if (targetPlatform === 'wa') {
-                triggerPngDownload(canvas, `Kartu-Santri-${uname}.png`);
-                const waUrl = `https://api.whatsapp.com/send?text=${encodeURIComponent(shareText)}`;
-                window.open(waUrl, '_blank', 'noopener,noreferrer');
-                showToast("Gambar PNG kartu diunduh & WhatsApp dibuka!", "success");
-            } else {
-                triggerPngDownload(canvas, `Story-IG-Santri-${uname}.png`);
-                showToast("Kartu PNG Story IG berhasil diunduh! Silakan unggah ke Story Instagram.", "success");
+            if (podiumEl) {
+                const top1 = sortedList[0] || { username: '-', clicks: 0 };
+                const top2 = sortedList[1] || { username: '-', clicks: 0 };
+                const top3 = sortedList[2] || { username: '-', clicks: 0 };
+
+                podiumEl.innerHTML = `
+                    <div class="text-center p-2.5 sm:p-3.5 rounded-2xl bg-slate-100/90 border border-slate-300">
+                        <div class="w-8 h-8 mx-auto rounded-full bg-slate-500 text-white font-display font-bold text-sm flex items-center justify-center mb-1.5 shadow">2</div>
+                        <div class="font-bold text-xs sm:text-sm text-slate-800 truncate">${escapeHtml(top2.username)}</div>
+                        <div class="font-display text-xs font-extrabold text-slate-600 mt-0.5">${Number(top2.clicks || 0).toLocaleString('id-ID')}</div>
+                    </div>
+                    <div class="text-center p-3 sm:p-4 rounded-2xl bg-gradient-to-b from-amber-100 to-amber-50 border-2 border-amber-400 shadow-md -mt-3">
+                        <div class="w-10 h-10 mx-auto rounded-full bg-amber-500 text-white font-display font-bold text-base flex items-center justify-center mb-1.5 shadow"><i class="fa-solid fa-crown"></i></div>
+                        <div class="font-extrabold text-xs sm:text-base text-amber-950 truncate">${escapeHtml(top1.username)}</div>
+                        <div class="font-display text-xs sm:text-sm font-extrabold text-amber-700 mt-0.5">${Number(top1.clicks || 0).toLocaleString('id-ID')}</div>
+                    </div>
+                    <div class="text-center p-2.5 sm:p-3.5 rounded-2xl bg-orange-50/90 border border-orange-200">
+                        <div class="w-8 h-8 mx-auto rounded-full bg-orange-500 text-white font-display font-bold text-sm flex items-center justify-center mb-1.5 shadow">3</div>
+                        <div class="font-bold text-xs sm:text-sm text-orange-950 truncate">${escapeHtml(top3.username)}</div>
+                        <div class="font-display text-xs font-extrabold text-orange-700 mt-0.5">${Number(top3.clicks || 0).toLocaleString('id-ID')}</div>
+                    </div>
+                `;
+            }
+
+            if (listEl) {
+                if (sortedList.length === 0) {
+                    listEl.innerHTML = `<div class="text-center py-8 text-slate-400 text-sm">Belum ada santri yang tercatat.</div>`;
+                    return;
+                }
+                listEl.innerHTML = sortedList.map((entry, index) => {
+                    const isMe = currentUser && entry.uid === currentUser.uid;
+                    return `
+                        <div class="flex items-center justify-between px-3.5 py-2.5 rounded-2xl border ${
+                            isMe ? 'bg-emerald-50 border-emerald-400 shadow-sm' : 'bg-white/80 border-slate-200/80'
+                        }">
+                            <div class="flex items-center gap-3 min-w-0">
+                                <span class="w-7 h-7 rounded-xl ${
+                                    index === 0 ? 'bg-amber-400 text-emerald-950' :
+                                    index === 1 ? 'bg-slate-300 text-slate-800' :
+                                    index === 2 ? 'bg-orange-300 text-orange-950' :
+                                    'bg-slate-100 text-slate-600'
+                                } font-display font-extrabold text-xs flex items-center justify-center shrink-0">${index + 1}</span>
+                                <span class="font-bold text-xs sm:text-sm text-slate-800 truncate">${escapeHtml(entry.username)}${isMe ? ' (Kamu)' : ''}</span>
+                            </div>
+                            <span class="font-display font-extrabold text-xs sm:text-sm text-emerald-800 shrink-0">${Number(entry.clicks || 0).toLocaleString('id-ID')}</span>
+                        </div>
+                    `;
+                }).join('');
+            }
+        }
+
+        function renderAnnouncements(items) {
+            const container = document.getElementById('announcements-list');
+            if (!container) return;
+            if (!items || items.length === 0) {
+                container.innerHTML = `
+                    <div class="p-4 rounded-2xl bg-emerald-50/70 border border-emerald-200/80">
+                        <div class="flex items-center justify-between mb-1">
+                            <span class="inline-flex items-center gap-1.5 text-xs font-extrabold text-emerald-800 uppercase tracking-wider"><i class="fa-solid fa-shield-halved text-emerald-600"></i> Pengurus Balai</span>
+                            <span class="text-[11px] text-slate-400 font-medium">Hari ini</span>
+                        </div>
+                        <h4 class="font-bold text-slate-800 text-base mb-1">Selamat Datang di PopSantri Najmushshaghir!</h4>
+                        <p class="text-sm text-slate-600 leading-relaxed">Gunakan sarana ini untuk menjaga semangat kebersamaan santri. Tetap utamakan mengaji dan berakhlak mulia.</p>
+                    </div>
+                `;
+                return;
+            }
+
+            container.innerHTML = items.map((item) => `
+                <div class="p-4 rounded-2xl bg-emerald-50/75 border border-emerald-200/90">
+                    <div class="flex items-center justify-between gap-2 mb-1">
+                        <span class="inline-flex items-center gap-1.5 text-xs font-extrabold text-emerald-800 uppercase tracking-wider">
+                            <i class="fa-solid fa-shield-halved text-emerald-600"></i> Pengurus Balai
+                        </span>
+                        <div class="flex items-center gap-2">
+                            <span class="text-[11px] text-slate-400 font-medium">${formatRelativeTime(item.createdAt)}</span>
+                            ${isAdmin ? `<button type="button" onclick="deleteAnnouncement('${item.id}')" class="text-rose-500 hover:text-rose-700 text-xs cursor-pointer" title="Hapus"><i class="fa-solid fa-trash"></i></button>` : ''}
+                        </div>
+                    </div>
+                    <h4 class="font-bold text-slate-800 text-sm sm:text-base mb-1">${escapeHtml(item.title)}</h4>
+                    <p class="text-xs sm:text-sm text-slate-600 leading-relaxed whitespace-pre-line">${escapeHtml(item.body)}</p>
+                </div>
+            `).join('');
+        }
+
+        window.deleteAnnouncement = async function(id) {
+            if (!isAdmin || !isFirebaseReady || !id) return;
+            try {
+                await remove(ref(db, `balai_announcements/${id}`));
+                showToast("Pengumuman dihapus.", "info");
+            } catch (err) {
+                console.error(err);
+            }
+        };
+
+        function renderNotifications(items) {
+            const listEl = document.getElementById('notifications-list');
+            const badgeEl = document.getElementById('notif-badge');
+            if (!listEl) return;
+
+            if (!items || items.length === 0) {
+                listEl.innerHTML = `<div class="text-center py-8 text-slate-400 text-sm">Belum ada pemberitahuan baru.</div>`;
+                badgeEl?.classList.add('hidden');
+                return;
+            }
+
+            latestNotifTimestamp = Math.max(...items.map(n => Number(n.createdAt || 0)));
+            const unreadCount = items.filter(n => Number(n.createdAt || 0) > lastReadNotifTimestamp).length;
+
+            if (badgeEl) {
+                if (unreadCount > 0) {
+                    badgeEl.textContent = unreadCount > 9 ? '9+' : String(unreadCount);
+                    badgeEl.classList.remove('hidden');
+                } else {
+                    badgeEl.classList.add('hidden');
+                }
+            }
+
+            listEl.innerHTML = items.map((item) => `
+                <div class="p-3.5 rounded-2xl bg-slate-50 border border-slate-200 flex items-start gap-3">
+                    <div class="w-9 h-9 rounded-xl bg-emerald-100 text-emerald-700 flex items-center justify-center shrink-0 mt-0.5">
+                        <i class="fa-solid ${escapeHtml(item.icon || 'fa-bell')}"></i>
+                    </div>
+                    <div class="flex-1 min-w-0">
+                        <div class="flex items-center justify-between gap-2">
+                            <h4 class="font-bold text-xs sm:text-sm text-slate-800 truncate">${escapeHtml(item.title)}</h4>
+                            <span class="text-[10px] text-slate-400 shrink-0">${formatRelativeTime(item.createdAt)}</span>
+                        </div>
+                        <p class="text-xs text-slate-600 mt-0.5 leading-relaxed">${escapeHtml(item.body)}</p>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function renderChatMessages(messages) {
+            const container = document.getElementById('chat-messages-list');
+            if (!container) return;
+
+            if (!messages || messages.length === 0) {
+                container.innerHTML = `<div class="text-center py-10 text-slate-400 text-xs sm:text-sm">Belum ada pesan. Mulai sapa teman santri di sini!</div>`;
+                return;
+            }
+
+            const isNearBottom = container.scrollHeight - container.scrollTop - container.clientHeight < 90;
+            container.innerHTML = messages.map((msg) => {
+                const isMine = currentUser && msg.uid === currentUser.uid;
+                return `
+                    <div class="flex flex-col ${isMine ? 'items-end' : 'items-start'}">
+                        <div class="flex items-center gap-1.5 mb-0.5 px-1">
+                            <span class="text-[11px] font-extrabold ${isMine ? 'text-emerald-700' : 'text-slate-600'}">${escapeHtml(msg.username || 'Santri')}</span>
+                            ${msg.isAdmin ? '<span class="px-1.5 py-0.2 rounded bg-rose-600 text-white text-[9px] font-extrabold uppercase">ADMIN</span>' : ''}
+                            <span class="text-[10px] text-slate-400">${formatRelativeTime(msg.createdAt)}</span>
+                        </div>
+                        <div class="max-w-[82%] px-3.5 py-2 rounded-2xl text-xs sm:text-sm leading-relaxed break-words shadow-sm ${
+                            isMine
+                                ? 'bg-emerald-600 text-white rounded-tr-sm'
+                                : 'bg-white text-slate-800 border border-slate-200 rounded-tl-sm'
+                        }">${escapeHtml(msg.text)}</div>
+                    </div>
+                `;
+            }).join('');
+
+            if (isNearBottom) {
+                container.scrollTop = container.scrollHeight;
+            }
+        }
+
+        function initRealtimeListeners() {
+            if (!isFirebaseReady) return;
+
+            onValue(ref(db, 'balai_settings/marquee'), (snap) => {
+                if (snap.exists() && snap.val()) {
+                    const text = String(snap.val());
+                    const marqueeEl = document.getElementById('marquee-display');
+                    const inputEl = document.getElementById('input-marquee-text');
+                    if (marqueeEl) marqueeEl.textContent = text;
+                    if (inputEl && document.activeElement !== inputEl) inputEl.value = text;
+                }
+            });
+
+            onValue(ref(db, 'santri_scores'), (snap) => {
+                const list = [];
+                let totalBalai = 0;
+                remoteClicksByUid = {};
+
+                if (snap.exists() && snap.val()) {
+                    const raw = snap.val();
+                    Object.keys(raw).forEach((uid) => {
+                        const row = raw[uid] || {};
+                        const remoteClicks = Number(row.clicks || 0);
+                        remoteClicksByUid[uid] = remoteClicks;
+
+                        let effectiveClicks = remoteClicks;
+                        if (currentUser && uid === currentUser.uid) {
+                            effectiveClicks = Math.max(remoteClicks, localClicks);
+                            if (remoteClicks > localClicks && pendingSyncClicks === 0) {
+                                localClicks = remoteClicks;
+                                localStorage.setItem(`najm_clicks_${uid}`, String(localClicks));
+                                scoreDisplay.textContent = localClicks.toLocaleString('id-ID');
+                            }
+                            const rStars = Number(row.stars || 0);
+                            const rWins = Number(row.winCount || 0);
+                            if (rStars > userStars) {
+                                userStars = rStars;
+                                localStorage.setItem(`najm_stars_${uid}`, String(userStars));
+                            }
+                            if (rWins > userWinCount) {
+                                userWinCount = rWins;
+                                localStorage.setItem(`najm_wins_${uid}`, String(userWinCount));
+                            }
+                            updateStarAndStickerUI();
+                            checkNewStickerUnlockSurprise();
+                        }
+
+                        totalBalai += effectiveClicks;
+                        list.push({
+                            uid,
+                            username: String(row.username || 'Santri').slice(0, 12),
+                            clicks: effectiveClicks
+                        });
+                    });
+                }
+
+                list.sort((a, b) => b.clicks - a.clicks);
+                allUsersList = list;
+                renderLeaderboard(list, totalBalai);
+                checkTwoDayChampionSurprise(list);
+            });
+
+            onValue(ref(db, 'balai_announcements'), (snap) => {
+                const items = [];
+                const now = Date.now();
+                if (snap.exists() && snap.val()) {
+                    const raw = snap.val();
+                    Object.keys(raw).forEach((id) => {
+                        const item = raw[id];
+                        if (!item) return;
+                        const createdAt = Number(item.createdAt || 0);
+                        if (createdAt > 0 && now - createdAt > SEVEN_DAYS_MS) {
+                            remove(ref(db, `balai_announcements/${id}`)).catch(() => {});
+                        } else {
+                            items.push({ id, ...item });
+                        }
+                    });
+                }
+                items.sort((a, b) => Number(b.createdAt || 0) - Number(a.createdAt || 0));
+                renderAnnouncements(items);
+            });
+
+            onValue(ref(db, 'balai_notifications'), (snap) => {
+                const items = [];
+                const now = Date.now();
+                if (snap.exists() && snap.val()) {
+                    const raw = snap.val();
+                    Object.keys(raw).forEach((id) => {
+                        const item = raw[id];
+                        if (!item) return;
+                        const createdAt = Number(item.createdAt || 0);
+                        if (createdAt > 0 && now - createdAt > SEVEN_DAYS_MS) {
+                            remove(ref(db, `balai_notifications/${id}`)).catch(() => {});
+                        } else {
+                            items.push({ id, ...item });
+                        }
+                    });
+                }
+                items.sort((a, b) => Number(b.createdAt || 0) - Number(a.createdAt || 0));
+                renderNotifications(items);
+            });
+
+            onValue(ref(db, 'balai_chat'), (snap) => {
+                const msgs = [];
+                const now = Date.now();
+                if (snap.exists() && snap.val()) {
+                    const raw = snap.val();
+                    Object.keys(raw).forEach((id) => {
+                        const msg = raw[id];
+                        if (!msg) return;
+                        const createdAt = Number(msg.createdAt || 0);
+                        if (createdAt > 0 && now - createdAt > THREE_HOURS_MS) {
+                            remove(ref(db, `balai_chat/${id}`)).catch(() => {});
+                        } else {
+                            msgs.push({ id, ...msg });
+                        }
+                    });
+                }
+                msgs.sort((a, b) => Number(a.createdAt || 0) - Number(b.createdAt || 0));
+                renderChatMessages(msgs);
+            });
+        }
+
+        async function checkTwoDayChampionSurprise(sortedList) {
+            if (!sortedList || sortedList.length === 0 || !currentUser || !userProfile) return;
+            const top1 = sortedList[0];
+            if (!top1 || top1.clicks <= 0) return;
+            const top2 = sortedList[1] && sortedList[1].clicks > 0 ? sortedList[1] : null;
+            const top3 = sortedList[2] && sortedList[2].clicks > 0 ? sortedList[2] : null;
+
+            const cycleIndex = Math.floor(Date.now() / TWO_DAYS_MS);
+            const seenKey = `najm_champion_seen_${currentUser.uid}_cycle_${cycleIndex}`;
+            const legacySeenKey = `najm_champion_seen_cycle_${cycleIndex}`;
+            if (localStorage.getItem(seenKey) === '1' || localStorage.getItem(legacySeenKey) === '1') return;
+
+            localStorage.setItem(seenKey, '1');
+            localStorage.setItem(legacySeenKey, '1');
+
+            const winner1NameEl = document.getElementById('winner-name-display');
+            const winner1ScoreEl = document.getElementById('winner-score-display');
+            const winner2NameEl = document.getElementById('winner2-name-display');
+            const winner2ScoreEl = document.getElementById('winner2-score-display');
+            const winner3NameEl = document.getElementById('winner3-name-display');
+            const winner3ScoreEl = document.getElementById('winner3-score-display');
+
+            if (winner1NameEl) winner1NameEl.textContent = top1.username;
+            if (winner1ScoreEl) winner1ScoreEl.textContent = `${Number(top1.clicks).toLocaleString('id-ID')} Poin`;
+            if (winner2NameEl) winner2NameEl.textContent = top2 ? top2.username : 'Belum ada';
+            if (winner2ScoreEl) winner2ScoreEl.textContent = top2 ? `${Number(top2.clicks).toLocaleString('id-ID')} Poin` : '0 Poin';
+            if (winner3NameEl) winner3NameEl.textContent = top3 ? top3.username : 'Belum ada';
+            if (winner3ScoreEl) winner3ScoreEl.textContent = top3 ? `${Number(top3.clicks).toLocaleString('id-ID')} Poin` : '0 Poin';
+
+            openModal('winner-surprise-modal');
+            launchWinnerConfetti();
+
+            const rewardKey = `najm_champion_rewarded_${currentUser.uid}_cycle_${cycleIndex}`;
+            if (localStorage.getItem(rewardKey) === '1') return;
+
+            let isWinnerRewarded = false;
+            let rewardToastMsg = "";
+
+            if (top1.uid === currentUser.uid) {
+                localStorage.setItem(rewardKey, '1');
+                userStars += 1;
+                userWinCount += 1;
+                const unlockedAfterWin = getUnlockedStickerTiers();
+                userStickers = Math.max(userStickers, unlockedAfterWin.length);
+                isWinnerRewarded = true;
+                rewardToastMsg = "Selamat Juara 1! Saldo bertambah +1 Poin Bintang!";
+            } else if (top2 && top2.uid === currentUser.uid) {
+                localStorage.setItem(rewardKey, '1');
+                localClicks += 5000;
+                isWinnerRewarded = true;
+                rewardToastMsg = "Selamat Juara 2! Kamu mendapatkan +5.000 Klik Gratis!";
+            } else if (top3 && top3.uid === currentUser.uid) {
+                localStorage.setItem(rewardKey, '1');
+                localClicks += 2500;
+                isWinnerRewarded = true;
+                rewardToastMsg = "Selamat Juara 3! Kamu mendapatkan +2.500 Klik Gratis!";
+            }
+
+            if (isWinnerRewarded) {
+                localStorage.setItem(`najm_clicks_${currentUser.uid}`, String(localClicks));
+                localStorage.setItem(`najm_stars_${currentUser.uid}`, String(userStars));
+                localStorage.setItem(`najm_wins_${currentUser.uid}`, String(userWinCount));
+                localStorage.setItem(`najm_stickers_${currentUser.uid}`, String(userStickers));
+
+                scoreDisplay.textContent = localClicks.toLocaleString('id-ID');
+                updateStarAndStickerUI();
+                updateLiveLeaderboardFast();
+                checkNewStickerUnlockSurprise();
+                showToast(rewardToastMsg, "success");
+
+                if (isFirebaseReady) {
+                    try {
+                        await update(ref(db, `santri_scores/${currentUser.uid}`), {
+                            username: userProfile.username,
+                            email: currentUser.email || "",
+                            clicks: localClicks,
+                            stars: userStars,
+                            winCount: userWinCount,
+                            stickers: userStickers,
+                            updatedAt: serverTimestamp()
+                        });
+                    } catch (err) {
+                        console.error(err);
+                    }
+                }
             }
         }
 

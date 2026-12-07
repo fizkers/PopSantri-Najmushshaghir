@@ -341,11 +341,131 @@
                     <label class="block text-xs font-bold text-slate-500 uppercase mb-1">Isi Pemberitahuan</label>
                     <textarea id="input-notif-body" rows="3" required placeholder="Tulis pemberitahuan singkat untuk seluruh santri..." class="w-full p-3.5 rounded-xl border-2 border-slate-200 focus:border-emerald-500 focus:outline-none text-sm"></textarea>
                 </div>
+                <div class="p-3 rounded-2xl bg-amber-50/80 border border-amber-200">
+                    <span class="block text-[10px] font-extrabold text-amber-800 uppercase tracking-wider mb-1.5"><i class="fa-solid fa-wand-magic-sparkles mr-1"></i>Template Cepat Developer</span>
+                    <button type="button" id="btn-fill-maintenance-template" class="w-full py-2 px-3 rounded-xl bg-white hover:bg-amber-100 border border-amber-300 text-amber-900 font-bold text-xs text-left flex items-center justify-between transition-colors cursor-pointer">
+                        <span><i class="fa-solid fa-screwdriver-wrench text-amber-600 mr-1.5"></i>Pemeliharaan & Update Fitur Sistem</span>
+                        <span class="text-[10px] font-extrabold text-amber-700 bg-amber-100 px-2 py-0.5 rounded-md">Pakai</span>
+                    </button>
+                </div>
                 <div class="flex gap-2 justify-end">
                     <button type="button" onclick="closeModal('admin-notif-modal')" class="px-4 py-2.5 rounded-xl bg-slate-100 text-slate-600 font-semibold text-sm cursor-pointer">Batal</button>
                     <button type="submit" class="px-5 py-2.5 rounded-xl bg-emerald-600 text-white font-bold text-sm shadow-md hover:bg-emerald-700 cursor-pointer">Kirim Sekarang</button>
                 </div>
             </form>
+        </div>
+    </div>
+
+    <div id="user-guide-modal" class="fixed inset-0 z-[97] bg-slate-900/80 backdrop-blur-sm hidden items-center justify-center p-4">
+        <div class="bg-white rounded-3xl max-w-2xl w-full p-5 sm:p-7 shadow-2xl border-2 border-emerald-500 flex flex-col max-h-[88vh]">
+            <div class="flex items-center justify-between gap-3 pb-3.5 mb-4 border-b border-slate-100 shrink-0">
+                <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 rounded-2xl bg-gradient-to-br from-emerald-600 to-teal-700 text-white flex items-center justify-center text-lg shadow">
+                        <i class="fa-solid fa-book-open"></i>
+                    </div>
+                    <div>
+                        <h3 class="font-display text-lg sm:text-xl font-bold text-emerald-950 leading-tight">Buku Panduan PopSantri Najmushshaghir</h3>
+                        <p class="text-[11px] text-slate-500 font-medium">Panduan Lengkap Santri Balai Pengajian Najmushshaghir</p>
+                    </div>
+                </div>
+                <button type="button" onclick="closeModal('user-guide-modal')" class="w-8 h-8 rounded-full bg-slate-100 text-slate-500 hover:bg-rose-100 hover:text-rose-600 flex items-center justify-center shrink-0 cursor-pointer">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+
+            <div class="space-y-5 overflow-y-auto custom-scrollbar pr-1.5 text-xs sm:text-sm text-slate-700 leading-relaxed flex-1">
+                <div class="p-4 rounded-2xl bg-emerald-50/80 border border-emerald-200">
+                    <h4 class="font-display font-bold text-emerald-900 text-sm sm:text-base mb-1"><i class="fa-solid fa-mosque text-emerald-600 mr-1.5"></i>1. Tentang PopSantri Najmushshaghir</h4>
+                    <p>PopSantri Najmushshaghir adalah arena interaktif santri Balai Pengajian Najmushshaghir yang menggabungkan permainan ketuk karakter santri, pelafalan huruf Hijaiyah bersuara, klasemen peringkat langsung, ruang obrolan santri, penukaran poin bintang, transfer poin antar santri, serta koleksi 5 kelas stiker eksklusif.</p>
+                </div>
+
+                <div>
+                    <h4 class="font-display font-bold text-slate-800 text-sm sm:text-base mb-2"><i class="fa-solid fa-shoe-prints text-amber-500 mr-1.5"></i>2. Langkah Awal Bagi Pengguna Baru</h4>
+                    <ol class="list-decimal pl-5 space-y-1.5">
+                        <li><strong>Masuk dengan Akun Google:</strong> Tekan tombol <em>Masuk dengan Google</em> pada layar awal dan pilih akun Google Anda.</li>
+                        <li><strong>Buat Nama Santri (Maksimal 12 Karakter):</strong> Isi nama panggilan santri yang rapi dan sopan, lalu tekan <em>Simpan & Mulai Ngaji!</em>.</li>
+                        <li><strong>Ketuk Karakter Santri:</strong> Ketuk gambar santri di halaman utama (atau tekan tombol <em>Spasi</em> di keyboard) untuk menambah poin klik sekaligus mendengarkan bunyi huruf Hijaiyah (Alif sampai Shad).</li>
+                        <li><strong>Cek Menu Akun & ID Unik:</strong> Tekan tombol menu garis tiga (<code>☰</code>) atau nama Anda di pojok kanan atas untuk melihat statistik, menyalin ID Unik Santri, mengunduh kartu profil, dan melakukan transfer poin.</li>
+                    </ol>
+                </div>
+
+                <div>
+                    <h4 class="font-display font-bold text-slate-800 text-sm sm:text-base mb-2"><i class="fa-solid fa-layer-group text-emerald-600 mr-1.5"></i>3. Penjelasan Lengkap Seluruh Fitur</h4>
+                    <div class="space-y-2.5">
+                        <div class="p-3 rounded-2xl bg-slate-50 border border-slate-200/90">
+                            <div class="font-bold text-slate-800">Arena Ketuk & Suara Hijaiyah</div>
+                            <p class="text-xs text-slate-600 mt-0.5">Setiap ketukan menambah +1 Poin Klik pribadi dan Total Klik Balai secara langsung, disertai animasi huruf Hijaiyah dan nada suara (dapat diaktifkan/nonaktifkan lewat ikon speaker di bilah atas).</p>
+                        </div>
+                        <div class="p-3 rounded-2xl bg-slate-50 border border-slate-200/90">
+                            <div class="font-bold text-slate-800">Papan Peringkat & Hadiah Juara 2 Hari</div>
+                            <p class="text-xs text-slate-600 mt-0.5">Menampilkan podium 3 besar dan urutan seluruh santri secara langsung. Setiap periode 2 hari, 3 santri peringkat teratas mendapat kejutan hadiah: <strong>Juara 1 (+1 Poin Bintang)</strong>, <strong>Juara 2 (+5.000 Klik Gratis)</strong>, dan <strong>Juara 3 (+2.500 Klik Gratis)</strong>.</p>
+                        </div>
+                        <div class="p-3 rounded-2xl bg-slate-50 border border-slate-200/90">
+                            <div class="font-bold text-slate-800">Poin Bintang & Penukaran Klik</div>
+                            <p class="text-xs text-slate-600 mt-0.5">Tekan ikon Bintang (<code>★</code>) di bilah atas untuk melihat saldo bintang. Anda dapat menukarkan <strong>1 Bintang menjadi +10.000 Klik</strong> kapan saja.</p>
+                        </div>
+                        <div class="p-3 rounded-2xl bg-slate-50 border border-slate-200/90">
+                            <div class="font-bold text-slate-800">ID Unik Santri & Transfer Poin Klik</div>
+                            <p class="text-xs text-slate-600 mt-0.5">Di dalam Menu Akun (<code>☰</code>), setiap santri memiliki <strong>ID Unik Santri</strong> yang dapat disalin. Anda bisa mengirim poin klik ke teman santri dengan menempelkan ID Unik tujuan dan memasukkan jumlah poin yang ingin dikirim.</p>
+                        </div>
+                        <div class="p-3 rounded-2xl bg-slate-50 border border-slate-200/90">
+                            <div class="font-bold text-slate-800">Kartu Profil Siap Bagikan</div>
+                            <p class="text-xs text-slate-600 mt-0.5">Di dalam Menu Akun (<code>☰</code>), tersedia Kartu Identitas Santri resmi yang menampilkan nama, ID unik, total poin, bintang, dan kelas stiker. Kartu dapat diunduh sebagai <strong>PNG</strong> atau dibagikan langsung ke <strong>WhatsApp</strong> dan <strong>Story Instagram</strong>.</p>
+                        </div>
+                        <div class="p-3 rounded-2xl bg-slate-50 border border-slate-200/90">
+                            <div class="font-bold text-slate-800">Papan Pengumuman, Lonceng Info & Room Chat Santri</div>
+                            <p class="text-xs text-slate-600 mt-0.5">Papan Pengumuman dan Lonceng Info memuat informasi resmi dari pengurus balai (otomatis terhapus setiap 7 hari). Room Chat Santri adalah tempat silaturahmi antar santri dengan dukungan emoji (maksimal 180 karakter per pesan, otomatis dibersihkan setiap 3 jam).</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div>
+                    <h4 class="font-display font-bold text-slate-800 text-sm sm:text-base mb-2"><i class="fa-solid fa-award text-amber-500 mr-1.5"></i>4. Alur 5 Kelas Stiker Eksklusif</h4>
+                    <p class="text-xs text-slate-600 mb-2.5">Kumpulkan saldo Poin Bintang untuk membuka kelas stiker secara berurutan. Saat kelas baru terbuka, muncul pop-up kejutan beserta opsi mengunduh <strong>Kartu Juara</strong> maupun <strong>Gambar Stiker Asli</strong>:</p>
+                    <div class="grid grid-cols-2 sm:grid-cols-5 gap-2 text-center">
+                        <div class="p-2.5 rounded-2xl bg-amber-50 border border-amber-200">
+                            <img src="https://raw.githubusercontent.com/fizkers/PopSantri-Najmushshaghir/main/assets/Stiker%20Bronze.png" alt="Bronze" loading="lazy" class="w-12 h-12 mx-auto object-contain mb-1">
+                            <div class="font-bold text-xs text-amber-900">Bronze</div>
+                            <div class="text-[11px] font-extrabold text-amber-700">5 Bintang</div>
+                        </div>
+                        <div class="p-2.5 rounded-2xl bg-slate-100 border border-slate-300">
+                            <img src="https://raw.githubusercontent.com/fizkers/PopSantri-Najmushshaghir/main/assets/Stiker%20Silver.png" alt="Silver" loading="lazy" class="w-12 h-12 mx-auto object-contain mb-1">
+                            <div class="font-bold text-xs text-slate-800">Silver</div>
+                            <div class="text-[11px] font-extrabold text-slate-600">10 Bintang</div>
+                        </div>
+                        <div class="p-2.5 rounded-2xl bg-yellow-50 border border-yellow-300">
+                            <img src="https://raw.githubusercontent.com/fizkers/PopSantri-Najmushshaghir/main/assets/Stiker%20Gold.png" alt="Gold" loading="lazy" class="w-12 h-12 mx-auto object-contain mb-1">
+                            <div class="font-bold text-xs text-yellow-900">Gold</div>
+                            <div class="text-[11px] font-extrabold text-yellow-700">15 Bintang</div>
+                        </div>
+                        <div class="p-2.5 rounded-2xl bg-sky-50 border border-sky-200">
+                            <img src="https://raw.githubusercontent.com/fizkers/PopSantri-Najmushshaghir/main/assets/Stiker%20Diamond.png" alt="Diamond" loading="lazy" class="w-12 h-12 mx-auto object-contain mb-1">
+                            <div class="font-bold text-xs text-sky-900">Diamond</div>
+                            <div class="text-[11px] font-extrabold text-sky-700">20 Bintang</div>
+                        </div>
+                        <div class="p-2.5 rounded-2xl bg-rose-50 border border-rose-200 col-span-2 sm:col-span-1">
+                            <img src="https://raw.githubusercontent.com/fizkers/PopSantri-Najmushshaghir/main/assets/Stiker%20Champion.png" alt="Champion" loading="lazy" class="w-12 h-12 mx-auto object-contain mb-1">
+                            <div class="font-bold text-xs text-rose-900">Champion</div>
+                            <div class="text-[11px] font-extrabold text-rose-700">30 Bintang</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="p-4 rounded-2xl bg-amber-50/75 border border-amber-200">
+                    <h4 class="font-display font-bold text-amber-900 text-sm sm:text-base mb-1.5"><i class="fa-solid fa-mobile-screen-button text-amber-600 mr-1.5"></i>5. Cara Memasang ke Layar Utama Perangkat</h4>
+                    <ul class="list-disc pl-5 space-y-1 text-xs text-slate-700">
+                        <li><strong>Android (Chrome):</strong> Ketuk menu titik tiga (<code>⋮</code>) di pojok kanan atas browser, lalu pilih <em>Instal aplikasi</em> atau <em>Tambahkan ke layar utama</em>.</li>
+                        <li><strong>iPhone / iPad (Safari):</strong> Ketuk tombol <em>Bagikan</em> (ikon kotak dengan panah ke atas), lalu pilih <em>Tambah ke Layar Utama</em>.</li>
+                        <li><strong>Desktop (Chrome / Edge):</strong> Klik ikon instal aplikasi di ujung kanan bilah alamat browser atau buka menu browser lalu pilih <em>Instal PopSantri</em>.</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="pt-3.5 mt-4 border-t border-slate-100 shrink-0">
+                <button type="button" onclick="closeModal('user-guide-modal')" class="w-full py-3 px-5 rounded-2xl bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-700 hover:to-teal-700 text-white font-bold text-xs sm:text-sm shadow-md cursor-pointer">
+                    Saya Mengerti, Tutup Panduan
+                </button>
+            </div>
         </div>
     </div>
 
@@ -821,6 +941,22 @@
                     <span class="hidden sm:inline">Kirim</span>
                 </button>
             </form>
+        </section>
+
+        <section class="glass-card rounded-3xl p-5 sm:p-6 flex flex-col sm:flex-row items-center justify-between gap-4">
+            <div class="flex items-center gap-3.5 text-center sm:text-left">
+                <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-emerald-600 to-teal-700 text-white flex items-center justify-center text-xl shadow-md shrink-0">
+                    <i class="fa-solid fa-book-quran"></i>
+                </div>
+                <div>
+                    <h2 class="font-display text-lg sm:text-xl font-bold text-slate-800">Panduan Bermain & Fitur Santri</h2>
+                    <p class="text-xs text-slate-500 font-medium">Pelajari cara mengumpulkan poin, bintang, stiker, dan transfer poin</p>
+                </div>
+            </div>
+            <button type="button" onclick="openModal('user-guide-modal')" class="w-full sm:w-auto px-5 py-3 rounded-2xl bg-gradient-to-r from-amber-500 to-orange-500 hover:from-amber-600 hover:to-orange-600 text-white font-bold text-xs sm:text-sm shadow-md active:scale-95 transition-all flex items-center justify-center gap-2 shrink-0 cursor-pointer">
+                <i class="fa-solid fa-book-open"></i>
+                <span>Buku Panduan PopSantri Najmushshaghir</span>
+            </button>
         </section>
 
     </main>
@@ -2670,6 +2806,18 @@
                 console.error(err);
                 showToast("Gagal mengirim pemberitahuan.", "error");
             }
+        });
+
+        document.getElementById('btn-fill-maintenance-template')?.addEventListener('click', () => {
+            const iconSelect = document.getElementById('input-notif-icon');
+            const titleInput = document.getElementById('input-notif-title');
+            const bodyInput = document.getElementById('input-notif-body');
+            if (iconSelect) iconSelect.value = 'fa-triangle-exclamation';
+            if (titleInput) titleInput.value = 'Pemeliharaan & Pembaruan Sistem (Maintenance)';
+            if (bodyInput) {
+                bodyInput.value = 'Assalamu\'alaikum Warahmatullahi Wabarakatuh. Saat ini sistem PopSantri Balai Pengajian Najmushshaghir sedang dalam tahap pemeliharaan (maintenance) dan pembaruan fitur untuk meningkatkan performa serta kenyamanan pengguna. Selama proses berlangsung, beberapa fitur mungkin mengalami penyesuaian sementara. Terima kasih atas pengertian dan dukungannya.';
+            }
+            showToast("Template pemeliharaan & update fitur diterapkan.", "info");
         });
 
         const HIJAIYAH_LETTERS = [
